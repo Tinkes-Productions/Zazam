@@ -11,8 +11,7 @@
       "nsis": {
         "installMode": "currentUser",
         "headerImage": "installer/header.bmp",
-        "sidebarImage": "installer/sidebar.bmp",
-        "installerIcon": "icons/icon.ico"
+        "sidebarImage": "installer/sidebar.bmp"
       }
     }
   }
