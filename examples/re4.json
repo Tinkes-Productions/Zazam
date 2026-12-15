@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "game": {"name": "Resident Evil 4", "steamAppId": 2050650, "exe": "re4.exe", "engine": "re-engine"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "Nothing hurts you: the game's own invincible flag on the player.", "category": "player", "type": "toggle", "target": {"class": "chainsaw.PlayerBaseContext", "path": "<IsInvincible>k__BackingField", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "chainsaw.PlayerBaseContext", "path": "<HitPoint>k__BackingField.<CurrentHitPoint>k__BackingField", "scope": "all"}, "valueType": "int", "value": 1200, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-ammo", "name": "Infinite ammo", "description": "Each gun keeps the rounds it had in the magazine when you switched this on: no reloading.", "category": "combat", "type": "freeze", "target": {"class": "chainsaw.WeaponItem", "path": "_CurrentAmmoCount", "scope": "all"}, "valueType": "int", "value": 10, "keepEach": true, "hotkey": "F3"},
+    {"id": "knife-durability", "name": "Knives never break", "description": "Each knife keeps its durability from when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "chainsaw.Item", "path": "_CurrentDurability", "scope": "all"}, "valueType": "int", "value": 1000, "keepEach": true, "hotkey": "F4"},
+    {"id": "set-ptas", "name": "Set pesetas", "description": "The money in the top corner of the case.", "category": "inventory", "type": "slider", "target": {"class": "chainsaw.InventoryManager", "path": "<CurrPTAS>k__BackingField", "scope": "all"}, "valueType": "int", "min": 0, "max": 9999999, "step": 10000},
+    {"id": "set-spinel", "name": "Set spinel", "description": "The gems the Merchant trades for treasure maps and specials.", "category": "inventory", "type": "slider", "target": {"class": "chainsaw.InGameShopManager", "path": "<CurrSpinelCount>k__BackingField", "scope": "all"}, "valueType": "int", "min": 0, "max": 999, "step": 10}
+  ]
+}

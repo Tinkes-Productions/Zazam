@@ -1,0 +1,43 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "Green Hell",
+    "steamAppId": 815370,
+    "exe": "GH.exe",
+    "engine": "unity-mono"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {
+      "target": { "class": "P2PSession", "path": "Instance.m_PlayerWithOthers", "scope": "static" },
+      "valueType": "bool",
+      "equals": true
+    },
+    "mode": "co-op",
+    "hostCheck": {
+      "target": { "class": "P2PSession", "path": "Instance.m_AmIMaster", "scope": "static" },
+      "valueType": "bool",
+      "equals": true
+    }
+  },
+  "mods": [
+    { "id": "god-mode", "name": "God mode", "description": "The game's own god mode: nothing hurts you.", "category": "player", "type": "toggle", "target": { "class": "Cheats", "path": "m_GodMode", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F1" },
+    { "id": "infinite-health", "name": "Infinite health", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_HP", "scope": "static" }, "valueType": "float", "value": 100.0, "hotkey": "F2" },
+    { "id": "infinite-stamina", "name": "Infinite stamina", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_Stamina", "scope": "static" }, "valueType": "float", "value": 100.0, "hotkey": "F3" },
+    { "id": "infinite-energy", "name": "Infinite energy", "description": "You never get tired and do not need to sleep.", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_Energy", "scope": "static" }, "valueType": "float", "value": 100.0, "hotkey": "F4" },
+    { "id": "no-thirst", "name": "No thirst", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_Hydration", "scope": "static" }, "valueType": "float", "value": 100.0, "hotkey": "F5" },
+    { "id": "full-fat", "name": "Full fat", "description": "One of the three nutrition bars.", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_NutritionFat", "scope": "static" }, "valueType": "float", "value": 100.0, "hotkey": "F6" },
+    { "id": "full-carbohydrates", "name": "Full carbohydrates", "description": "One of the three nutrition bars.", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_NutritionCarbo", "scope": "static" }, "valueType": "float", "value": 100.0, "hotkey": "F7" },
+    { "id": "full-proteins", "name": "Full proteins", "description": "One of the three nutrition bars.", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_NutritionProteins", "scope": "static" }, "valueType": "float", "value": 100.0, "hotkey": "F8" },
+    { "id": "full-sanity", "name": "Full sanity", "category": "player", "type": "freeze", "target": { "class": "PlayerSanityModule", "path": "s_Instance.m_Sanity", "scope": "static" }, "valueType": "int", "value": 100, "hotkey": "F9" },
+    { "id": "always-clean", "name": "Always clean", "description": "Dirt never builds up.", "category": "player", "type": "freeze", "target": { "class": "PlayerConditionModule", "path": "s_Instance.m_Dirtiness", "scope": "static" }, "valueType": "float", "value": 0.0 },
+    { "id": "one-hit-kills", "name": "One-hit kills", "description": "Animals and enemies die in one hit.", "category": "world", "type": "toggle", "target": { "class": "Cheats", "path": "m_OneShotAI", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F10" },
+    { "id": "instant-build", "name": "Instant build", "category": "world", "type": "toggle", "target": { "class": "Cheats", "path": "m_InstantBuild", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unbreakable-items", "name": "Unbreakable items", "description": "Tools and weapons never wear out.", "category": "inventory", "type": "toggle", "target": { "class": "Cheats", "path": "m_ImmortalItems", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "one-hit-demolition", "name": "One-hit demolition", "description": "Buildings break in one hit.", "category": "world", "type": "toggle", "target": { "class": "Cheats", "path": "m_OneShotConstructions", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "ghost-mode", "name": "Ghost mode", "description": "The game's own ghost cheat. Not tested yet, so check what it does.", "category": "player", "type": "toggle", "target": { "class": "Cheats", "path": "m_GhostMode", "scope": "static" }, "valueType": "bool", "value": true }
+  ]
+}

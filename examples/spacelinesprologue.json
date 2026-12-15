@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "Spacelines from the Far Out - Captain's Prologue", "steamAppId": 1588400, "exe": "Spacelines from the Far Out Flight School.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "Photon.Pun.PhotonNetwork", "path": "OfflineMode", "scope": "static"}, "valueType": "bool", "equals": false},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "add-bank-money", "name": "Add 10,000 to the bank", "description": "Your airline's money.", "category": "inventory", "type": "add", "target": {"class": "PlaythroughManager", "path": "Get.currentPlaythrough.bankMoney", "scope": "static"}, "valueType": "int", "value": 10000, "hotkey": "F1", "note": "The money belongs to the host: as a guest it may change only on your screen."},
+    {"id": "add-wallet-money", "name": "Add 1,000 to the wallet", "category": "inventory", "type": "add", "target": {"class": "PlaythroughManager", "path": "Get.currentPlaythrough.walletMoney", "scope": "static"}, "valueType": "int", "value": 1000, "hotkey": "F2"},
+    {"id": "reputation", "name": "Reputation level", "category": "stats", "type": "slider", "target": {"class": "PlaythroughManager", "path": "Get.currentPlaythrough.companyReputation.reputationLevel", "scope": "static"}, "valueType": "float", "min": 0, "max": 5},
+    {"id": "route-score", "name": "Keep flight score", "description": "The reputation score of the current flight stays where it was when you switched this on.", "category": "stats", "type": "freeze", "target": {"class": "Level_Route", "path": "CurrentReputationScore", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"}
+  ]
+}

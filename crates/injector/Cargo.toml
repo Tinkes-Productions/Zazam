@@ -1,0 +1,12 @@
+[package]
+name = "zazam-injector"
+description = "Loads the Zazam payload into running Unity Mono games."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true

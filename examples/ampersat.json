@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "game": {"name": "Ampersat", "steamAppId": 1356040, "exe": "Ampersat.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "invulnerable", "name": "Invulnerable", "description": "The game's own invulnerability, held on: nothing hurts you.", "category": "player", "type": "freeze", "target": {"class": "PlayerManager", "path": "invulnerable", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "AttributeManager", "path": "attributeSO.currentHealth", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "add-gold", "name": "Add 500 gold", "category": "inventory", "type": "add", "target": {"class": "ProgressManager", "path": "progressSO.currentGP", "scope": "all"}, "valueType": "int", "value": 500, "hotkey": "F3"},
+    {"id": "set-gold", "name": "Set gold", "category": "inventory", "type": "slider", "target": {"class": "ProgressManager", "path": "progressSO.currentGP", "scope": "all"}, "valueType": "int", "min": 0, "max": 99999, "step": 500},
+    {"id": "add-xp", "name": "Add 1000 XP", "category": "stats", "type": "add", "target": {"class": "ProgressManager", "path": "progressSO.currentXP", "scope": "all"}, "valueType": "int", "value": 1000, "hotkey": "F4"},
+    {"id": "add-perk-credit", "name": "Add a perk credit", "category": "stats", "type": "add", "target": {"class": "ProgressManager", "path": "progressSO.perkCredits", "scope": "all"}, "valueType": "int", "value": 1, "hotkey": "F5"}
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "game": {"name": "The Life and Suffering of Sir Brante", "steamAppId": 1272160, "exe": "The Life and Suffering of Sir Brante.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own developer god mode: Sir Brante can't die for good.", "category": "player", "type": "toggle", "target": {"class": "GameManager", "path": "Instance.GodMode", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1", "note": "The game may keep this in your save. Switch it off before saving if you don't want that."}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "Subnautica: Below Zero", "steamAppId": 848450, "exe": "SubnauticaZero.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "never-hungry", "name": "Never hungry", "description": "Keeps your food where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Survival", "path": "food", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "never-thirsty", "name": "Never thirsty", "description": "Keeps your water where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Survival", "path": "water", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-oxygen", "name": "Infinite oxygen", "description": "Keeps the oxygen in you and your tanks where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Oxygen", "path": "oxygenAvailable", "scope": "all"}, "valueType": "float", "value": 45, "keepEach": true, "hotkey": "F3"},
+    {"id": "fast-build", "name": "Fast build", "description": "The game's own fastbuild cheat.", "category": "crafting", "type": "toggle", "target": {"class": "NoCostConsoleCommand", "path": "main.fastBuildCheat", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F4"},
+    {"id": "fast-scan", "name": "Fast scan", "description": "The game's own fastscan cheat.", "category": "crafting", "type": "toggle", "target": {"class": "NoCostConsoleCommand", "path": "main.fastScanCheat", "scope": "static"}, "valueType": "bool", "value": true},
+    {"id": "fast-grow", "name": "Fast grow", "description": "The game's own fastgrow cheat: plants grow at once.", "category": "crafting", "type": "toggle", "target": {"class": "NoCostConsoleCommand", "path": "main.fastGrowCheat", "scope": "static"}, "valueType": "bool", "value": true},
+    {"id": "fast-hatch", "name": "Fast hatch", "description": "The game's own fasthatch cheat: eggs hatch at once.", "category": "crafting", "type": "toggle", "target": {"class": "NoCostConsoleCommand", "path": "main.fastHatchCheat", "scope": "static"}, "valueType": "bool", "value": true},
+    {"id": "unlock-doors", "name": "Unlock doors", "description": "The game's own unlockdoors cheat.", "category": "world", "type": "toggle", "target": {"class": "NoCostConsoleCommand", "path": "main.unlockDoors", "scope": "static"}, "valueType": "bool", "value": true}
+  ]
+}

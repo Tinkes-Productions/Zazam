@@ -1,0 +1,104 @@
+{
+  "author": "Tinkes",
+  "game": {
+    "engine": "unity-mono",
+    "exe": "thief.exe",
+    "name": "Thief Simulator",
+    "steamAppId": 704850
+  },
+  "license": "CC0-1.0",
+  "mods": [
+    {
+      "category": "player",
+      "description": "Your detection meter stays empty, so nobody calls the police on you.",
+      "id": "no-detection",
+      "name": "No detection",
+      "target": {
+        "class": "PlayerController",
+        "path": "instance.detectionPercent",
+        "scope": "static"
+      },
+      "type": "freeze",
+      "value": 0,
+      "valueType": "float",
+      "hotkey": "F1"
+    },
+    {
+      "category": "player",
+      "description": "Residents and guards stay calm and do not raise the alarm.",
+      "id": "calm-residents",
+      "name": "Calm residents",
+      "target": {
+        "class": "HumanAIObject",
+        "path": "alertAmount",
+        "scope": "all"
+      },
+      "type": "freeze",
+      "value": 0,
+      "valueType": "float",
+      "hotkey": "F2"
+    },
+    {
+      "category": "inventory",
+      "description": "Found by Zazam: PlayerInventory.cash. Check that it does what the name says.",
+      "id": "set-money",
+      "max": 999999,
+      "min": 0,
+      "name": "Set money",
+      "target": {
+        "class": "PlayerInventory",
+        "path": "cash",
+        "scope": "static"
+      },
+      "type": "slider",
+      "valueType": "int"
+    },
+    {
+      "category": "player",
+      "description": "Found by Zazam: PlayerController.additionalSneakingSpeed. Check that it does what the name says.",
+      "id": "set-speed",
+      "max": 10.0,
+      "min": 0,
+      "name": "Set speed",
+      "target": {
+        "class": "PlayerController",
+        "path": "additionalSneakingSpeed",
+        "scope": "static"
+      },
+      "type": "slider",
+      "valueType": "float"
+    },
+    {
+      "category": "stats",
+      "description": "Found by Zazam: PlayerInventory.experience. Check that it does what the name says.",
+      "id": "set-experience",
+      "max": 999999,
+      "min": 0,
+      "name": "Set experience",
+      "target": {
+        "class": "PlayerInventory",
+        "path": "experience",
+        "scope": "static"
+      },
+      "type": "slider",
+      "valueType": "int"
+    },
+    {
+      "category": "stats",
+      "description": "Found by Zazam: PlayerInventory.skillPoints. Check that it does what the name says.",
+      "id": "set-experience-playerinventory-skillpoints",
+      "max": 999999,
+      "min": 0,
+      "name": "Set experience (PlayerInventory.skillPoints)",
+      "target": {
+        "class": "PlayerInventory",
+        "path": "skillPoints",
+        "scope": "static"
+      },
+      "type": "slider",
+      "valueType": "int"
+    }
+  ],
+  "schema": 1,
+  "testedBuilds": []
+}

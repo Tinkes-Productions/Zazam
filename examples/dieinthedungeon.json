@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Die in the Dungeon: Origins", "steamAppId": 2428770, "exe": "Die in the Dungeon ORIGINS.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your hero's health where it was when you switched this on (Cinder or Lisver).", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "currentHealth", "scope": "all"}, "valueType": "int", "value": 50, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "Keeps your energy for the turn where it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "DiceManager", "path": "instance.currentEnergy", "scope": "static"}, "valueType": "int", "value": 3, "keepEach": true, "hotkey": "F2"},
+    {"id": "dice-per-turn", "name": "Dice drawn per turn", "category": "combat", "type": "slider", "target": {"class": "DiceManager", "path": "instance.diceDrawPerTurn", "scope": "static"}, "valueType": "int", "min": 1, "max": 10}
+  ]
+}

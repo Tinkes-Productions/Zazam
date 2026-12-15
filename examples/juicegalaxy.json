@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Juice Galaxy", "steamAppId": 1708150, "exe": "Juice Galaxy.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "Keeps your energy where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "self.energy", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "add-juice", "name": "Add 1000 juice", "category": "inventory", "type": "add", "target": {"class": "Player", "path": "self.juice", "scope": "static"}, "valueType": "float", "value": 1000, "hotkey": "F2"},
+    {"id": "move-speed", "name": "Move speed", "category": "movement", "type": "slider", "target": {"class": "Player", "path": "self.moveSpeed", "scope": "static"}, "valueType": "float", "min": 1, "max": 30, "step": 1}
+  ]
+}

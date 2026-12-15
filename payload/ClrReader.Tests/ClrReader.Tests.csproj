@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <LangVersion>latest</LangVersion>
+    <!-- The reader's Program has its own Main. -->
+    <GenerateProgramFile>false</GenerateProgramFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+    <PackageReference Include="Microsoft.Diagnostics.Runtime" Version="3.1.512801" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The reader's own code, built for modern .NET so it can be tested here. -->
+    <Compile Include="..\ClrReader\ClrGame.cs" Link="ClrGame.cs" />
+    <Compile Include="..\ClrReader\Program.cs" Link="Program.cs" />
+    <ProjectReference Include="..\PayloadCore\PayloadCore.csproj" />
+    <!-- Built first; the tests start it and read it. -->
+    <ProjectReference Include="..\ClrReader.TestGame\ClrReader.TestGame.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>

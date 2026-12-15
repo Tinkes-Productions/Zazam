@@ -1,0 +1,12 @@
+{"seq":1,"cmd":"hello","token":"00000000000000000000000000000000","protocol":2}
+{"seq":2,"cmd":"get","target":{"class":"PlayerHealth","path":"health","scope":"local-player"}}
+{"seq":3,"cmd":"get","target":{"class":"StatsManager","path":"instance.runStats[currency]","scope":"static"}}
+{"seq":4,"cmd":"get","target":{"class":"Enemy","path":"health","scope":"all"}}
+{"seq":5,"cmd":"status"}
+{"seq":6,"cmd":"unload"}
+{"seq":7,"cmd":"set","target":{"class":"StatsManager","path":"instance.runStats[currency]","scope":"static"},"value":5000}
+{"seq":8,"cmd":"freeze","target":{"class":"PlayerHealth","path":"health","scope":"local-player","localCheck":{"path":"photonView.IsMine","equals":true}},"value":100}
+{"seq":9,"cmd":"freeze","target":{"class":"PlayerController","path":"moveSpeed","scope":"all"},"value":2.5}
+{"seq":10,"cmd":"unfreeze","target":{"class":"PlayerHealth","path":"health","scope":"local-player","localCheck":{"path":"photonView.IsMine","equals":true}}}
+{"seq":12,"cmd":"freeze","target":{"class":"Gun","path":"ammo","scope":"all"},"value":30,"keepEach":true,"refillBelow":25.0}
+{"seq":11,"cmd":"discover"}

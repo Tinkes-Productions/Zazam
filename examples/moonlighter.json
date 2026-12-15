@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "game": {"name": "Moonlighter", "steamAppId": 606150, "exe": "Moonlighter.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "Will's own god mode switch: nothing in the dungeons hurts you.", "category": "player", "type": "toggle", "target": {"class": "HeroMerchant", "path": "_instance._isGodModeEnabled", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1", "note": "Gold and health are kept in the game's protected numbers, so Zazam leaves them alone."}
+  ]
+}

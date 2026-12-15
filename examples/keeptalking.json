@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "Keep Talking and Nobody Explodes", "steamAppId": 341800, "exe": "ktane.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "no-strikes", "name": "No strikes", "description": "Mistakes don't count: the strike counter stays at zero.", "category": "world", "type": "freeze", "target": {"class": "Bomb", "path": "NumStrikes", "scope": "all"}, "valueType": "int", "value": 0, "hotkey": "F1"},
+    {"id": "strikes-to-lose", "name": "Strikes allowed", "description": "How many strikes blow up the bomb.", "category": "world", "type": "slider", "target": {"class": "Bomb", "path": "NumStrikesToLose", "scope": "all"}, "valueType": "int", "value": 3, "min": 1, "max": 99}
+  ]
+}

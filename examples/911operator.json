@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "game": {"name": "911 Operator", "steamAppId": 503560, "exe": "911.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "set-money", "name": "Set money", "description": "Your city's budget.", "category": "inventory", "type": "slider", "target": {"class": "GameManager", "path": "instance.levelData.cash", "scope": "static"}, "valueType": "int", "min": 0, "max": 9999999, "step": 10000},
+    {"id": "add-money", "name": "Add 10000 money", "category": "inventory", "type": "add", "target": {"class": "GameManager", "path": "instance.levelData.cash", "scope": "static"}, "valueType": "int", "value": 10000, "hotkey": "F1"},
+    {"id": "set-experience", "name": "Set experience", "description": "Your dispatcher profile's experience.", "category": "stats", "type": "slider", "target": {"class": "PlayerProfileManager", "path": "profileInstance.experience", "scope": "static"}, "valueType": "int", "min": 0, "max": 1000000, "step": 1000},
+    {"id": "money-x2", "name": "Money x2", "description": "Income counts double while this is on. Buying costs the normal amount.", "category": "inventory", "type": "gain", "target": {"class": "GameManager", "path": "instance.levelData.cash", "scope": "static"}, "valueType": "int", "value": 2}
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "R.E.P.O.",
+    "steamAppId": 3241660,
+    "exe": "REPO.exe",
+    "engine": "unity-mono",
+    "saveDir": "%USERPROFILE%\\AppData\\LocalLow\\semiwork\\Repo\\saves"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {
+      "target": { "class": "GameManager", "path": "instance.gameMode", "scope": "static" },
+      "valueType": "int",
+      "equals": 1
+    },
+    "mode": "co-op",
+    "hostCheck": {
+      "target": { "class": "Photon.Pun.PhotonNetwork", "path": "IsMasterClient", "scope": "static" },
+      "valueType": "bool",
+      "equals": true
+    },
+    "localCheck": { "path": "photonView.IsMine", "equals": true }
+  },
+  "mods": [
+    {
+      "id": "infinite-health",
+      "name": "Infinite Health",
+      "category": "player",
+      "type": "freeze",
+      "target": { "class": "PlayerAvatar", "path": "instance.playerHealth.health", "scope": "static" },
+      "valueType": "int",
+      "value": 100,
+      "hotkey": "F1"
+    },
+    {
+      "id": "god-mode",
+      "name": "God Mode",
+      "category": "player",
+      "type": "toggle",
+      "target": { "class": "PlayerAvatar", "path": "instance.playerHealth.godMode", "scope": "static" },
+      "valueType": "bool",
+      "hotkey": "F2"
+    },
+    {
+      "id": "max-health",
+      "name": "Max Health",
+      "category": "player",
+      "type": "slider",
+      "target": { "class": "PlayerAvatar", "path": "instance.playerHealth.maxHealth", "scope": "static" },
+      "valueType": "int",
+      "value": 100,
+      "min": 1,
+      "max": 1000
+    },
+    {
+      "id": "infinite-stamina",
+      "name": "Infinite Stamina",
+      "category": "player",
+      "type": "freeze",
+      "target": { "class": "PlayerController", "path": "instance.EnergyCurrent", "scope": "static" },
+      "valueType": "float",
+      "value": 40,
+      "hotkey": "F3"
+    },
+    {
+      "id": "walk-speed",
+      "name": "Walk Speed",
+      "category": "player",
+      "type": "slider",
+      "target": { "class": "PlayerController", "path": "instance.MoveSpeed", "scope": "static" },
+      "valueType": "float",
+      "min": 0.5,
+      "max": 20
+    },
+    {
+      "id": "sprint-speed",
+      "name": "Sprint Speed",
+      "category": "player",
+      "type": "slider",
+      "target": { "class": "PlayerController", "path": "instance.SprintSpeed", "scope": "static" },
+      "valueType": "float",
+      "min": 1,
+      "max": 30
+    },
+    {
+      "id": "crouch-speed",
+      "name": "Crouch Speed",
+      "category": "player",
+      "type": "slider",
+      "target": { "class": "PlayerController", "path": "instance.CrouchSpeed", "scope": "static" },
+      "valueType": "float",
+      "min": 0.5,
+      "max": 20
+    },
+    {
+      "id": "jump-force",
+      "name": "Jump Height",
+      "category": "player",
+      "type": "slider",
+      "target": { "class": "PlayerController", "path": "instance.JumpForce", "scope": "static" },
+      "valueType": "float",
+      "min": 1,
+      "max": 60
+    },
+    {
+      "id": "extra-jumps",
+      "name": "Extra Jumps",
+      "category": "player",
+      "type": "freeze",
+      "target": { "class": "PlayerController", "path": "instance.JumpExtra", "scope": "static" },
+      "valueType": "int",
+      "value": 5,
+      "hotkey": "F4"
+    },
+    {
+      "id": "low-gravity",
+      "name": "Low Gravity",
+      "category": "player",
+      "type": "freeze",
+      "target": { "class": "PlayerController", "path": "instance.CustomGravity", "scope": "static" },
+      "valueType": "float",
+      "value": 10,
+      "hotkey": "F5"
+    },
+    {
+      "id": "no-tumble",
+      "name": "No Tumbling",
+      "category": "player",
+      "type": "toggle",
+      "target": { "class": "PlayerController", "path": "instance.DebugNoTumble", "scope": "static" },
+      "valueType": "bool",
+      "hotkey": "F6"
+    },
+    {
+      "id": "strong-grab",
+      "name": "Strong Grab",
+      "category": "player",
+      "type": "freeze",
+      "target": { "class": "PhysGrabber", "path": "instance.grabStrength", "scope": "static" },
+      "valueType": "float",
+      "value": 10,
+      "hotkey": "F7"
+    },
+    {
+      "id": "grab-range",
+      "name": "Grab Range",
+      "category": "player",
+      "type": "slider",
+      "target": { "class": "PhysGrabber", "path": "instance.grabRange", "scope": "static" },
+      "valueType": "float",
+      "min": 1,
+      "max": 30
+    },
+    {
+      "id": "throw-strength",
+      "name": "Throw Strength",
+      "category": "player",
+      "type": "slider",
+      "target": { "class": "PhysGrabber", "path": "instance.throwStrength", "scope": "static" },
+      "valueType": "float",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "id": "set-money",
+      "name": "Set Money",
+      "category": "inventory",
+      "type": "slider",
+      "target": { "class": "StatsManager", "path": "instance.runStats[currency]", "scope": "static" },
+      "valueType": "int",
+      "min": 0,
+      "max": 999999
+    },
+    {
+      "id": "infinite-battery",
+      "name": "Infinite Item Battery",
+      "category": "inventory",
+      "type": "freeze",
+      "target": { "class": "ItemBattery", "path": "batteryLife", "scope": "all" },
+      "valueType": "float",
+      "value": 100,
+      "hotkey": "F8"
+    },
+    {
+      "id": "levels-completed",
+      "name": "Levels Completed",
+      "category": "stats",
+      "type": "slider",
+      "target": { "class": "RunManager", "path": "instance.levelsCompleted", "scope": "static" },
+      "valueType": "int",
+      "min": 0,
+      "max": 100
+    },
+    {
+      "id": "one-hit-enemies",
+      "name": "One-Hit Enemies",
+      "category": "world",
+      "type": "freeze",
+      "target": { "class": "EnemyHealth", "path": "healthCurrent", "scope": "all" },
+      "valueType": "int",
+      "value": 1,
+      "hotkey": "F9"
+    },
+    {
+      "id": "small-extraction-goal",
+      "name": "Tiny Extraction Goals",
+      "category": "world",
+      "type": "freeze",
+      "target": { "class": "ExtractionPoint", "path": "haulGoal", "scope": "all" },
+      "valueType": "int",
+      "value": 1
+    },
+    {
+      "id": "game-speed",
+      "name": "Game Speed",
+      "category": "world",
+      "type": "slider",
+      "target": { "class": "UnityEngine.Time", "path": "timeScale", "scope": "static" },
+      "valueType": "float",
+      "value": 1,
+      "min": 0.1,
+      "max": 3
+    }
+  ]
+}

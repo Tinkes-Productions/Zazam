@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "game": {"name": "Valheim", "steamAppId": 892970, "exe": "valheim.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "ZNet", "path": "m_isServer", "scope": "static"}, "valueType": "bool", "equals": false}, "mode": "co-op"},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own god mode for your Viking: no damage.", "category": "player", "type": "toggle", "target": {"class": "Player", "path": "m_localPlayer.m_godMode", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Keeps your stamina where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "m_localPlayer.m_stamina", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-eitr", "name": "Infinite eitr", "description": "Keeps your eitr (magic) where it was when you switched this on. Switch it on with a full bar.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "m_localPlayer.m_eitr", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "ghost-mode", "name": "Enemies ignore you", "description": "The game's own ghost mode: monsters do not notice or attack you.", "category": "stealth", "type": "toggle", "target": {"class": "Player", "path": "m_localPlayer.m_ghostMode", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F4"},
+    {"id": "free-building", "name": "Free building", "description": "The game's own no-cost mode: build, craft and repair without materials.", "category": "crafting", "type": "toggle", "target": {"class": "Player", "path": "m_localPlayer.m_noPlacementCost", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F5"},
+    {"id": "carry-weight", "name": "Carry weight", "description": "How much you can carry before you slow down. 300 is normal.", "category": "inventory", "type": "slider", "target": {"class": "Player", "path": "m_localPlayer.m_maxCarryWeight", "scope": "static"}, "valueType": "float", "min": 300, "max": 5000, "step": 100},
+    {"id": "run-speed", "name": "Run speed", "description": "7 is normal.", "category": "movement", "type": "slider", "target": {"class": "Player", "path": "m_localPlayer.m_runSpeed", "scope": "static"}, "valueType": "float", "min": 7, "max": 30, "step": 1, "hotkey": "F6", "hotkeyDown": "Shift+F6"},
+    {"id": "jog-speed", "name": "Jog speed", "description": "Walking pace without sprinting. 4 is normal.", "category": "movement", "type": "slider", "target": {"class": "Player", "path": "m_localPlayer.m_speed", "scope": "static"}, "valueType": "float", "min": 4, "max": 20, "step": 1},
+    {"id": "swim-speed", "name": "Swim speed", "description": "2 is normal.", "category": "movement", "type": "slider", "target": {"class": "Player", "path": "m_localPlayer.m_swimSpeed", "scope": "static"}, "valueType": "float", "min": 2, "max": 12, "step": 1},
+    {"id": "jump-height", "name": "Jump height", "description": "8 is normal.", "category": "movement", "type": "slider", "target": {"class": "Player", "path": "m_localPlayer.m_jumpForce", "scope": "static"}, "valueType": "float", "min": 8, "max": 40, "step": 2},
+    {"id": "build-reach", "name": "Build reach", "description": "How far away you can place pieces. 8 is normal.", "category": "crafting", "type": "slider", "target": {"class": "Player", "path": "m_localPlayer.m_maxPlaceDistance", "scope": "static"}, "valueType": "float", "min": 8, "max": 50, "step": 2},
+    {"id": "lock-time", "name": "Lock the time of day", "description": "Stops the day where Time of day says (noon at 0.5).", "category": "world", "type": "toggle", "target": {"class": "EnvMan", "path": "s_instance.m_debugTimeOfDay", "scope": "static"}, "valueType": "bool", "value": true},
+    {"id": "time-of-day", "name": "Time of day", "description": "0 and 1 are midnight, 0.5 is noon. Used while Lock the time of day is on.", "category": "world", "type": "slider", "target": {"class": "EnvMan", "path": "s_instance.m_debugTime", "scope": "static"}, "valueType": "float", "min": 0, "max": 1, "step": 0.05}
+  ]
+}

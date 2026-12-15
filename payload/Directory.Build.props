@@ -1,0 +1,13 @@
+<Project>
+  <!-- Shared settings for all payload projects. -->
+  <PropertyGroup>
+    <!-- Unity's Mono runs IL from any modern compiler, but C# 9 avoids
+         features that need runtime types Unity does not ship. -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Deterministic>true</Deterministic>
+    <Company>Tinkes Productions</Company>
+    <Product>Zazam</Product>
+  </PropertyGroup>
+</Project>

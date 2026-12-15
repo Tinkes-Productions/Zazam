@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "game": {"name": "Desktop Dungeons", "steamAppId": 226620, "exe": "DesktopDungeons.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your hero's health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "GameManager", "path": "player.health", "scope": "static"}, "valueType": "int", "value": 10, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-mana", "name": "Infinite mana", "description": "Keeps your hero's mana where it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "GameManager", "path": "player.mana", "scope": "static"}, "valueType": "int", "value": 10, "keepEach": true, "hotkey": "F2"},
+    {"id": "add-gold", "name": "Add 50 gold", "description": "Gold for the shops in this dungeon.", "category": "inventory", "type": "add", "target": {"class": "GameManager", "path": "player.gold", "scope": "static"}, "valueType": "int", "value": 50, "hotkey": "F3"},
+    {"id": "add-piety", "name": "Add 25 piety", "description": "Piety to spend at the dungeon's gods.", "category": "stats", "type": "add", "target": {"class": "GameManager", "path": "player.piety", "scope": "static"}, "valueType": "int", "value": 25, "hotkey": "F4"},
+    {"id": "add-xp", "name": "Add 5 XP", "category": "stats", "type": "add", "target": {"class": "GameManager", "path": "player.experience", "scope": "static"}, "valueType": "int", "value": 5, "hotkey": "F5", "note": "The level-up happens the next time you gain XP in the game."},
+    {"id": "set-kingdom-gold", "name": "Set kingdom gold", "description": "The gold your kingdom builds and upgrades with, between dungeons.", "category": "inventory", "type": "slider", "target": {"class": "KingdomManager", "path": "kingdom.gold", "scope": "static"}, "valueType": "int", "min": 0, "max": 99999, "step": 500}
+  ]
+}

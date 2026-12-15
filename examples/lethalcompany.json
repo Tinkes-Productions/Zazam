@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "game": {"name": "Lethal Company", "steamAppId": 1966720, "exe": "Lethal Company.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "mode": "co-op", "inMultiplayerCheck": {"target": {"class": "GameNetworkManager", "path": "Instance.isHostingGame", "scope": "static"}, "valueType": "bool", "equals": false}},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Your own health stays full; your crewmates' don't change.", "category": "player", "type": "freeze", "target": {"class": "GameNetworkManager", "path": "Instance.localPlayerController.health", "scope": "static"}, "valueType": "int", "value": 100, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Your sprint meter stays full.", "category": "movement", "type": "freeze", "target": {"class": "GameNetworkManager", "path": "Instance.localPlayerController.sprintMeter", "scope": "static"}, "valueType": "float", "value": 1, "hotkey": "F2"},
+    {"id": "no-insanity", "name": "No insanity", "description": "Your fear level stays at zero, alone in the dark too.", "category": "player", "type": "freeze", "target": {"class": "GameNetworkManager", "path": "Instance.localPlayerController.insanityLevel", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F3"},
+    {"id": "jump-force", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "GameNetworkManager", "path": "Instance.localPlayerController.jumpForce", "scope": "static"}, "valueType": "float", "min": 5, "max": 40, "step": 1},
+    {"id": "infinite-shells", "name": "Infinite shotgun shells", "description": "A shotgun stays loaded.", "category": "combat", "type": "freeze", "target": {"class": "ShotgunItem", "path": "shellsLoaded", "scope": "all"}, "valueType": "int", "value": 2, "hotkey": "F4"},
+    {"id": "add-credits", "name": "Add 500 credits", "description": "Credits for the ship's terminal store.", "category": "inventory", "type": "add", "target": {"class": "Terminal", "path": "groupCredits", "scope": "all"}, "valueType": "int", "value": 500, "hotkey": "F5", "note": "The credits belong to the host: as a guest they may change only on your screen."}
+  ]
+}

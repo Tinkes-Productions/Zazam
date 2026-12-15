@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "IQ Under Construction", "steamAppId": 3771740, "exe": "IQ Under Construction.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "PlayerControlAuthorative", "path": "Instances.Count", "scope": "static"}, "valueType": "int", "equals": 1, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "move-speed", "name": "Move speed", "category": "movement", "type": "slider", "target": {"class": "PlayerControlAuthorative", "path": "moveSpeed", "scope": "all"}, "valueType": "float", "min": 1, "max": 30, "note": "Every player object on your screen gets it; only your own player's speed really changes."},
+    {"id": "jump-force", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "PlayerControlAuthorative", "path": "jumpForce", "scope": "all"}, "valueType": "float", "min": 1, "max": 50},
+    {"id": "air-speed", "name": "Air control", "description": "How fast you steer in the air.", "category": "movement", "type": "slider", "target": {"class": "PlayerControlAuthorative", "path": "airSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 30},
+    {"id": "low-gravity", "name": "Gravity", "description": "Lower is floatier.", "category": "movement", "type": "slider", "target": {"class": "PlayerControlAuthorative", "path": "gravityMultiplier", "scope": "all"}, "valueType": "float", "min": 0.1, "max": 5}
+  ]
+}

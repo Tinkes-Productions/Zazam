@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "game": {"name": "Scam With Your Friends", "steamAppId": 4954910, "exe": "Scam With Your Friends.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "ScammerRunSession", "path": "Active", "scope": "static"}, "valueType": "int", "equals": 2},
+    "mode": "singleplayer-only",
+    "localCheck": {"path": "isLocalPlayer", "equals": true}
+  },
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your own health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerHealth", "path": "currentHealth", "scope": "local-player"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1", "note": "The host owns health: as a guest it may only hold on your screen."},
+    {"id": "add-money", "name": "Add $1000", "description": "Money you can spend.", "category": "inventory", "type": "add", "target": {"class": "KolkataOsPlayer", "path": "LocalPlayerInstance.spendableMoney", "scope": "static"}, "valueType": "int", "value": 1000, "hotkey": "F2", "note": "The host owns the money: as a guest it may change only on your screen."}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Another Crab's Treasure", "steamAppId": 1887840, "exe": "AnotherCrabsTreasure.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "Kril stays invincible, as in the middle of a dodge.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "dodgeInvincibility", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "health", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "Player", "path": "currentMaxWalkSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 30, "step": 1}
+  ]
+}

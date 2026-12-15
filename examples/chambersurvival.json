@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "game": {"name": "Chamber Survival", "steamAppId": 2943780, "exe": "Chamber Survival.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "HFPS.Player.HealthManager", "path": "Health", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Keeps your stamina where it was when you switched this on.", "category": "movement", "type": "freeze", "target": {"class": "HFPS.Player.PlayerController", "path": "Reference.currentStamina", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-battery", "name": "Infinite flashlight battery", "category": "inventory", "type": "freeze", "target": {"class": "FlashlightItem", "path": "batteryPercentage", "scope": "all"}, "valueType": "float", "value": 100, "hotkey": "F3"},
+    {"id": "infinite-bullets", "name": "Infinite spare bullets", "description": "Each weapon's spare bullets stay as they were when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "WeaponController", "path": "carryingBullets", "scope": "all"}, "valueType": "int", "value": 30, "keepEach": true, "hotkey": "F4"}
+  ]
+}

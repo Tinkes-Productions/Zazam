@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "game": {"name": "Blasphemous", "steamAppId": 774361, "exe": "Blasphemous.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "invulnerable", "name": "Invulnerable", "description": "The Penitent One's own invulnerability, held on: nothing hurts you.", "category": "player", "type": "freeze", "target": {"class": "Core", "path": "Logic.Penitent.Status.Invulnerable", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Core", "path": "Logic.Penitent.Stats.Life._currentValue", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-fervour", "name": "Infinite fervour", "description": "Keeps your fervour where it was when you switched this on: cast prayers and spells freely.", "category": "combat", "type": "freeze", "target": {"class": "Core", "path": "Logic.Penitent.Stats.Fervour._currentValue", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "add-tears", "name": "Add 10000 Tears of Atonement", "category": "inventory", "type": "add", "target": {"class": "Core", "path": "Logic.Penitent.Stats.Purge._currentValue", "scope": "static"}, "valueType": "float", "value": 10000, "hotkey": "F4"},
+    {"id": "infinite-flasks", "name": "Infinite Bile Flasks", "description": "Your full flasks stay as they were when you switched this on.", "category": "inventory", "type": "freeze", "target": {"class": "Core", "path": "Logic.Penitent.Stats.Flask._currentValue", "scope": "static"}, "valueType": "float", "value": 2, "keepEach": true, "hotkey": "F5"}
+  ]
+}

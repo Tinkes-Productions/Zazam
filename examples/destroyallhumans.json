@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Destroy All Humans!", "steamAppId": 803330, "exe": "DH-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Crypto's health stays where it was when you switched this on. Enemies are not touched.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.m_pStatsComponent.m_pHealthStat.m_fValue", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-shield", "name": "Infinite shield", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.m_pStatsComponent.m_pShieldStat.m_fValue", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "add-dna", "name": "Add 1,000 DNA", "description": "DNA buys upgrades at Pox's shop.", "category": "inventory", "type": "add", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.m_iDNA", "scope": "all"}, "valueType": "int", "value": 1000, "hotkey": "F3"}
+  ]
+}

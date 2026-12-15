@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "game": {"name": "Fears to Fathom - Scratch Creek", "steamAppId": 4121170, "exe": "Fears to Fathom - Scratch Creek.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "Unity.Netcode.NetworkManager", "path": "Singleton.IsListening", "scope": "static"}, "valueType": "bool", "equals": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "FirstPersonController", "path": "localPlayer.walkSpeed", "scope": "static"}, "valueType": "float", "min": 0.5, "max": 20},
+    {"id": "sprint-speed", "name": "Sprint speed", "category": "movement", "type": "slider", "target": {"class": "FirstPersonController", "path": "localPlayer.sprintSpeed", "scope": "static"}, "valueType": "float", "min": 0.5, "max": 30},
+    {"id": "crouch-speed", "name": "Crouch speed", "category": "movement", "type": "slider", "target": {"class": "FirstPersonController", "path": "localPlayer.crouchSpeed", "scope": "static"}, "valueType": "float", "min": 0.5, "max": 20},
+    {"id": "jump-force", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "FirstPersonController", "path": "localPlayer.jumpForce", "scope": "static"}, "valueType": "float", "min": 0, "max": 30},
+    {"id": "always-sprint", "name": "Sprint anywhere", "description": "Lets you sprint where the story would stop you.", "category": "movement", "type": "freeze", "target": {"class": "FirstPersonController", "path": "localPlayer.canSprint", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "always-jump", "name": "Jump anywhere", "category": "movement", "type": "freeze", "target": {"class": "FirstPersonController", "path": "localPlayer.canJump", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F2"}
+  ]
+}

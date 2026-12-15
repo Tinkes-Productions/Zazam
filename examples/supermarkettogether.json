@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "game": {"name": "Supermarket Together", "steamAppId": 2709570, "exe": "Supermarket Together.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "Mirror.NetworkServer", "path": "connections.Count", "scope": "static"}, "valueType": "int", "equals": 1, "not": true},
+    "mode": "host-only",
+    "hostCheck": {"target": {"class": "Mirror.NetworkServer", "path": "active", "scope": "static"}, "valueType": "bool", "equals": true}
+  },
+  "mods": [
+    {"id": "add-funds", "name": "Add $1,000", "description": "The store's money. Works when you play alone or host.", "category": "inventory", "type": "add", "target": {"class": "GameData", "path": "Instance.gameFunds", "scope": "static"}, "valueType": "float", "value": 1000, "hotkey": "F1"},
+    {"id": "add-franchise-points", "name": "Add 5 franchise points", "description": "Points for store upgrades.", "category": "inventory", "type": "add", "target": {"class": "GameData", "path": "Instance.gameFranchisePoints", "scope": "static"}, "valueType": "int", "value": 5, "hotkey": "F2"},
+    {"id": "add-franchise-xp", "name": "Add 500 franchise XP", "category": "stats", "type": "add", "target": {"class": "GameData", "path": "Instance.gameFranchiseExperience", "scope": "static"}, "valueType": "int", "value": 500, "hotkey": "F3"},
+    {"id": "freeze-time", "name": "Freeze time of day", "description": "The day's clock stops where it was when you switched this on.", "category": "world", "type": "freeze", "target": {"class": "GameData", "path": "Instance.timeOfDay", "scope": "static"}, "valueType": "float", "value": 8, "keepEach": true, "hotkey": "F4"}
+  ]
+}

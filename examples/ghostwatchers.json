@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "game": {"name": "Ghost Watchers", "steamAppId": 1850740, "exe": "Ghost Watchers.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "NetworkManager", "path": "SinglePlayer", "scope": "static"}, "valueType": "bool", "equals": false},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "add-dollars", "name": "Add $500", "description": "Money for equipment, kept in your own profile.", "category": "inventory", "type": "add", "target": {"class": "Donteco.PlayerProfile", "path": "Dollars", "scope": "static"}, "valueType": "int", "value": 500, "hotkey": "F1"},
+    {"id": "immortal", "name": "Immortal", "description": "Ghosts can't kill you.", "category": "player", "type": "toggle", "target": {"class": "PlayerHealth", "path": "IsImmortal", "scope": "all"}, "valueType": "bool", "hotkey": "F2", "note": "Every player on your screen gets it. As host your friends may become immortal too."},
+    {"id": "max-health", "name": "Max health", "category": "player", "type": "slider", "target": {"class": "PlayerHealth", "path": "MaxHealth", "scope": "static"}, "valueType": "int", "value": 100, "min": 10, "max": 1000},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "PlayerMovementController", "path": "MovementSpeed", "scope": "static"}, "valueType": "float", "min": 0.5, "max": 20},
+    {"id": "run-speed", "name": "Run speed", "category": "movement", "type": "slider", "target": {"class": "PlayerMovementController", "path": "RunSpeed", "scope": "static"}, "valueType": "float", "min": 0.5, "max": 30}
+  ]
+}

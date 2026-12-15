@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "game": {"name": "The Forest", "steamAppId": 242760, "exe": "TheForest.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "GameSetup", "path": "Mode", "scope": "static"}, "valueType": "int", "equals": 1}, "mode": "co-op"},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "Stats.Health", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "Stats.Stamina", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-energy", "name": "Infinite energy", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "Stats.Energy", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "no-hunger", "name": "Never hungry", "description": "Your stomach stays full.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "Stats.Fullness", "scope": "static"}, "valueType": "float", "value": 1, "hotkey": "F4"},
+    {"id": "no-thirst", "name": "Never thirsty", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "Stats.Thirst", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F5"},
+    {"id": "full-sanity", "name": "Full sanity", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "Stats.Sanity.CurrentSanity", "scope": "static"}, "valueType": "float", "value": 100},
+    {"id": "full-battery", "name": "Infinite flashlight battery", "category": "inventory", "type": "freeze", "target": {"class": "LocalPlayer", "path": "Stats.BatteryCharge", "scope": "static"}, "valueType": "float", "value": 100},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "FpCharacter.walkSpeed", "scope": "static"}, "valueType": "float", "min": 0, "max": 20, "step": 0.5},
+    {"id": "run-speed", "name": "Run speed", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "FpCharacter.runSpeed", "scope": "static"}, "valueType": "float", "min": 0, "max": 40, "step": 1},
+    {"id": "jump-height", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "FpCharacter.jumpHeight", "scope": "static"}, "valueType": "float", "min": 0, "max": 20, "step": 0.5}
+  ]
+}

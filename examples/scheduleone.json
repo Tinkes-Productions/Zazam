@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "game": {"name": "Schedule I", "steamAppId": 3164500, "exe": "Schedule I.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "Lobby", "path": "instance.LobbyID", "scope": "static"}, "valueType": "int", "equals": 0, "not": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerHealth", "path": "CurrentHealth", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Sprint as long as you like.", "category": "player", "type": "freeze", "target": {"class": "PlayerMovement", "path": "CurrentStaminaReserve", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "set-cash", "name": "Set cash", "description": "The cash in your pocket.", "category": "inventory", "type": "slider", "target": {"class": "PlayerInventory", "path": "cashInstance.Balance", "scope": "all"}, "valueType": "float", "min": 0, "max": 999999, "step": 1000},
+    {"id": "add-cash", "name": "Add 1000 cash", "category": "inventory", "type": "add", "target": {"class": "PlayerInventory", "path": "cashInstance.Balance", "scope": "all"}, "valueType": "float", "value": 1000, "hotkey": "F3"},
+    {"id": "cash-x2", "name": "Cash x2", "description": "Cash from deals counts double while this is on. Buying costs the normal amount.", "category": "inventory", "type": "gain", "target": {"class": "PlayerInventory", "path": "cashInstance.Balance", "scope": "all"}, "valueType": "float", "value": 2},
+    {"id": "set-bank", "name": "Set bank balance", "description": "The money in your bank account (ATM and online payments).", "category": "inventory", "type": "slider", "target": {"class": "MoneyManager", "path": "onlineBalance", "scope": "all"}, "valueType": "float", "min": 0, "max": 9999999, "step": 10000},
+    {"id": "add-bank", "name": "Add 10000 to the bank", "category": "inventory", "type": "add", "target": {"class": "MoneyManager", "path": "onlineBalance", "scope": "all"}, "valueType": "float", "value": 10000},
+    {"id": "set-xp", "name": "Set XP", "description": "XP toward your next rank.", "category": "stats", "type": "slider", "target": {"class": "LevelManager", "path": "XP", "scope": "all"}, "valueType": "int", "min": 0, "max": 100000, "step": 500},
+    {"id": "police-ignore", "name": "Police ignore you", "description": "The game's own switch that makes officers ignore players.", "category": "stealth", "type": "freeze", "target": {"class": "PoliceOfficer", "path": "IgnorePlayers", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F4"},
+    {"id": "move-speed", "name": "Move speed", "description": "1 is normal.", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "StaticMoveSpeedMultiplier", "scope": "static"}, "valueType": "float", "min": 0.5, "max": 5, "step": 0.25},
+    {"id": "jump-height", "name": "Jump height", "description": "1 is normal.", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "JumpMultiplier", "scope": "static"}, "valueType": "float", "min": 0.5, "max": 5, "step": 0.25},
+    {"id": "low-gravity", "name": "Low gravity", "category": "movement", "type": "freeze", "target": {"class": "PlayerMovement", "path": "GravityMultiplier", "scope": "static"}, "valueType": "float", "value": 0.3},
+    {"id": "stop-time", "name": "Stop time", "description": "The clock stands still.", "category": "world", "type": "freeze", "target": {"class": "ScheduleOne.GameTime.TimeManager", "path": "TimeSpeedMultiplier", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F5"},
+    {"id": "time-speed", "name": "Time speed", "description": "How fast the clock runs; 1 is normal.", "category": "world", "type": "slider", "target": {"class": "ScheduleOne.GameTime.TimeManager", "path": "TimeSpeedMultiplier", "scope": "all"}, "valueType": "float", "min": 0, "max": 10, "step": 0.5}
+  ]
+}

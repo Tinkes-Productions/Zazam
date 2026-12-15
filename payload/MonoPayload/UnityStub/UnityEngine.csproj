@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A reference-only stand-in for the game's own UnityEngine.dll, so
+       MonoPayload builds without a game.
+
+       BepInEx 5 itself is compiled against an assembly called UnityEngine,
+       and every Unity game since 2017.2 has a UnityEngine.dll that forwards
+       those types to the real modules (UnityEngine.CoreModule and others).
+       So the plugin refers to [UnityEngine]UnityEngine.GameObject and so on,
+       exactly like BepInEx, and inside the game the real UnityEngine.dll
+       answers. The stub is never copied next to the plugin.
+
+       Only what MonoPayload uses is here, with the same names, signatures and
+       enum values as in Unity. Add to it only by copying Unity's own API. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>UnityEngine</AssemblyName>
+    <RootNamespace>UnityEngine</RootNamespace>
+    <!-- Unity's assemblies are version 0.0.0.0. -->
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <FileVersion>0.0.0.0</FileVersion>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+</Project>

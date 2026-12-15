@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "Shadow Tactics: Blades of the Shogun", "steamAppId": 418240, "exe": "Shadow Tactics.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "immortal", "name": "Immortal heroes", "description": "The game's own immortality for your five heroes: no hit kills them.", "category": "player", "type": "freeze", "target": {"class": "MiCharacterHealthPlayer", "path": "m_bImmortal", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Each hero keeps their health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "MiCharacterHealthPlayer", "path": "m_iHealth", "scope": "all"}, "valueType": "int", "value": 4, "keepEach": true, "hotkey": "F2"}
+  ]
+}

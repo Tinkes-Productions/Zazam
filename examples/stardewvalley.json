@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "game": {"name": "Stardew Valley", "steamAppId": 413150, "exe": "Stardew Valley.exe", "engine": "dotnet"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "StardewValley.Game1", "path": "multiplayerMode", "scope": "static"}, "valueType": "int", "equals": 2}, "mode": "co-op"},
+  "mods": [
+    {"id": "set-money", "name": "Set gold", "description": "The farm's gold.", "category": "inventory", "type": "slider", "target": {"class": "StardewValley.FarmerTeam", "path": "money.value", "scope": "all"}, "valueType": "int", "min": 0, "max": 99999999, "step": 10000, "hotkey": "F1", "note": "With separate wallets in co-op each player has their own gold, which this does not change."},
+    {"id": "add-money", "name": "Add 10000 gold", "category": "inventory", "type": "add", "target": {"class": "StardewValley.FarmerTeam", "path": "money.value", "scope": "all"}, "valueType": "int", "value": 10000, "hotkey": "F2"},
+    {"id": "money-x2", "name": "Gold x2", "description": "Gold from shipping and selling counts double while this is on. Buying costs the normal amount.", "category": "inventory", "type": "gain", "target": {"class": "StardewValley.FarmerTeam", "path": "money.value", "scope": "all"}, "valueType": "int", "value": 2},
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "Keeps your energy where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "StardewValley.Game1", "path": "_player.netStamina.value", "scope": "static"}, "valueType": "float", "value": 270, "keepEach": true, "hotkey": "F3"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on, in the mines too.", "category": "player", "type": "freeze", "target": {"class": "StardewValley.Game1", "path": "_player.health", "scope": "static"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F4"},
+    {"id": "stop-time", "name": "Stop time", "description": "The clock stands still: days last as long as you want.", "category": "world", "type": "freeze", "target": {"class": "StardewValley.Game1", "path": "gameTimeInterval", "scope": "static"}, "valueType": "int", "value": 0, "hotkey": "F5"},
+    {"id": "set-time", "name": "Set time of day", "description": "600 is 6:00 am, 1300 is 1:00 pm, 2400 is midnight.", "category": "world", "type": "slider", "target": {"class": "StardewValley.Game1", "path": "timeOfDay", "scope": "static"}, "valueType": "int", "min": 600, "max": 2500, "step": 100, "note": "Use whole hours like 900 or 1400: the game counts minutes in tens."},
+    {"id": "set-qi-gems", "name": "Set Qi gems", "category": "inventory", "type": "slider", "target": {"class": "StardewValley.Game1", "path": "_player.netQiGems.value", "scope": "static"}, "valueType": "int", "min": 0, "max": 9999, "step": 100},
+    {"id": "set-club-coins", "name": "Set casino coins", "description": "Qi coins for the Casino in the Oasis.", "category": "inventory", "type": "slider", "target": {"class": "StardewValley.Game1", "path": "_player.clubCoins", "scope": "static"}, "valueType": "int", "min": 0, "max": 9999999, "step": 10000},
+    {"id": "set-max-energy", "name": "Set max energy", "description": "270 at the start, 508 with every Stardrop.", "category": "player", "type": "slider", "target": {"class": "StardewValley.Game1", "path": "_player.maxStamina.value", "scope": "static"}, "valueType": "int", "min": 270, "max": 1000, "step": 10},
+    {"id": "set-max-health", "name": "Set max health", "description": "100 at the start, more with combat levels.", "category": "player", "type": "slider", "target": {"class": "StardewValley.Game1", "path": "_player.maxHealth", "scope": "static"}, "valueType": "int", "min": 100, "max": 1000, "step": 10}
+  ]
+}

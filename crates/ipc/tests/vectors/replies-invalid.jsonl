@@ -1,0 +1,16 @@
+{"seq":1,"ok":true,"error":{"code":"internal","message":"x"}}
+{"seq":1,"ok":false}
+{"seq":1,"ok":false,"value":1,"error":{"code":"internal","message":"x"}}
+{"seq":1,"ok":true,"value":1,"status":{"protocol":1,"payloadVersion":"a","unityVersion":"b"}}
+{"seq":1,"ok":true,"value":"text"}
+{"seq":1,"ok":true,"value":[1]}
+{"seq":1,"ok":true,"extra":1}
+{"ok":true}
+{"seq":1,"ok":true,"count":2}
+{"seq":1,"ok":true,"value":1,"count":0}
+{"seq":1,"ok":true,"value":1,"count":-1}
+{"seq":1,"ok":true,"written":0}
+{"seq":1,"ok":true,"value":1,"written":1}
+{"seq":1,"ok":false,"written":1,"error":{"code":"internal","message":"x"}}
+{"seq":9,"ok":true,"found":[],"value":1}
+{"seq":9,"ok":false,"found":[],"error":{"code":"internal","message":"x"}}

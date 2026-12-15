@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "game": {"name": "ENDLESS Zone", "steamAppId": 1368450, "exe": "EndlessZone.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-ammo", "name": "Infinite ammo", "description": "Your ammo stays where it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "Player", "path": "m_currentAmmo", "scope": "all"}, "valueType": "int", "value": 30, "keepEach": true, "hotkey": "F1"}
+  ]
+}

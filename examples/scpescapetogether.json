@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "game": {"name": "SCP: Escape Together", "steamAppId": 1394270, "exe": "SCP_ET.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "Mirror.NetworkServer", "path": "connections.Count", "scope": "static"}, "valueType": "int", "equals": 1, "not": true},
+    "mode": "host-only",
+    "hostCheck": {"target": {"class": "Mirror.NetworkServer", "path": "active", "scope": "static"}, "valueType": "bool", "equals": true}
+  },
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own god mode for you. Only in your own lobby: cheats switch off on other people's and public servers.", "category": "player", "type": "toggle", "target": {"class": "PlayerMain", "path": "localPlayer.GodMode", "scope": "static"}, "valueType": "bool", "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "category": "player", "type": "freeze", "target": {"class": "PlayerMain", "path": "localPlayer.healthController.health", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "max-health", "name": "Max health", "category": "player", "type": "slider", "target": {"class": "PlayerMain", "path": "localPlayer.maxHealth", "scope": "static"}, "valueType": "float", "value": 100, "min": 10, "max": 1000},
+    {"id": "speed", "name": "Move speed", "description": "A multiplier: 1 is normal.", "category": "movement", "type": "slider", "target": {"class": "PlayerMovementController", "path": "speedMulti", "scope": "all"}, "valueType": "float", "value": 1, "min": 0.5, "max": 5, "note": "If this changes friends on your screen too, report it."}
+  ]
+}

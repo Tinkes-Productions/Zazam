@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "game": {"name": "Graveyard Keeper", "steamAppId": 599140, "exe": "Graveyard Keeper.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "Keeps your energy where it was when you switched this on: work all day.", "category": "player", "type": "freeze", "target": {"class": "MainGame", "path": "me.player.energy", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "MainGame", "path": "me.player.hp", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "steady-sanity", "name": "Steady sanity", "description": "Keeps your sanity where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "MainGame", "path": "me.player.sanity", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "add-money", "name": "Add money", "description": "Adds 10000 to your purse: one gold coin if the game counts in coppers.", "category": "inventory", "type": "add", "target": {"class": "MainGame", "path": "me.player._data._params._money", "scope": "static"}, "valueType": "float", "value": 10000, "hotkey": "F4", "note": "Untested: check how much the purse grows and tell us."},
+    {"id": "add-gratitude", "name": "Add 50 gratitude points", "description": "The points the church's donations and sermons give.", "category": "stats", "type": "add", "target": {"class": "MainGame", "path": "me.player.gratitude_points", "scope": "static"}, "valueType": "float", "value": 50, "hotkey": "F5"}
+  ]
+}

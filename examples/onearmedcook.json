@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "One-armed cook", "steamAppId": 1977530, "exe": "OAC-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all"}, "valueType": "int", "equals": 3, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "walk-speed", "name": "Walk speed", "description": "The game starts at 600.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.MaxWalkSpeed", "scope": "all"}, "valueType": "float", "value": 600, "min": 100, "max": 3000},
+    {"id": "jump", "name": "Jump height", "description": "The game starts at 420.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.JumpZVelocity", "scope": "all"}, "valueType": "float", "value": 420, "min": 100, "max": 3000},
+    {"id": "gravity", "name": "Gravity", "description": "1 is normal, less floats.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.GravityScale", "scope": "all"}, "valueType": "float", "value": 1, "min": 0.1, "max": 3},
+    {"id": "extra-jumps", "name": "Jumps in the air", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.JumpMaxCount", "scope": "all"}, "valueType": "int", "value": 1, "min": 1, "max": 10}
+  ]
+}

@@ -1,0 +1,567 @@
+{
+  "about": "The kinds of game values Find values looks for, in every engine. The app (Rust) reads this file; the plugin's ValueKinds.g.cs is made from it (cargo test -p zazam-core with ZAZAM_UPDATE_GENERATED=1). Words are lower case; a phrase is words in a row, like 'walk speed' in MaxWalkSpeed.",
+  "minScore": 8,
+  "groups": [
+    {
+      "id": "player",
+      "name": "Player",
+      "wants": [
+        { "label": "Infinite health or god mode", "kinds": ["health", "god", "health-lost"], "guides": ["health", "health-bar"] }
+      ]
+    },
+    {
+      "id": "shooting",
+      "name": "Shooting",
+      "wants": [
+        { "label": "Infinite ammo", "kinds": ["ammo", "switch-ammo"], "guides": ["ammo"] },
+        { "label": "No reload", "kinds": ["reload", "switch-reload"], "guides": ["ammo"] }
+      ]
+    },
+    {
+      "id": "movement",
+      "name": "Movement",
+      "wants": [
+        { "label": "Walk speed", "kinds": ["walk-speed", "speed"], "guides": ["walk-speed"] },
+        { "label": "Run speed", "kinds": ["run-speed"], "guides": ["run-speed"] }
+      ]
+    },
+    {
+      "id": "detection",
+      "name": "Detection",
+      "wants": [
+        { "label": "No detection", "kinds": ["detection", "visibility", "stealth", "switch-detection"], "guides": ["detection"] }
+      ]
+    },
+    {
+      "id": "money",
+      "name": "Money and resources",
+      "wants": [
+        { "label": "Infinite or set money", "kinds": ["money", "resources", "switch-money"], "guides": ["money"] }
+      ]
+    },
+    {
+      "id": "survival",
+      "name": "Survival",
+      "wants": [
+        { "label": "Infinite stamina", "kinds": ["stamina", "switch-stamina", "stamina-lost"], "guides": ["health-bar"] },
+        { "label": "No hunger, thirst and the other needs", "kinds": ["needs", "switch-needs"], "guides": ["health-bar"] }
+      ]
+    },
+    {
+      "id": "crafting",
+      "name": "Crafting and building",
+      "wants": [
+        { "label": "Free or instant crafting", "kinds": ["crafting", "switch-crafting"], "guides": ["money"] },
+        { "label": "Free or instant building", "kinds": ["building", "switch-building"], "guides": ["money"] }
+      ]
+    },
+    {
+      "id": "items",
+      "name": "Items",
+      "wants": [
+        { "label": "Infinite items", "kinds": ["items", "switch-items", "stack-size"], "guides": ["number"] },
+        { "label": "No durability loss", "kinds": ["durability", "switch-durability"], "guides": ["health-bar"] }
+      ]
+    },
+    {
+      "id": "abilities",
+      "name": "Abilities",
+      "wants": [
+        { "label": "No cooldowns", "kinds": ["cooldown", "switch-cooldown"], "guides": ["cooldown"] },
+        { "label": "Infinite mana or ability energy", "kinds": ["mana", "switch-mana", "mana-lost"], "guides": ["health-bar"] },
+        { "label": "Set ability or skill points", "kinds": ["ability-points"], "guides": ["number"] },
+        { "label": "Unlock all abilities", "kinds": ["unlock"], "guides": [] }
+      ]
+    },
+    {
+      "id": "progress",
+      "name": "Progress",
+      "wants": [
+        { "label": "Set XP, level or skill points", "kinds": ["xp", "level", "switch-xp"], "guides": ["number"] }
+      ]
+    },
+    {
+      "id": "world",
+      "name": "World and time",
+      "wants": [
+        { "label": "Set or stop the time of day", "kinds": ["time-of-day"], "guides": ["number"] },
+        { "label": "Weather", "kinds": ["weather"], "guides": [] },
+        { "label": "Game speed (slow motion)", "kinds": ["game-speed"], "guides": [] },
+        { "label": "Fewer or no enemy spawns", "kinds": ["spawn"], "guides": [] },
+        { "label": "Freeze enemies and NPCs", "kinds": ["ai-freeze"], "guides": [] },
+        { "label": "Gravity", "kinds": ["gravity"], "guides": [] }
+      ]
+    },
+    {
+      "id": "vehicles",
+      "name": "Vehicles",
+      "wants": [
+        { "label": "Infinite fuel or boost", "kinds": ["vehicle", "switch-vehicle"], "guides": ["health-bar"] }
+      ]
+    },
+    { "id": "other", "name": "Other", "wants": [] }
+  ],
+  "kinds": [
+    {
+      "id": "god", "label": "God mode", "group": "player", "category": "player", "score": 14, "switchOnly": true,
+      "words": ["god", "godmode", "invincible", "invulnerable", "immortal", "invincibility", "nodamage", "demigod"],
+      "phrases": ["no damage", "take no damage"],
+      "keep": ["damage"],
+      "plan": { "type": "toggle" }, "noun": "god mode"
+    },
+    {
+      "id": "noclip", "label": "No clip", "group": "movement", "category": "movement", "score": 12, "switchOnly": true,
+      "words": ["noclip"],
+      "phrases": ["no clip", "fly mode", "flying mode", "free fly", "ghost mode"],
+      "plan": { "type": "toggle" }, "noun": "no clip"
+    },
+    {
+      "id": "stealth", "label": "Invisible", "group": "detection", "category": "stealth", "score": 12, "switchOnly": true,
+      "words": ["invisible", "invisibility", "undetectable", "undetected", "unseen"],
+      "plan": { "type": "toggle" }, "noun": ""
+    },
+    {
+      "id": "health", "label": "Health", "group": "player", "category": "player", "score": 14,
+      "words": ["health", "hp", "hitpoints", "hitpoint", "life", "vitality"],
+      "phrases": ["hit points"],
+      "plan": { "type": "freeze", "fallback": 100 }, "noun": "health"
+    },
+    {
+      "id": "lives", "label": "Lives", "group": "player", "category": "player", "score": 12,
+      "words": ["lives", "respawns", "continues"],
+      "plan": { "type": "freeze", "fallback": 9 }, "noun": "lives"
+    },
+    {
+      "id": "detection", "label": "Detection", "group": "detection", "category": "stealth", "score": 13,
+      "words": ["detection", "detected", "suspicion", "suspicious", "alert", "alerted", "alertness", "awareness", "noticed", "spotted", "wanted", "alarm", "threat", "exposure"],
+      "phrases": ["wanted level", "alert level", "search level", "heat level", "heat meter", "police heat", "pursuit heat", "heat rating"],
+      "keep": ["timer"], "plan": { "type": "zero" }, "noun": "detection"
+    },
+    {
+      "id": "visibility", "label": "Visibility", "group": "detection", "category": "stealth", "score": 9,
+      "words": ["visibility", "noise", "loudness", "conspicuousness"],
+      "phrases": ["light level", "noise level", "sound level", "light gem"],
+      "plan": { "type": "zero" }, "noun": ""
+    },
+    {
+      "id": "reload", "label": "Reload", "group": "shooting", "category": "combat", "score": 12,
+      "words": ["reload", "reloading", "reloadtime", "reloadspeed"],
+      "phrases": ["reload speed", "reload time", "reload duration", "reload delay", "reload rate"],
+      "keep": ["time", "duration", "delay", "rate", "speed", "to", "timer"],
+      "plan": { "type": "zero" }, "noun": "reload", "name": "No reload",
+      "alts": [
+        { "words": ["speed", "rate", "multiplier", "mult", "factor"], "plan": { "type": "slider", "factor": 10 }, "noun": "reload speed" }
+      ]
+    },
+    {
+      "id": "fire-rate", "label": "Fire rate", "group": "shooting", "category": "combat", "score": 11,
+      "words": ["firerate", "rof", "rpm", "refire", "firedelay", "firecooldown"],
+      "phrases": ["fire rate", "rate of fire", "fire delay", "fire interval", "fire cooldown", "shot delay", "shoot delay", "shot interval", "time between shots", "refire rate", "refire delay", "rounds per minute", "shots per second", "attack speed"],
+      "keep": ["rate", "delay", "time", "cooldown", "speed", "to", "timer"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "fire rate",
+      "alts": [
+        { "words": ["delay", "interval", "cooldown", "time", "between"], "plan": { "type": "zero" }, "name": "Rapid fire" }
+      ]
+    },
+    {
+      "id": "recoil", "label": "Recoil", "group": "shooting", "category": "combat", "score": 11,
+      "words": ["recoil", "kickback"],
+      "phrases": ["camera kick", "weapon kick", "gun kick"],
+      "keep": ["scale", "factor"],
+      "plan": { "type": "zero" }, "noun": "recoil"
+    },
+    {
+      "id": "spread", "label": "Spread", "group": "shooting", "category": "combat", "score": 10,
+      "words": ["spread", "sway", "inaccuracy", "deviation", "dispersion"],
+      "phrases": ["aim sway", "weapon sway", "bullet spread", "aim spread", "hip fire spread"],
+      "keep": ["scale", "factor", "angle"],
+      "plan": { "type": "zero" }, "noun": "spread"
+    },
+    {
+      "id": "health-lost", "label": "Health lost (0 is full health)", "group": "player", "category": "player", "score": 14,
+      "words": ["healthlost"],
+      "plan": { "type": "zero" }, "noun": "health loss"
+    },
+    {
+      "id": "stamina-lost", "label": "Stamina lost (0 is full)", "group": "survival", "category": "player", "score": 12,
+      "words": ["staminalost"],
+      "plan": { "type": "zero" }, "noun": "stamina loss"
+    },
+    {
+      "id": "mana-lost", "label": "Magicka or energy lost (0 is full)", "group": "abilities", "category": "player", "score": 12,
+      "words": ["manalost"],
+      "plan": { "type": "zero" }, "noun": "magicka loss"
+    },
+    {
+      "id": "stamina", "label": "Stamina", "group": "survival", "category": "player", "score": 12,
+      "words": ["stamina", "endurance", "breath", "oxygen"],
+      "plan": { "type": "freeze", "fallback": 100 }, "noun": "stamina"
+    },
+    {
+      "id": "crafting", "label": "Crafting", "group": "crafting", "category": "crafting", "score": 12,
+      "words": ["craft", "crafting", "crafted", "fabrication", "fabricator", "recipe", "recipes"],
+      "phrases": ["craft time", "crafting time", "craft speed", "crafting speed", "craft cost", "crafting cost", "free craft", "free crafting", "instant craft", "instant crafting"],
+      "keep": ["time", "duration", "cost", "speed", "delay", "timer"],
+      "plan": { "type": "zero" }, "noun": "crafting", "name": "Instant crafting",
+      "alts": [
+        { "words": ["cost", "costs", "price", "materials", "ingredients", "requirements", "required"], "plan": { "type": "zero" }, "name": "Free crafting" },
+        { "words": ["speed", "rate", "multiplier"], "plan": { "type": "slider", "factor": 10 }, "noun": "crafting speed" }
+      ]
+    },
+    {
+      "id": "building", "label": "Building", "group": "crafting", "category": "crafting", "score": 11,
+      "words": ["build", "building", "construction", "construct", "placement", "blueprint"],
+      "phrases": ["build time", "building time", "build cost", "building cost", "construction time", "construction cost", "free build", "free building", "instant build", "creative mode"],
+      "keep": ["time", "duration", "cost", "speed", "delay", "timer"],
+      "plan": { "type": "zero" }, "noun": "building", "name": "Instant building",
+      "alts": [
+        { "words": ["cost", "costs", "price", "materials", "requirements", "required"], "plan": { "type": "zero" }, "name": "Free building" },
+        { "words": ["speed", "rate", "multiplier"], "plan": { "type": "slider", "factor": 10 }, "noun": "building speed" }
+      ]
+    },
+    {
+      "id": "research", "label": "Research", "group": "crafting", "category": "crafting", "score": 10,
+      "words": ["research", "researching", "tech", "technology", "upgrade", "upgrading"],
+      "phrases": ["research time", "upgrade time", "research cost", "upgrade cost"],
+      "keep": ["time", "duration", "cost", "speed", "timer"],
+      "plan": { "type": "zero" }, "noun": "research", "name": "Instant research",
+      "alts": [
+        { "words": ["cost", "costs", "price", "requirements"], "plan": { "type": "zero" }, "name": "Free upgrades and research" },
+        { "words": ["speed", "rate", "multiplier"], "plan": { "type": "slider", "factor": 10 }, "noun": "research speed" }
+      ]
+    },
+    {
+      "id": "cooldown", "label": "Cooldown", "group": "abilities", "category": "combat", "score": 11,
+      "words": ["cooldown", "cooldowns", "recharge", "recharging"],
+      "phrases": ["ability cooldown", "skill cooldown", "ultimate charge", "ability charge", "recharge time"],
+      "keep": ["time", "duration", "delay", "timer", "cooldown", "rate", "to"],
+      "plan": { "type": "zero" }, "noun": "cooldown", "name": "No cooldowns",
+      "alts": [
+        { "words": ["speed", "rate", "multiplier"], "plan": { "type": "slider", "factor": 10 }, "noun": "cooldown speed" },
+        { "words": ["charge", "charges", "ultimate", "meter"], "plan": { "type": "freeze", "fallback": 100 }, "name": "Always charged" }
+      ]
+    },
+    {
+      "id": "mana", "label": "Mana", "group": "abilities", "category": "player", "score": 12,
+      "words": ["mana", "magicka", "energy", "adrenaline", "rage", "fury", "spirit", "essence", "focus", "willpower", "chi", "psi", "ultimate"],
+      "phrases": ["ability energy", "special meter", "ultimate meter", "magic points", "power meter"],
+      "plan": { "type": "freeze", "fallback": 100 }, "noun": ""
+    },
+    {
+      "id": "ability-points", "label": "Ability points", "group": "abilities", "category": "stats", "score": 13,
+      "words": ["skillpoints", "perkpoints", "talentpoints", "abilitypoints", "attributepoints"],
+      "phrases": ["skill points", "perk points", "talent points", "ability points", "attribute points", "skill point", "perk point", "upgrade tokens"],
+      "plan": { "type": "slider", "max": 9999 }, "noun": "ability points"
+    },
+    {
+      "id": "time-of-day", "label": "Time of day", "group": "world", "category": "world", "score": 16,
+      "words": ["daytime", "timeofday", "hour", "hours", "clock"],
+      "phrases": ["time of day", "day time", "current time", "game time", "world time", "in game time", "current hour", "day night"],
+      "keep": ["time", "timer"],
+      "plan": { "type": "slider", "max": 24 }, "noun": "time of day",
+      "alts": [
+        { "words": ["speed", "rate", "scale", "multiplier", "length", "duration"], "plan": { "type": "slider", "factor": 10 }, "noun": "day length" }
+      ]
+    },
+    {
+      "id": "game-speed", "label": "Game speed", "group": "world", "category": "world", "score": 14,
+      "words": ["timescale", "timedilation", "gamespeed", "slowmo", "slowmotion"],
+      "phrases": ["time scale", "time dilation", "game speed", "global time", "world speed", "slow motion", "bullet time"],
+      "keep": ["time", "scale", "speed"],
+      "plan": { "type": "slider", "factor": 4 }, "noun": "game speed"
+    },
+    {
+      "id": "weather", "label": "Weather", "group": "world", "category": "world", "score": 16,
+      "words": ["rain", "snow", "fog", "storm", "blizzard", "precipitation", "wetness"],
+      "phrases": ["rain intensity", "storm intensity", "fog density", "wind strength"],
+      "keep": ["scale"],
+      "plan": { "type": "zero" }, "noun": "", "name": "Clear weather"
+    },
+    {
+      "id": "spawn", "label": "Enemy spawns", "group": "world", "category": "world", "score": 13,
+      "words": ["spawnrate", "spawning", "spawns", "maxenemies", "enemycount"],
+      "phrases": ["spawn rate", "spawn chance", "spawn count", "max enemies", "max spawns", "enemy count", "enemies per wave", "wave size", "horde size", "max ai", "ai count", "spawn amount"],
+      "keep": ["rate", "chance", "size", "timer"],
+      "plan": { "type": "zero" }, "noun": "enemy spawns",
+      "alts": [
+        { "words": ["delay", "timer", "time", "interval", "cooldown"], "plan": { "type": "slider", "factor": 10 }, "noun": "time between spawns" }
+      ]
+    },
+    {
+      "id": "ai-freeze", "label": "Freeze NPCs", "group": "world", "category": "world", "score": 22, "switchOnly": true,
+      "words": ["freezeai", "disableai", "aidisabled", "aifrozen", "pauseai"],
+      "phrases": ["freeze ai", "disable ai", "ai disabled", "ai paused", "pause ai", "freeze enemies", "freeze npcs", "stop ai", "ignore player", "ignore the player", "ignore players", "ignores player", "ignores players", "ignore the players"],
+      "plan": { "type": "toggle" }, "noun": "freeze NPCs"
+    },
+    {
+      "id": "vehicle", "label": "Vehicle", "group": "vehicles", "category": "vehicles", "score": 12,
+      "words": ["fuel", "gas", "petrol", "nitro", "nitrous", "nos", "battery"],
+      "phrases": ["fuel level", "nitro amount", "boost amount", "battery charge", "battery level", "boost meter", "boost level", "boost fuel", "boost charge", "boost tank", "current boost", "turbo boost", "nitro boost"],
+      "plan": { "type": "freeze", "fallback": 100 }, "noun": ""
+    },
+    {
+      "id": "unlock", "label": "Unlock all", "group": "progress", "category": "stats", "score": 12, "switchOnly": true,
+      "words": ["unlockall", "unlockeverything"],
+      "phrases": ["unlock all", "all unlocked", "unlock everything", "everything unlocked", "unlock all abilities", "all skills unlocked", "unlock all skills"],
+      "plan": { "type": "toggle" }, "noun": "unlock all"
+    },
+    {
+      "id": "run-speed", "label": "Run speed", "group": "movement", "category": "movement", "score": 11,
+      "words": ["sprintspeed", "runspeed"],
+      "phrases": ["run speed", "running speed", "sprint speed", "sprinting speed", "sprint multiplier", "run multiplier", "sprint speed multiplier", "dash speed", "max run speed", "max sprint speed", "run boost", "sprint boost"],
+      "keep": ["speed", "factor"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "run speed"
+    },
+    {
+      "id": "crouch-speed", "label": "Crouch speed", "group": "movement", "category": "movement", "score": 10,
+      "words": ["crouchspeed", "sneakspeed"],
+      "phrases": ["crouch speed", "crouching speed", "walk speed crouched", "sneak speed", "sneaking speed", "prone speed"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "crouch speed"
+    },
+    {
+      "id": "swim-speed", "label": "Swim speed", "group": "movement", "category": "movement", "score": 9,
+      "words": ["swimspeed"],
+      "phrases": ["swim speed", "swimming speed"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "swim speed"
+    },
+    {
+      "id": "walk-speed", "label": "Walk speed", "group": "movement", "category": "movement", "score": 11,
+      "words": ["walkspeed", "movespeed", "movementspeed"],
+      "phrases": ["walk speed", "walking speed", "move speed", "movement speed", "moving speed", "base speed", "movement multiplier", "move speed multiplier", "ground speed", "max speed"],
+      "keep": ["factor"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "walk speed"
+    },
+    {
+      "id": "jump", "label": "Jump", "group": "movement", "category": "movement", "score": 9,
+      "words": ["jump", "jumps"],
+      "phrases": ["jump height", "jump force", "jump power", "jump velocity", "jump boost", "jump impulse"],
+      "keep": ["height"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "jump"
+    },
+    {
+      "id": "gravity", "label": "Gravity", "group": "world", "category": "world", "score": 8,
+      "words": ["gravity"],
+      "keep": ["scale", "factor"],
+      "plan": { "type": "slider", "factor": 2 }, "noun": "gravity"
+    },
+    {
+      "id": "money", "label": "Money", "group": "money", "category": "inventory", "score": 14,
+      "words": ["money", "cash", "gold", "coins", "coin", "currency", "currencies", "credits", "funds", "dollars", "wallet", "gems", "bank", "balance", "bucks", "savings", "cents", "silver", "tokens", "souls", "shards", "crystals", "diamonds", "rubies", "bottlecaps", "dosh", "ptas", "pesetas", "peseta", "spinel", "spinels"],
+      "plan": { "type": "slider", "max": 999999 }, "noun": "money"
+    },
+    {
+      "id": "ammo", "label": "Ammo", "group": "shooting", "category": "combat", "score": 11,
+      "words": ["ammo", "ammunition", "bullets", "bullet", "magazine", "clip", "rounds", "shells", "arrows", "bolts", "grenades", "grenade", "throwables", "charges"],
+      "phrases": ["rounds in mag", "rounds in magazine"],
+      "plan": { "type": "freeze", "fallback": 99 }, "noun": "ammo"
+    },
+    {
+      "id": "speed", "label": "Speed", "group": "movement", "category": "movement", "score": 9,
+      "words": ["speed", "acceleration"],
+      "phrases": ["max velocity", "move velocity", "movement velocity", "walk velocity", "run velocity"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "speed"
+    },
+    {
+      "id": "armor", "label": "Armor", "group": "player", "category": "player", "score": 8,
+      "words": ["armor", "armour", "shield", "shields", "defense", "defence"],
+      "plan": { "type": "freeze", "fallback": 100 }, "noun": "armor"
+    },
+    {
+      "id": "needs", "label": "Needs", "group": "survival", "category": "player", "score": 10,
+      "words": ["hunger", "thirst", "fatigue", "sanity", "warmth", "calories", "food", "water", "sleep", "temperature", "hydration", "satiety", "tiredness", "exhaustion", "radiation", "infection", "bleeding", "poison"],
+      "keep": ["timer"], "plan": { "type": "freeze", "fallback": 100 }, "noun": ""
+    },
+    {
+      "id": "durability", "label": "Durability", "group": "items", "category": "inventory", "score": 9,
+      "words": ["durability", "wear", "integrity"],
+      "plan": { "type": "freeze", "fallback": 100 }, "noun": "durability"
+    },
+    {
+      "id": "xp", "label": "Experience", "group": "progress", "category": "stats", "score": 8,
+      "words": ["xp", "exp", "experience", "reputation", "fame", "prestige"],
+      "phrases": ["research points", "upgrade points"],
+      "plan": { "type": "slider", "max": 999999 }, "noun": "experience"
+    },
+    {
+      "id": "damage", "label": "Damage", "group": "shooting", "category": "combat", "score": 6,
+      "words": ["damage", "strength", "power"],
+      "keep": ["factor", "damage", "per"],
+      "plan": { "type": "slider", "factor": 10 }, "noun": "damage"
+    },
+    {
+      "id": "resources", "label": "Resources", "group": "money", "category": "inventory", "score": 10,
+      "words": ["resources", "resource", "materials", "material", "minerals", "mineral", "ores", "ore", "ingredients", "scrap", "salvage", "parts", "components", "supplies", "wood", "stone", "metal", "iron", "copper", "fabric", "chemicals", "electronics", "biomass"],
+      "plan": { "type": "slider", "max": 999999 }, "noun": ""
+    },
+    {
+      "id": "stack-size", "label": "Stack size", "group": "items", "category": "inventory", "score": 10,
+      "words": ["stacksize", "maxstack"],
+      "phrases": ["stack size", "max stack", "stack limit", "max stack size"],
+      "keep": ["size"],
+      "plan": { "type": "slider", "factor": 10 }, "noun": "stack size"
+    },
+    {
+      "id": "items", "label": "Items", "group": "items", "category": "inventory", "score": 9,
+      "words": ["stack", "quantity", "itemcount", "consumables", "potions", "potion", "medkits", "medkit", "bandages", "healthpacks", "lockpicks", "lockpick", "flares", "batteries"],
+      "phrases": ["item count", "item amount", "items count", "stack count"],
+      "plan": { "type": "freeze", "fallback": 99 }, "noun": ""
+    },
+    {
+      "id": "level", "label": "Level", "group": "progress", "category": "stats", "score": 8,
+      "words": ["level", "lvl", "rank", "tier"],
+      "phrases": ["player level", "character level", "skill level"],
+      "plan": { "type": "slider", "factor": 5 }, "noun": "level"
+    },
+    {
+      "id": "score", "label": "Score", "group": "progress", "category": "stats", "score": 8,
+      "words": ["score", "highscore", "kills"],
+      "plan": { "type": "slider", "max": 999999 }, "noun": "score"
+    },
+    {
+      "id": "carry", "label": "Carry weight", "group": "items", "category": "inventory", "score": 6,
+      "words": ["carry", "weight", "capacity", "encumbrance"],
+      "phrases": ["carry weight", "carry capacity", "max weight", "inventory slots"],
+      "plan": { "type": "slider", "factor": 10 }, "noun": "carry weight"
+    }
+  ],
+  "guides": [
+    {
+      "id": "ammo", "label": "Ammo in the magazine", "kind": "ammo", "start": "number", "types": ["i32", "f32"],
+      "first": "Type how many bullets are in your gun's magazine right now.",
+      "steps": [
+        { "say": "Shoot once or twice, then type the new number.", "expect": "number" },
+        { "say": "Reload, then type the new number.", "expect": "number" }
+      ],
+      "use": "freeze",
+      "tip": "Keeping the magazine full gives infinite ammo, and you never have to reload."
+    },
+    {
+      "id": "money", "label": "Money or a resource", "kind": "money", "start": "number", "types": ["i32", "f32", "i64"],
+      "first": "Type how much money (or how much of the resource) you have right now.",
+      "steps": [
+        { "say": "Buy, sell, pick up or spend some so the number changes, then type the new number.", "expect": "number" }
+      ],
+      "use": "set",
+      "tip": "Do this once for each currency or resource the game has."
+    },
+    {
+      "id": "health", "label": "Health (the game shows a number)", "kind": "health", "start": "number", "types": ["i32", "f32"],
+      "first": "Type your health as the game shows it.",
+      "steps": [
+        { "say": "Take a little damage, then type the new number.", "expect": "number" },
+        { "say": "Heal a little or wait until it changes, then type the new number.", "expect": "number" }
+      ],
+      "use": "freeze"
+    },
+    {
+      "id": "health-bar", "label": "Health (only a bar)", "kind": "health", "start": "unknown", "types": ["f32"],
+      "first": "Get hurt a little so your health bar is not full, then press Start.",
+      "steps": [
+        { "say": "Take a little damage, then press Next.", "expect": "down" },
+        { "say": "Don't get hurt or heal, then press Next.", "expect": "same" },
+        { "say": "Heal a little, then press Next.", "expect": "up" }
+      ],
+      "use": "freeze"
+    },
+    {
+      "id": "detection", "label": "Detection meter", "kind": "detection", "start": "unknown", "types": ["f32"],
+      "first": "Stay hidden so nobody notices you, then press Start.",
+      "steps": [
+        { "say": "Stay hidden for a moment, then press Next.", "expect": "same" },
+        { "say": "Let someone start to notice you so the meter fills a bit, then press Next.", "expect": "up" },
+        { "say": "Hide until the meter goes down, then press Next.", "expect": "down" }
+      ],
+      "use": "zero"
+    },
+    {
+      "id": "run-speed", "label": "Run speed", "kind": "run-speed", "start": "unknown", "types": ["f32"],
+      "first": "Walk forward without running, and press the Next key while you walk.",
+      "steps": [
+        { "say": "Run (sprint) and press the Next key while you run.", "expect": "up" },
+        { "say": "Walk again and press the Next key while you walk.", "expect": "down" },
+        { "say": "Keep walking and press the Next key.", "expect": "same" }
+      ],
+      "use": "slider",
+      "tip": "Some of the values found may be how fast you move right now. Try each: the right one changes your top speed."
+    },
+    {
+      "id": "walk-speed", "label": "Walk speed", "kind": "walk-speed", "start": "unknown", "types": ["f32"],
+      "first": "Crouch and move (or walk slowly), and press the Next key while you move.",
+      "steps": [
+        { "say": "Stand up and walk normally; press the Next key while you walk.", "expect": "up" },
+        { "say": "Crouch again and press the Next key while you move.", "expect": "down" },
+        { "say": "Keep moving crouched and press the Next key.", "expect": "same" }
+      ],
+      "use": "slider",
+      "tip": "Some of the values found may be how fast you move right now. Try each: the right one changes your top speed."
+    },
+    {
+      "id": "cooldown", "label": "Ability cooldown", "kind": "cooldown", "start": "unknown", "types": ["f32"],
+      "first": "Wait until your ability is ready to use, then press Start.",
+      "steps": [
+        { "say": "Use the ability, then press the Next key while it recharges.", "expect": "changed" },
+        { "say": "Wait a moment while it still recharges, then press the Next key.", "expect": "changed" },
+        { "say": "Wait until it is ready again, then press the Next key.", "expect": "changed" },
+        { "say": "Don't use it; press the Next key.", "expect": "same" }
+      ],
+      "use": "zero",
+      "tip": "A cooldown may count down to 0 or up to full. Try each value found: the right one makes the ability ready at once."
+    },
+    {
+      "id": "number", "label": "Any number on the screen", "kind": "other", "start": "number", "types": ["i32", "f32"],
+      "first": "Type the number as the game shows it.",
+      "steps": [
+        { "say": "Do something that changes it, then type the new number.", "expect": "number" }
+      ],
+      "use": "set"
+    }
+  ],
+  "memberPenalty": {
+    "initial": 10, "starting": 8, "dummy": 12, "crafted": 8,
+    "regen": 6, "regeneration": 6, "rate": 6, "delay": 7, "timer": 16, "time": 6, "duration": 7,
+    "cooldown": 7, "threshold": 7, "decay": 6, "drain": 5, "loss": 5, "cost": 6, "price": 6,
+    "reward": 6, "chance": 7, "radius": 8, "range": 6, "distance": 8, "offset": 8, "scale": 6,
+    "size": 7, "color": 16, "colour": 16, "sound": 14, "audio": 14, "anim": 8, "animation": 8,
+    "ui": 8, "span": 8, "display": 6, "effect": 6, "fx": 8, "smooth": 7, "lerp": 8, "debug": 8,
+    "old": 6, "last": 5, "prev": 6, "previous": 6, "default": 4, "min": 5, "minimum": 5,
+    "id": 16, "index": 16, "layer": 16, "mask": 16, "hash": 16, "percent": 3, "normalized": 4, "ratio": 6, "wwise": 14, "gui": 8, "heal": 6, "plane": 10, "camera": 10, "stick": 8, "damping": 8, "motion": 8, "bankid": 12, "acceleration": 10, "damageaction": 10, "priority": 20, "attribute": 8, "press": 10, "depth": 8, "focus": 6, "acquired": 6, "judge": 10,
+    "factor": 2, "enemy": 10, "curve": 8, "angle": 5, "icon": 16, "texture": 16, "mesh": 16,
+    "prefab": 16, "name": 16, "text": 16, "label": 16, "key": 8, "event": 8, "callback": 10,
+    "multiplayer": 4, "type": 16, "kind": 8, "sec": 8, "secs": 8, "seconds": 8, "msec": 8, "hold": 6, "request": 8, "backup": 8, "hitstop": 10, "emit": 10, "fatal": 4,
+    "alignment": 16, "align": 16, "hidden": 8, "stamp": 8, "streak": 10, "hair": 16, "fade": 8, "bloom": 16, "postprocess": 16, "blend": 8, "buddy": 8, "whitebalance": 16, "flicker": 10,
+    "status": 20, "state": 12, "insurance": 10, "period": 8, "grace": 8, "mined": 16, "earned": 16, "spent": 16, "collected": 14, "gathered": 14, "glow": 12, "tile": 10, "emissive": 12, "shader": 14, "carve": 12, "drunken": 12, "drunk": 12, "perlin": 14, "procedural": 12, "expensive": 14, "timeline": 14, "normal": 6, "damage": 8, "start": 10, "volume": 12, "lv": 14, "deco": 10, "mot": 10, "reduce": 8, "enable": 6,
+    "cursor": 14, "viewport": 14, "scroll": 10, "extrapolation": 14, "interpolation": 14, "jitter": 12, "flash": 16, "shake": 10, "during": 8, "won": 16, "trash": 10,
+    "autolevel": 14, "lifetime": 14, "demo": 12, "end": 10, "per": 10, "revive": 8, "override": 10, "grain": 12, "look": 10, "forced": 8, "buildings": 12, "bias": 10, "currentspeed": 12, "input": 12, "minute": 8, "minutes": 8, "dst": 12, "music": 14, "progression": 8, "generated": 12, "used": 12, "deal": 8, "daily": 6, "req": 10, "typewriter": 14, "cable": 10, "sold": 16, "to": 10, "whiz": 14, "target": 8, "gain": 8, "heartrate": 10, "enchantment": 10,
+    "creature": 10, "version": 14, "actors": 12, "instances": 12, "relevant": 12, "replication": 12, "volumes": 12, "height": 8, "random": 8, "flee": 12, "scan": 10, "spoil": 12, "sky": 12, "halo": 14, "atmosphere": 12, "contribution": 12, "rotation": 12, "rotate": 12, "turn": 10,
+    "onoff": 14, "quest": 12, "penalty": 14, "cached": 14, "reserved": 14, "powerup": 10, "tiemr": 7, "buildup": 14, "category": 12, "increase": 12, "delete": 12, "lastloaded": 14, "maxlevel": 12,
+    "date": 12, "upgradelevel": 12, "timeinterval": 12, "penetration": 12, "shout": 10, "days": 10,
+    "overlay": 14, "buff": 8, "kitchen": 12, "secondtimer": 10, "chargespeed": 12, "rankpoint": 12, "retry": 12, "bulk": 12, "memory": 12, "nest": 10, "volumetric": 14, "voluetric": 14, "fov": 14},
+  "classBonus": {
+    "player": 10, "character": 6, "hero": 6, "avatar": 6, "survivor": 6, "farmer": 6, "local": 4, "my": 3,
+    "pawn": 4, "stats": 4, "stat": 3, "inventory": 4, "wallet": 5, "economy": 4, "currency": 3,
+    "vitals": 5, "condition": 3, "health": 3, "needs": 3, "controller": 2, "manager": 2,
+    "progress": 2, "profile": 2, "game": 1, "run": 1, "save": 1, "data": 1,
+    "weapon": 4, "gun": 4, "firearm": 4, "rifle": 3, "pistol": 3, "shotgun": 3, "bow": 2,
+    "movement": 3, "locomotion": 3, "motor": 2, "stealth": 3, "visibility": 3, "detection": 3,
+    "resources": 3, "bank": 2, "shop": 1, "crafting": 3, "craft": 3, "building": 2, "build": 2, "ability": 3, "skill": 2, "abilities": 3, "world": 2, "sky": 2, "clock": 3, "daynight": 3, "car": 3, "vehicle": 3, "boat": 2, "plane": 2, "item": 2, "items": 2, "stack": 2
+  },
+  "classPenalty": {
+    "swrve": 22, "analytics": 20, "telemetry": 20, "metrics": 16,
+    "date": 14, "promotion": 14, "card": 8, "leaderboard": 16, "spline": 10, "interpolator": 10, "recipe": 8,
+    "enemy": 16, "enemies": 16, "npc": 14, "ai": 10, "monster": 14, "zombie": 14, "boss": 10,
+    "creature": 8, "animal": 8, "wildlife": 8, "mob": 8, "bot": 8, "ui": 12, "dlc": 10, "decal": 8,
+    "hud": 14, "bar": 8, "display": 8, "menu": 10, "audio": 12, "sound": 12, "music": 12, "anim": 8,
+    "animator": 8, "animation": 8, "effect": 8, "fx": 8, "particle": 12, "tutorial": 16,
+    "debug": 8, "camera": 8, "settings": 10, "options": 10, "editor": 12, "shader": 12,
+    "material": 10, "light": 8, "weather": 6, "door": 8, "prop": 6, "spawner": 8,
+    "projectile": 8, "trap": 8, "hazard": 8, "guard": 6, "soldier": 4, "police": 4, "turret": 10, "userdata": 14, "param": 8, "params": 8, "backup": 16, "phoneme": 20, "sequence": 6, "config": 10, "preset": 10, "request": 8, "wwise": 14, "gui": 14, "breakparts": 8, "motion": 10, "phonemesequence": 12, "camerazone": 8, "damping": 16, "updater": 10, "adsorber": 10, "corrector": 10, "chicken": 10, "analysis": 12, "autowalk": 10, "behaviortree": 10, "fsm": 8, "judge": 16, "keyitem": 10, "navigation": 12, "configuration": 10, "gimmick": 6, "scope": 6, "shell": 6, "generator": 6, "sequenceplayer": 22, "movieplayer": 22, "audioplayer": 22, "soundplayer": 22, "videoplayer": 22, "musicplayer": 22, "animationplayer": 22, "animplayer": 22, "motionplayer": 22, "effectplayer": 22, "timelineplayer": 22, "cutsceneplayer": 22,
+    "umg": 22, "wbp": 22, "wdt": 22, "widget": 16, "portrait": 10, "bgm": 14, "customize": 16, "customization": 16, "cosmetic": 12, "appearance": 12, "parameter": 8, "parameters": 8, "regeneration": 8, "heal": 8, "flicker": 12, "sine": 10, "notify": 16,
+    "template": 8, "asset": 8, "setting": 10, "community": 10, "goal": 8, "indicator": 12, "terrain": 10, "procedural": 12, "timeline": 12, "deco": 10, "kitchen": 10, "skillparameter": 12,
+    "fade": 10, "screen": 8, "dial": 12, "menus": 10, "minigame": 12, "pickup": 10, "pickups": 10, "sfx": 14, "vfx": 14, "header": 12, "photo": 14, "photomode": 14, "goap": 14, "input": 12, "replicated": 8, "plant": 12, "plants": 12, "crop": 10, "focused": 8, "tracer": 12, "lamp": 12, "track": 10, "locationinfo": 14, "version": 14, "particles": 12, "bttask": 14, "btservice": 14, "btdecorator": 14, "planet": 10,
+    "flashlight": 14, "questmanager": 10, "cached": 14, "record": 10, "records": 10, "temp": 10, "drop": 12, "map": 8, "pointitem": 12, "result": 10, "wind": 10, "directional": 8, "gamedata": 16, "minigames": 12, "vanity": 14, "intoxication": 12, "difficulty": 12,
+    "mouse": 12, "hardware": 12, "device": 8, "servant": 20, "conf": 10, "follower": 10, "guildcard": 14, "ibl": 14, "lighting": 12, "equipskill": 14, "myset": 14, "definition": 14, "definitions": 14, "define": 14, "aimassist": 14, "assist": 10, "sensor": 10, "lightshaft": 14, "gamerank": 12, "netunit": 12, "hookshot": 10, "occurrence": 12, "option": 10, "occludee": 14, "occluder": 14, "occlusion": 14, "occlude": 14, "volumetric": 16, "prototype": 12, "interpolation": 12, "voluetric": 16, "levelin": 12},
+  "maxWords": ["max", "maximum", "cap", "limit", "total", "base"],
+  "currentWords": ["current", "cur", "curr", "now", "actual", "remaining", "left", "count", "amount"],
+  "switchWords": ["infinite", "unlimited", "endless", "no", "instant", "free", "always", "disable", "disabled"],
+  "notSwitchWords": ["is", "has", "was", "can", "should", "did", "are", "needs", "wants", "show", "use", "allow"]
+}

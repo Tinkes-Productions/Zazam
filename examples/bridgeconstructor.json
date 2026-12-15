@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Bridge Constructor", "steamAppId": 250460, "exe": "BridgeConstructor.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "unlimited-budget", "name": "Unlimited budget", "description": "Every level gets a huge building budget.", "category": "crafting", "type": "freeze", "target": {"class": "LevelController", "path": "MoneyTotalAvailable", "scope": "all"}, "valueType": "int", "value": 9999999, "hotkey": "F1"},
+    {"id": "unlock-levels", "name": "Unlock all levels", "description": "The game's own switch that opens every level.", "category": "stats", "type": "toggle", "target": {"class": "PlayerProfile", "path": "allLevelsUnlocked", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F2"},
+    {"id": "set-credits", "name": "Set credits", "category": "inventory", "type": "slider", "target": {"class": "PlayerProfile", "path": "ingameCredits", "scope": "all"}, "valueType": "int", "min": 0, "max": 999999, "step": 1000}
+  ]
+}

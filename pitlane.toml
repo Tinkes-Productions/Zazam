@@ -1,0 +1,40 @@
+[build]
+command = "cargo build --release"
+
+[changelog]
+file = "CHANGELOG.md"
+
+[release]
+assets = []
+draft = false
+github = true
+prerelease = false
+
+[version]
+files = ["Cargo.toml"]
+
+[workshop]
+dev = "cargo run"
+install = ""
+kind = "rust"
+output = "builds"
+
+[[workshop.targets]]
+artifacts = [
+    "target/release/bundle/nsis/*.exe",
+    "target/release/zazam.exe",
+]
+command = "powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1"
+name = "This machine (Windows)"
+os = "windows"
+runner = "local"
+
+[[workshop.targets]]
+artifacts = [
+    "target/release/bundle/nsis/*.exe",
+    "target/release/zazam.exe",
+]
+command = "powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1"
+name = "Windows"
+os = "windows"
+runner = "github"

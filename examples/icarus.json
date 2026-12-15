@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "Icarus", "steamAppId": 1149460, "exe": "Icarus-Win64-Shipping.exe", "engine": "unreal", "madeFrom": "dedicated-server"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all"}, "valueType": "int", "equals": 3, "not": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.Health", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Keeps your stamina where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.Stamina", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-oxygen", "name": "Infinite oxygen", "description": "Keeps your oxygen where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.OxygenLevel", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "no-hunger", "name": "No hunger", "description": "Keeps your food where it was when you switched this on. Eat first.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.FoodLevel", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F4"},
+    {"id": "no-thirst", "name": "No thirst", "description": "Keeps your water where it was when you switched this on. Drink first.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.WaterLevel", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F5"},
+    {"id": "no-radiation", "name": "No radiation", "description": "Your radiation stays at zero.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.RadiationLevel", "scope": "all"}, "valueType": "int", "value": 0},
+    {"id": "infinite-armor", "name": "Armor never breaks", "description": "Keeps your armor where it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.Armor", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true},
+    {"id": "add-xp", "name": "Add 10,000 experience", "category": "stats", "type": "add", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.ActivePlayerCharacterState.TotalExperience", "scope": "all"}, "valueType": "int", "value": 10000, "hotkey": "F6"}
+  ]
+}

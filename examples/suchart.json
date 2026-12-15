@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "SuchArt: Creative Space", "steamAppId": 1469280, "exe": "SuchArt.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "add-money", "name": "Add 10000 money", "category": "inventory", "type": "add", "target": {"class": "PlayerStatus", "path": "_Money", "scope": "all"}, "valueType": "int", "value": 10000, "hotkey": "F1"},
+    {"id": "set-money", "name": "Set money", "category": "inventory", "type": "slider", "target": {"class": "PlayerStatus", "path": "_Money", "scope": "all"}, "valueType": "int", "min": 0, "max": 9999999, "step": 10000}
+  ]
+}

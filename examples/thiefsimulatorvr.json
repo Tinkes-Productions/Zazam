@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "game": {"name": "Thief Simulator VR", "steamAppId": 1019550, "exe": "ThiefSimulatorVR.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "no-detection", "name": "No detection", "description": "Your detection meter stays empty, so nobody calls the police on you.", "category": "stealth", "type": "freeze", "target": {"class": "PlayerController", "path": "detectionPercent", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F1"},
+    {"id": "calm-residents", "name": "Calm residents", "description": "Residents and guards stay calm and do not raise the alarm.", "category": "stealth", "type": "freeze", "target": {"class": "HumanAIObject", "path": "alertAmount", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F2"},
+    {"id": "silent-steps", "name": "Silent steps", "description": "The noise you make stays at zero.", "category": "stealth", "type": "freeze", "target": {"class": "PlayerController", "path": "noisePercent", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F3"},
+    {"id": "set-money", "name": "Set money", "category": "inventory", "type": "slider", "target": {"class": "PlayerInventory", "path": "cash", "scope": "static"}, "valueType": "int", "min": 0, "max": 999999, "step": 1000},
+    {"id": "add-money", "name": "Add 1000 money", "category": "inventory", "type": "add", "target": {"class": "PlayerInventory", "path": "cash", "scope": "static"}, "valueType": "int", "value": 1000, "hotkey": "F4"},
+    {"id": "money-x2", "name": "Money x2", "description": "Money from selling loot counts double while this is on. Buying costs the normal amount.", "category": "inventory", "type": "gain", "target": {"class": "PlayerInventory", "path": "cash", "scope": "static"}, "valueType": "int", "value": 2},
+    {"id": "set-skill-points", "name": "Set skill points", "category": "stats", "type": "slider", "target": {"class": "PlayerInventory", "path": "skillPoints", "scope": "static"}, "valueType": "int", "min": 0, "max": 99, "step": 1},
+    {"id": "set-experience", "name": "Set experience", "category": "stats", "type": "slider", "target": {"class": "PlayerInventory", "path": "experience", "scope": "static"}, "valueType": "int", "min": 0, "max": 999999, "step": 1000},
+    {"id": "sneak-speed", "name": "Sneaking speed", "description": "How much faster you move while sneaking.", "category": "movement", "type": "slider", "target": {"class": "PlayerController", "path": "additionalSneakingSpeed", "scope": "static"}, "valueType": "float", "min": 0, "max": 10, "step": 0.5},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "vp_PlayerDamageHandler", "path": "CurrentHealth", "scope": "all"}, "valueType": "float", "value": 10, "keepEach": true, "hotkey": "F5"}
+  ]
+}

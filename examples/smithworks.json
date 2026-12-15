@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "game": {"name": "Smithworks", "steamAppId": 1568540, "exe": "Smithworks.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "Mirror.NetworkServer", "path": "connections.Count", "scope": "static"}, "valueType": "int", "equals": 1, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "add-gold", "name": "Add 1,000 gold", "description": "Gold for upgrades between levels.", "category": "inventory", "type": "add", "target": {"class": "SaveData", "path": "instance.progressionData.Gold", "scope": "static"}, "valueType": "int", "value": 1000, "hotkey": "F1", "note": "Gold is kept in your own save. As a guest it may only show on your screen."},
+    {"id": "freeze-timer", "name": "Freeze level timer", "description": "The level clock stops where it was when you switched this on.", "category": "world", "type": "freeze", "target": {"class": "GameManager", "path": "instance.timeLeft", "scope": "static"}, "valueType": "float", "value": 300, "keepEach": true, "hotkey": "F2", "note": "The clock belongs to the host: as a guest it may keep running."},
+    {"id": "add-points", "name": "Add 100 points", "category": "stats", "type": "add", "target": {"class": "GameManager", "path": "instance.points", "scope": "static"}, "valueType": "float", "value": 100, "hotkey": "F3"},
+    {"id": "move-speed", "name": "Move speed", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "speed", "scope": "all"}, "valueType": "float", "min": 1, "max": 30},
+    {"id": "jump-height", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "JumpHeight", "scope": "all"}, "valueType": "float", "min": 0.5, "max": 20},
+    {"id": "gravity", "name": "Gravity", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "Gravity", "scope": "all"}, "valueType": "float", "min": -60, "max": 0, "note": "Closer to 0 is floatier. If it does nothing, the game uses a positive number; report it."}
+  ]
+}

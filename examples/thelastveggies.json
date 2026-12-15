@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "The Last Veggies", "steamAppId": 2365250, "exe": "The Last Veggies.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerHealth", "path": "currentHealth", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "add-coins", "name": "Add 500 coins", "category": "inventory", "type": "add", "target": {"class": "GameManager", "path": "Instance.coins", "scope": "static"}, "valueType": "int", "value": 500, "hotkey": "F2"}
+  ]
+}

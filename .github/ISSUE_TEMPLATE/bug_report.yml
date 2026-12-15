@@ -1,0 +1,47 @@
+name: Report an issue
+description: A cheat or Zazam itself does not work as it should.
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. Zazam fills in the game and its version when you open this from the app.
+        Zazam also put a zip with its log on your desktop: drag it into the box at the bottom.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+      placeholder: R.E.P.O.
+  - type: input
+    id: version
+    attributes:
+      label: Zazam version
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: engine
+    attributes:
+      label: Engine
+      description: Filled in by Zazam (unity-mono, unreal and so on).
+  - type: textarea
+    id: what
+    attributes:
+      label: What went wrong?
+      description: Which cheat, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      placeholder: |
+        1. Start the game and load a save
+        2. Switch on God mode
+        3. ...
+  - type: textarea
+    id: log
+    attributes:
+      label: Log zip
+      description: Drag the Zazam report zip from your desktop here.

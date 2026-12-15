@@ -1,0 +1,18 @@
+[package]
+name = "zazam-setup"
+description = "Sets up a Unity game for the Zazam plugin: installs BepInEx (5 for Mono, 6 for IL2CPP) and the plugin, and removes them again."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+sha2 = "0.11.3"
+thiserror = "2.0.21"
+ureq = { version = "3.6.0", default-features = false, features = ["native-tls"] }
+zip = { version = "9.9.0", default-features = false, features = ["deflate"] }

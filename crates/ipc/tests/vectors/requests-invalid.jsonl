@@ -1,0 +1,26 @@
+not json
+[1,2,3]
+{"cmd":"status"}
+{"seq":1}
+{"seq":1,"cmd":"launch-missiles"}
+{"seq":-1,"cmd":"status"}
+{"seq":1.5,"cmd":"status"}
+{"seq":1,"cmd":"get"}
+{"seq":1,"cmd":"get","target":{"class":"","path":"health","scope":"all"}}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b","scope":"everyone"}}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b","scope":"all","extra":1}}
+{"seq":1,"cmd":"get","target":{"class":"A\u0001","path":"b","scope":"all"}}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b"}}
+{"seq":1,"cmd":"hello","token":"short","protocol":1}
+{"seq":1,"cmd":"hello","token":"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA","protocol":1}
+{"seq":1,"cmd":"hello","protocol":1}
+{"seq":1,"cmd":"set","target":{"class":"A","path":"b","scope":"all"}}
+{"seq":1,"cmd":"set","target":{"class":"A","path":"b","scope":"all"},"value":"text"}
+{"seq":1,"cmd":"set","target":{"class":"A","path":"b","scope":"all"},"value":null}
+{"seq":1,"cmd":"freeze","target":{"class":"A","path":"b","scope":"all"},"value":[1]}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b","scope":"all","localCheck":{"path":"c","equals":true}}}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b","scope":"local-player","localCheck":{"path":"","equals":true}}}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b","scope":"local-player","localCheck":{"path":"c"}}}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b","scope":"local-player","localCheck":{"path":"c","equals":"yes"}}}
+{"seq":1,"cmd":"get","target":{"class":"A","path":"b","scope":"local-player","localCheck":{"path":"c","equals":true,"extra":1}}}
+{"seq":9,"cmd":"discover","limit":5}

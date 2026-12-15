@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "game": {"name": "Hobo: Tough Life", "steamAppId": 632300, "exe": "HoboRPG.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": false
+  },
+  "mods": [
+    {"id": "add-cash", "name": "Add 500 cash", "category": "inventory", "type": "add", "target": {"class": "Game.Character", "path": "Instance.cash", "scope": "static"}, "valueType": "int", "value": 500, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "category": "player", "type": "freeze", "target": {"class": "Game.CharacterDatabase", "path": "Instance.parameters[0].value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2", "note": "Made on the guess that the stats list is in the game's own order (health first); report it if a different bar changes."},
+    {"id": "no-hunger", "name": "No hunger", "category": "player", "type": "freeze", "target": {"class": "Game.CharacterDatabase", "path": "Instance.parameters[1].value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "high-morale", "name": "Keep morale", "category": "player", "type": "freeze", "target": {"class": "Game.CharacterDatabase", "path": "Instance.parameters[2].value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F4"},
+    {"id": "keep-warm", "name": "Stay warm", "category": "player", "type": "freeze", "target": {"class": "Game.CharacterDatabase", "path": "Instance.parameters[4].value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F5"},
+    {"id": "no-illness", "name": "No illness", "category": "player", "type": "freeze", "target": {"class": "Game.CharacterDatabase", "path": "Instance.parameters[6].value", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F6"},
+    {"id": "no-toxicity", "name": "No toxicity", "category": "player", "type": "freeze", "target": {"class": "Game.CharacterDatabase", "path": "Instance.parameters[7].value", "scope": "static"}, "valueType": "float", "value": 0},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "category": "movement", "type": "freeze", "target": {"class": "Game.CharacterDatabase", "path": "Instance.parameters[20].value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F7"}
+  ]
+}

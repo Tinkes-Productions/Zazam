@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "Hand Simulator: Horror", "steamAppId": 1027820, "exe": "Hand Simulator Horror.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "PhotonNetwork", "path": "offlineMode", "scope": "static"}, "valueType": "bool", "equals": false},
+    "mode": "co-op",
+    "localCheck": {"path": "isMine", "equals": true}
+  },
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerController", "path": "health", "scope": "local-player"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "Keeps your energy where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerController", "path": "energy", "scope": "local-player"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "never-burning", "name": "Never burning", "description": "Fire no longer keeps hurting you.", "category": "player", "type": "freeze", "target": {"class": "PlayerController", "path": "burning", "scope": "local-player"}, "valueType": "bool", "value": false, "hotkey": "F3"}
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "game": {"name": "Happy's Humble Burger Farm", "steamAppId": 1433340, "exe": "Happy's Humble Burger Farm.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own god mode switch.", "category": "player", "type": "freeze", "target": {"class": "progressManager", "path": "instance.godmode", "scope": "static"}, "valueType": "int", "value": 1, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "progressManager", "path": "instance.health", "scope": "static"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "Keeps your energy where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "progressManager", "path": "instance.energy", "scope": "static"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "unseen", "name": "Unseen", "description": "The game's own switch: the creatures can't see you.", "category": "stealth", "type": "freeze", "target": {"class": "playerVisibilityScript", "path": "instance.canBeSeen", "scope": "static"}, "valueType": "bool", "value": false, "hotkey": "F4"},
+    {"id": "add-money", "name": "Add 100 money", "category": "inventory", "type": "add", "target": {"class": "progressManager", "path": "instance.currency", "scope": "static"}, "valueType": "int", "value": 100, "hotkey": "F5"}
+  ]
+}

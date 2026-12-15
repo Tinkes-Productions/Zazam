@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "game": {"name": "Terraria", "steamAppId": 105600, "exe": "Terraria.exe", "engine": "dotnet"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "Terraria.Main", "path": "netMode", "scope": "static"}, "valueType": "int", "equals": 0, "not": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own god mode (from Journey mode): nothing hurts you.", "category": "player", "type": "toggle", "target": {"class": "Terraria.Main", "path": "ActivePlayerFileData._player.creativeGodMode", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your life where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Terraria.Main", "path": "ActivePlayerFileData._player.statLife", "scope": "static"}, "valueType": "int", "value": 400, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-mana", "name": "Infinite mana", "description": "Keeps your mana where it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "Terraria.Main", "path": "ActivePlayerFileData._player.statMana", "scope": "static"}, "valueType": "int", "value": 200, "keepEach": true, "hotkey": "F3"},
+    {"id": "infinite-breath", "name": "Infinite breath", "description": "Never drown: your breath stays full under water.", "category": "player", "type": "freeze", "target": {"class": "Terraria.Main", "path": "ActivePlayerFileData._player.breath", "scope": "static"}, "valueType": "int", "value": 200, "hotkey": "F4"},
+    {"id": "set-max-life", "name": "Set max life", "description": "Your character's max life, as Life Crystals and Life Fruit raise it (saved with the character).", "category": "stats", "type": "slider", "target": {"class": "Terraria.Main", "path": "ActivePlayerFileData._player.statLifeMax", "scope": "static"}, "valueType": "int", "min": 100, "max": 500, "step": 20},
+    {"id": "set-max-mana", "name": "Set max mana", "description": "Your character's max mana, as Mana Crystals raise it (saved with the character).", "category": "stats", "type": "slider", "target": {"class": "Terraria.Main", "path": "ActivePlayerFileData._player.statManaMax", "scope": "static"}, "valueType": "int", "min": 20, "max": 200, "step": 20}
+  ]
+}

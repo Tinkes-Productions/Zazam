@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "House Flipper", "steamAppId": 613100, "exe": "HouseFlipper.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "add-money", "name": "Add $10000", "category": "inventory", "type": "add", "target": {"class": "Assets.Code.Player.PlayerController", "path": "progress.moneyProgress._money", "scope": "all"}, "valueType": "float", "value": 10000, "hotkey": "F1"},
+    {"id": "set-money", "name": "Set money", "category": "inventory", "type": "slider", "target": {"class": "Assets.Code.Player.PlayerController", "path": "progress.moneyProgress._money", "scope": "all"}, "valueType": "float", "min": 0, "max": 9999999, "step": 10000}
+  ]
+}

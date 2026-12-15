@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The BepInEx 6 plugin for Unity IL2CPP games (The Long Dark, for
+       example). Builds one DLL that also contains the PayloadCore sources, so
+       only one file goes into the game's BepInEx\plugins folder.
+
+       Needs no game to build: BepInEx comes from BepInExCore.targets and
+       Unity from the reference stub in UnityStub. One build works in every
+       IL2CPP game that BepInEx 6 supports.
+       Not part of Zazam.Payload.sln, so `dotnet test` stays quick. -->
+  <PropertyGroup>
+    <!-- BepInEx 6 runs plugins in .NET 6 inside the game. -->
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>Zazam.Il2CppPayload</AssemblyName>
+    <RootNamespace>Zazam.Il2CppPayload</RootNamespace>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <!-- Nothing but the plugin itself goes into the output. -->
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <Import Project="BepInExCore.targets" />
+
+  <ItemGroup>
+    <Compile Include="..\PayloadCore\**\*.cs" Exclude="..\PayloadCore\bin\**;..\PayloadCore\obj\**" LinkBase="PayloadCore" />
+    <Compile Remove="UnityStub\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx.Core">
+      <HintPath>$(BepInExCoreDir)\BepInEx.Core.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="BepInEx.Unity.IL2CPP">
+      <HintPath>$(BepInExCoreDir)\BepInEx.Unity.IL2CPP.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <ProjectReference Include="UnityStub\UnityEngine.CoreModule.csproj" Private="false" />
+  </ItemGroup>
+
+</Project>

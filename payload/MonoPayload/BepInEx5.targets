@@ -1,0 +1,31 @@
+<Project>
+
+  <!-- BepInEx 5 for Mono games: the library the plugin is compiled against.
+       Taken from BEPINEX_CORE_DIR (a game's BepInEx\core folder) if it is
+       set. Otherwise the pinned BepInEx release is downloaded once into obj,
+       checked against its SHA-256 hash and unpacked, so the plugin builds on
+       any machine, without a game. Keep the version and hash the same as in
+       crates/setup. -->
+  <PropertyGroup>
+    <ZazamBepInEx5Version>5.4.23.6</ZazamBepInEx5Version>
+    <ZazamBepInEx5Url>https://github.com/BepInEx/BepInEx/releases/download/v5.4.23.6/BepInEx_win_x64_5.4.23.6.zip</ZazamBepInEx5Url>
+    <ZazamBepInEx5Sha256>6c57a714a892efb4e9e1fef63d608a3391f30ec984031c465404e4ee381a0755</ZazamBepInEx5Sha256>
+    <ZazamBepInEx5Cache>$(MSBuildThisFileDirectory)obj\bepinex-$(ZazamBepInEx5Version)\</ZazamBepInEx5Cache>
+    <BepInExCoreDir Condition="'$(BEPINEX_CORE_DIR)' != ''">$(BEPINEX_CORE_DIR)</BepInExCoreDir>
+    <BepInExCoreDir Condition="'$(BEPINEX_CORE_DIR)' == ''">$(ZazamBepInEx5Cache)BepInEx\core</BepInExCoreDir>
+  </PropertyGroup>
+
+  <Target Name="ZazamFetchBepInEx5" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(BEPINEX_CORE_DIR)' == '' And !Exists('$(ZazamBepInEx5Cache)BepInEx\core\BepInEx.dll')">
+    <DownloadFile SourceUrl="$(ZazamBepInEx5Url)" DestinationFolder="$(ZazamBepInEx5Cache)" DestinationFileName="bepinex.zip" Retries="3" />
+    <VerifyFileHash File="$(ZazamBepInEx5Cache)bepinex.zip" Hash="$(ZazamBepInEx5Sha256)" Algorithm="SHA256" />
+    <Unzip SourceFiles="$(ZazamBepInEx5Cache)bepinex.zip" DestinationFolder="$(ZazamBepInEx5Cache)" />
+    <Delete Files="$(ZazamBepInEx5Cache)bepinex.zip" />
+  </Target>
+
+  <Target Name="ZazamCheckBepInEx5" AfterTargets="ZazamFetchBepInEx5" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BepInExCoreDir)\BepInEx.dll')"
+           Text="BepInEx.dll was not found in $(BepInExCoreDir). Point BEPINEX_CORE_DIR at the BepInEx\core folder of a game that has BepInEx 5, or leave it unset to download BepInEx $(ZazamBepInEx5Version)." />
+  </Target>
+
+</Project>

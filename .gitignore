@@ -1,0 +1,15 @@
+# Rust
+/target/
+
+# .NET
+bin/
+obj/
+*.user
+.vs/
+
+# Local working notes, never committed
+prompt.md
+.continue-here.md
+debug-*.md
+.DS_Store
+/builds/

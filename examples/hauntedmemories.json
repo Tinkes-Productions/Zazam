@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "Haunted Memories", "steamAppId": 241640, "exe": "hm.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "HM_playerManager", "path": "instance.HP", "scope": "static"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Keeps your stamina where it was when you switched this on: run as long as you like.", "category": "movement", "type": "freeze", "target": {"class": "HM_playerManager", "path": "instance.ST", "scope": "static"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F2"}
+  ]
+}

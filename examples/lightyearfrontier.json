@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "game": {"name": "Lightyear Frontier", "steamAppId": 1677110, "exe": "FarMech-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all"}, "valueType": "int", "equals": 3, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Your health stays where it was when you switched this on, on foot and in your mech.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.Health", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "max-health", "name": "Max health", "category": "player", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.MaxHealth", "scope": "all"}, "valueType": "float", "value": 100, "min": 10, "max": 2000},
+    {"id": "add-money", "name": "Add 1,000 money", "category": "inventory", "type": "add", "target": {"class": "FarMechGameStateBase", "path": "Money", "scope": "all"}, "valueType": "int", "value": 1000, "hotkey": "F2", "note": "The money belongs to the host: as a guest it may change only on your screen."},
+    {"id": "mech-sprint", "name": "Mech sprint speed", "description": "Works while you sit in the mech.", "category": "vehicles", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.MaxSprintSpeedMultiplier", "scope": "all"}, "valueType": "float", "min": 1, "max": 6},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.MaxWalkSpeed", "scope": "all"}, "valueType": "float", "min": 100, "max": 3000},
+    {"id": "jump", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.JumpZVelocity", "scope": "all"}, "valueType": "float", "min": 100, "max": 3000}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Tadpole Tales", "steamAppId": 1428900, "exe": "TadpoleTales.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "health-tadpole", "name": "Infinite health (tadpole)", "description": "Keeps the tadpole's health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerStats", "path": "tadpoleHealth", "scope": "all"}, "valueType": "int", "value": 3, "keepEach": true, "hotkey": "F1"},
+    {"id": "health-leggy", "name": "Infinite health (with legs)", "description": "Keeps the legged tadpole's health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerStats", "path": "leggyHealth", "scope": "all"}, "valueType": "int", "value": 3, "keepEach": true, "hotkey": "F2"},
+    {"id": "health-frog", "name": "Infinite health (frog)", "description": "Keeps the frog's health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerStats", "path": "health", "scope": "all"}, "valueType": "int", "value": 3, "keepEach": true, "hotkey": "F3"}
+  ]
+}

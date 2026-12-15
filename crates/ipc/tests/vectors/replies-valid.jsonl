@@ -1,0 +1,12 @@
+{"seq":1,"ok":true,"status":{"protocol":2,"payloadVersion":"0.1.0","unityVersion":"2022.3.21f1"}}
+{"seq":2,"ok":true,"value":100}
+{"seq":3,"ok":true,"value":99.5}
+{"seq":4,"ok":true,"value":100.0}
+{"seq":5,"ok":true,"value":true}
+{"seq":6,"ok":true}
+{"seq":7,"ok":false,"error":{"code":"member-not-found","message":"PlayerHealth has no field or property called \"helth\"."}}
+{"seq":8,"ok":true,"value":100,"count":3}
+{"seq":9,"ok":true,"written":1}
+{"seq":10,"ok":true,"written":4}
+{"seq":11,"ok":true,"found":[{"class":"PlayerHealth","path":"health","scope":"all","kind":"health","valueType":"int","value":100,"count":1,"score":24},{"class":"PlayerHealth","path":"maxHealth","scope":"all","kind":"health","valueType":"int","value":100,"count":1,"score":21,"max":true},{"class":"StatsManager","path":"instance.runStats[currency]","scope":"static","kind":"money","valueType":"int","count":1,"score":17}]}
+{"seq":12,"ok":true,"found":[]}

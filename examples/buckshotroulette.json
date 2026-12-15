@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "game": {"name": "Buckshot Roulette", "steamAppId": 2835570, "exe": "Buckshot Roulette.exe", "engine": "godot"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps you at 6 charges, more than any shot can take.", "category": "player", "type": "freeze", "target": {"class": "res://scripts/RoundManager.gd", "path": "health_player", "scope": "all"}, "valueType": "int", "value": 6, "hotkey": "F1", "note": "The charge display may still show the round's own number."},
+    {"id": "set-health", "name": "Set your charges", "category": "player", "type": "slider", "target": {"class": "res://scripts/RoundManager.gd", "path": "health_player", "scope": "all"}, "valueType": "int", "min": 1, "max": 6, "step": 1},
+    {"id": "dealer-one-charge", "name": "Dealer on 1 charge", "description": "One live shell ends the dealer's round.", "category": "combat", "type": "freeze", "target": {"class": "res://scripts/RoundManager.gd", "path": "health_opponent", "scope": "all"}, "valueType": "int", "value": 1, "hotkey": "F2"},
+    {"id": "set-dealer-health", "name": "Set dealer's charges", "category": "combat", "type": "slider", "target": {"class": "res://scripts/RoundManager.gd", "path": "health_opponent", "scope": "all"}, "valueType": "int", "min": 1, "max": 6, "step": 1},
+    {"id": "double-damage", "name": "Sawed-off every shot", "description": "Every shot does 2 damage, as after the hand saw. The dealer's shots too.", "category": "combat", "type": "freeze", "target": {"class": "res://scripts/RoundManager.gd", "path": "currentShotgunDamage", "scope": "all"}, "valueType": "int", "value": 2, "hotkey": "F3"}
+  ]
+}

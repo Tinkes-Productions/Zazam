@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "game": {"name": "River City Girls", "steamAppId": 1049320, "exe": "RiverCityGirls.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own debug invincibility: nothing hurts Kyoko or Misako.", "category": "player", "type": "toggle", "target": {"class": "RCG.Player", "path": "_debugInvincible", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-special", "name": "Infinite special", "description": "Keeps the special meter where it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "RCG.Player", "path": "Special", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "add-money-1", "name": "Add $100 (player 1)", "category": "inventory", "type": "add", "target": {"class": "PlayerGlobalInventory", "path": "_instance.PlayerInventories[0].Money", "scope": "static"}, "valueType": "float", "value": 100, "hotkey": "F3"},
+    {"id": "add-money-2", "name": "Add $100 (player 2)", "category": "inventory", "type": "add", "target": {"class": "PlayerGlobalInventory", "path": "_instance.PlayerInventories[1].Money", "scope": "static"}, "valueType": "float", "value": 100, "hotkey": "F4", "note": "The other girl's purse: the order of the two may be Kyoko then Misako."},
+    {"id": "add-xp", "name": "Add 500 XP", "category": "stats", "type": "add", "target": {"class": "RCG.Player", "path": "_PlayerStatSystem.EXP", "scope": "all"}, "valueType": "int", "value": 500, "hotkey": "F5", "note": "The level-up may come with the next enemy you beat."}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "Ultimate Epic Battle Simulator", "steamAppId": 616560, "exe": "UEBS.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "The unit you control keeps its health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerControl", "path": "Dude.Sold.HP", "scope": "static"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F1", "note": "Works while you control a unit yourself (first person). Switch it again after taking over another unit."},
+    {"id": "invisible", "name": "Invisible", "description": "The game's own switch: enemies don't see the unit you control.", "category": "stealth", "type": "toggle", "target": {"class": "PlayerControl", "path": "Dude.Invisible", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F2", "note": "Works while you control a unit yourself."}
+  ]
+}

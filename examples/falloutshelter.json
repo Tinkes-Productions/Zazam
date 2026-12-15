@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "game": {"name": "Fallout Shelter", "steamAppId": 588430, "exe": "FalloutShelter.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "mods": [
+    {"id": "set-caps", "name": "Set caps", "description": "Bottle caps, the vault's money.", "category": "inventory", "type": "slider", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[0]", "scope": "all"}, "valueType": "float", "min": 0, "max": 999999, "step": 1000, "hotkey": "F1"},
+    {"id": "add-caps", "name": "Add 1000 caps", "category": "inventory", "type": "add", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[0]", "scope": "all"}, "valueType": "float", "value": 1000, "hotkey": "F2"},
+    {"id": "caps-x2", "name": "Caps x2", "description": "Caps the game gives you count double while this is on. Spending costs the normal amount.", "category": "inventory", "type": "gain", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[0]", "scope": "all"}, "valueType": "float", "value": 2},
+    {"id": "infinite-food", "name": "Infinite food", "category": "inventory", "type": "freeze", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[1]", "scope": "all"}, "valueType": "float", "value": 99999, "hotkey": "F3", "note": "The game cuts food, power and water back to what your storage rooms hold when it next adds some; a freeze keeps writing it."},
+    {"id": "infinite-power", "name": "Infinite power", "category": "inventory", "type": "freeze", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[2]", "scope": "all"}, "valueType": "float", "value": 99999, "hotkey": "F4", "note": "The game cuts food, power and water back to what your storage rooms hold when it next adds some; a freeze keeps writing it."},
+    {"id": "infinite-water", "name": "Infinite water", "category": "inventory", "type": "freeze", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[3]", "scope": "all"}, "valueType": "float", "value": 99999, "hotkey": "F5", "note": "The game cuts food, power and water back to what your storage rooms hold when it next adds some; a freeze keeps writing it."},
+    {"id": "set-stimpaks", "name": "Set Stimpaks", "category": "inventory", "type": "slider", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[4]", "scope": "all"}, "valueType": "float", "min": 0, "max": 999, "step": 10, "note": "Above what your storage holds, the game may cut it back when it next adds some."},
+    {"id": "set-radaway", "name": "Set RadAway", "category": "inventory", "type": "slider", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[5]", "scope": "all"}, "valueType": "float", "min": 0, "max": 999, "step": 10, "note": "Above what your storage holds, the game may cut it back when it next adds some."},
+    {"id": "set-lunchboxes", "name": "Set lunchboxes", "category": "inventory", "type": "slider", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[6]", "scope": "all"}, "valueType": "float", "min": 0, "max": 99, "step": 1},
+    {"id": "set-mr-handy", "name": "Set Mr. Handy boxes", "category": "inventory", "type": "slider", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[7]", "scope": "all"}, "valueType": "float", "min": 0, "max": 99, "step": 1},
+    {"id": "set-pet-carriers", "name": "Set pet carriers", "category": "inventory", "type": "slider", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[8]", "scope": "all"}, "valueType": "float", "min": 0, "max": 99, "step": 1},
+    {"id": "set-nuka-quantum", "name": "Set Nuka-Cola Quantum", "description": "Speeds up exploring, crafting and room timers in the game.", "category": "inventory", "type": "slider", "target": {"class": "Vault", "path": "m_storage.m_resources.m_Resources[11]", "scope": "all"}, "valueType": "float", "min": 0, "max": 999, "step": 10}
+  ]
+}

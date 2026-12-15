@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "game": {"name": "Kerbal Space Program", "steamAppId": 220200, "exe": "KSP_x64.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "set-funds", "name": "Set funds", "description": "Your space program's money (career mode).", "category": "inventory", "type": "slider", "target": {"class": "Funding", "path": "funds", "scope": "all"}, "valueType": "float", "min": 0, "max": 100000000, "step": 100000, "note": "Only in career mode; the number at the top may update after the next change."},
+    {"id": "add-funds", "name": "Add 100000 funds", "category": "inventory", "type": "add", "target": {"class": "Funding", "path": "funds", "scope": "all"}, "valueType": "float", "value": 100000, "hotkey": "F1"},
+    {"id": "funds-x2", "name": "Funds x2", "description": "Money from contracts and recovery counts double while this is on. Building costs the normal amount.", "category": "inventory", "type": "gain", "target": {"class": "Funding", "path": "funds", "scope": "all"}, "valueType": "float", "value": 2},
+    {"id": "set-science", "name": "Set science", "description": "Science points for the tech tree (career and science mode).", "category": "stats", "type": "slider", "target": {"class": "ResearchAndDevelopment", "path": "science", "scope": "all"}, "valueType": "float", "min": 0, "max": 100000, "step": 500},
+    {"id": "add-science", "name": "Add 1000 science", "category": "stats", "type": "add", "target": {"class": "ResearchAndDevelopment", "path": "science", "scope": "all"}, "valueType": "float", "value": 1000, "hotkey": "F2"},
+    {"id": "set-reputation", "name": "Set reputation", "description": "The space program's reputation (career mode, up to 1000).", "category": "stats", "type": "slider", "target": {"class": "Reputation", "path": "rep", "scope": "all"}, "valueType": "float", "min": 0, "max": 1000, "step": 50}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "game": {"name": "RoboCop: Rogue City", "steamAppId": 1681430, "exe": "RoboCop-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own switch that lets health go down is held off.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HealthComponent.bCanHealthBeDecreased", "scope": "all"}, "valueType": "bool", "value": false, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Your health stays where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HealthComponent.Health", "scope": "all"}, "valueType": "float", "value": 3000, "keepEach": true, "hotkey": "F2"},
+    {"id": "max-health", "name": "Max health", "description": "The game starts at 3000.", "category": "player", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HealthComponent.MaxHealth", "scope": "all"}, "valueType": "float", "value": 3000, "min": 500, "max": 30000},
+    {"id": "no-reload", "name": "No reload (Auto-9)", "description": "The Auto-9's magazine never empties.", "category": "combat", "type": "freeze", "target": {"class": "Rifle", "path": "CurrentAmmoInClip", "scope": "all"}, "valueType": "int", "value": 30, "keepEach": true, "hotkey": "F3", "note": "If enemies' guns stop running out too, report it."},
+    {"id": "add-skill-points", "name": "Add 1 skill point", "category": "stats", "type": "add", "target": {"class": "PlayerProgressionManager", "path": "FreeSkillPoints", "scope": "all"}, "valueType": "int", "value": 1, "hotkey": "F4"},
+    {"id": "add-xp", "name": "Add 1,000 XP", "category": "stats", "type": "add", "target": {"class": "PlayerProgressionManager", "path": "ExpPointsOnCurrentLevel", "scope": "all"}, "valueType": "int", "value": 1000},
+    {"id": "walk-speed", "name": "Walk speed", "description": "The game starts at 260.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.MaxWalkSpeed", "scope": "all"}, "valueType": "float", "value": 260, "min": 100, "max": 2000}
+  ]
+}

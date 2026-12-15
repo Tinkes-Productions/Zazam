@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "game": {"name": "The Long Dark", "steamAppId": 305620, "exe": "tld.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own god mode: nothing can kill you.", "category": "player", "type": "toggle", "target": {"class": "PlayerManager", "path": "m_God", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "full-condition", "name": "Full condition", "description": "Your condition (health) stays full.", "category": "player", "type": "freeze", "target": {"class": "Condition", "path": "m_CurrentHP", "scope": "all"}, "valueType": "float", "value": 100, "hotkey": "F2"},
+    {"id": "never-hungry", "name": "Never hungry", "description": "Your calorie store stays full.", "category": "player", "type": "freeze", "target": {"class": "Hunger", "path": "m_CurrentReserveCalories", "scope": "all"}, "valueType": "float", "value": 2500, "hotkey": "F3", "note": "2500 calories is a full stomach in the base game."},
+    {"id": "never-thirsty", "name": "Never thirsty", "category": "player", "type": "freeze", "target": {"class": "Thirst", "path": "m_CurrentThirst", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F4"},
+    {"id": "never-tired", "name": "Never tired", "category": "player", "type": "freeze", "target": {"class": "Fatigue", "path": "m_CurrentFatigue", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F5"},
+    {"id": "never-cold", "name": "Never cold", "description": "You stay warm whatever the weather.", "category": "player", "type": "freeze", "target": {"class": "Freezing", "path": "m_CurrentFreezing", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F6"},
+    {"id": "infinite-sprint", "name": "Infinite sprint", "description": "Keeps your sprint stamina where it was when you switched this on.", "category": "movement", "type": "freeze", "target": {"class": "PlayerMovement", "path": "m_SprintStamina", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F7"}
+  ]
+}

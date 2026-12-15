@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "game": {"name": "RV There Yet?", "steamAppId": 3949040, "exe": "Ride-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all"}, "valueType": "int", "equals": 3, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "invulnerable", "name": "Invulnerable", "description": "The game's own invulnerability for your character.", "category": "player", "type": "toggle", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.Invulnerable", "scope": "all"}, "valueType": "bool", "hotkey": "F1"},
+    {"id": "speed", "name": "Speed multiplier", "description": "1 is normal.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.SpeedMultiplier", "scope": "all"}, "valueType": "float", "value": 1, "min": 0.5, "max": 5},
+    {"id": "strength", "name": "Strength multiplier", "description": "How hard you push and pull. 1 is normal.", "category": "player", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.StrengthMultiplier", "scope": "all"}, "valueType": "float", "value": 1, "min": 0.5, "max": 10},
+    {"id": "jump", "name": "Jump height", "description": "The game starts at 460.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.ModifiedJumpZVelocity", "scope": "all"}, "valueType": "float", "value": 460, "min": 100, "max": 3000},
+    {"id": "unbreakable-tires", "name": "Unbreakable tires", "description": "The RV's tires keep their health.", "category": "vehicles", "type": "freeze", "target": {"class": "Vehicle_Wheel_C", "path": "Health", "scope": "all"}, "valueType": "int", "value": 20, "hotkey": "F2"}
+  ]
+}

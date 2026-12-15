@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "IT Specialist Simulator", "steamAppId": 3266090, "exe": "IT Specialist Simulator.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Sprint as long as you like.", "category": "player", "type": "freeze", "target": {"class": "PlayerController", "path": "stamin", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "stop-time", "name": "Stop time", "description": "The game's own switch that stops the clock.", "category": "world", "type": "toggle", "target": {"class": "SunController", "path": "stopTime", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F2"},
+    {"id": "set-xp", "name": "Set experience", "category": "stats", "type": "slider", "target": {"class": "PlayerStats", "path": "playerCurrentExp", "scope": "all"}, "valueType": "int", "min": 0, "max": 100000, "step": 500},
+    {"id": "set-level", "name": "Set level", "category": "stats", "type": "slider", "target": {"class": "PlayerStats", "path": "playerLevel", "scope": "all"}, "valueType": "int", "min": 1, "max": 100, "step": 1},
+    {"id": "set-reputation", "name": "Set reputation", "category": "stats", "type": "slider", "target": {"class": "PlayerStats", "path": "playerReputation", "scope": "all"}, "valueType": "int", "min": 0, "max": 100000, "step": 500},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "PlayerController", "path": "walkSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 20, "step": 0.5},
+    {"id": "sprint-speed", "name": "Sprint speed", "category": "movement", "type": "slider", "target": {"class": "PlayerController", "path": "sprintSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 40, "step": 1},
+    {"id": "jump-force", "name": "Jump force", "category": "movement", "type": "slider", "target": {"class": "PlayerController", "path": "jumpForce", "scope": "all"}, "valueType": "float", "min": 0, "max": 30, "step": 1}
+  ]
+}

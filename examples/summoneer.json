@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "game": {"name": "Summoneer", "steamAppId": 2764340, "exe": "Summoneer.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "invincible", "name": "Invincible", "description": "The game's own invincibility, held on.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "instance._isInvincible", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"}
+  ]
+}

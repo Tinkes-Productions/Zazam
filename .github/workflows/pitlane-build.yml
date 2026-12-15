@@ -1,0 +1,46 @@
+name: Pitlane build
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Version to build with
+        required: false
+        default: ''
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: 'windows'
+            runner: windows-latest
+            command: 'powershell -ExecutionPolicy Bypass -File scripts/build-installer.ps1'
+            paths: |
+              target/release/bundle/nsis/*.exe
+              target/release/zazam.exe
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        if: inputs.version != ''
+        shell: bash
+        env:
+          PITLANE_VERSION: ${{ inputs.version }}
+          PITLANE_FILES: 'Cargo.toml'
+        run: 'node -e ''const fs = require("fs"); const v = process.env.PITLANE_VERSION; for (const f of process.env.PITLANE_FILES.split(",").filter(Boolean)) { let c = fs.readFileSync(f, "utf8"); let start = 0; if (f.endsWith(".toml")) for (const h of ["[package]", "[workspace.package]", "[project]", "[tool.poetry]"]) { const i = c.indexOf(h); if (i >= 0) { start = i; break; } } const re = f.endsWith(".toml") ? /^(\s*version\s*=\s*")([^"]+)(")/m : /("version"\s*:\s*")([^"]+)(")/; c = c.slice(0, start) + c.slice(start).replace(re, (m, a, b, d) => a + v + d); fs.writeFileSync(f, c); console.log(f + " -> " + v); }'''
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: swatinem/rust-cache@v2
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Build
+        shell: bash
+        run: ${{ matrix.command }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.paths }}
+          if-no-files-found: error

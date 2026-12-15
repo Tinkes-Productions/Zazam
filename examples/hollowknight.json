@@ -1,0 +1,35 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "Hollow Knight",
+    "steamAppId": 367520,
+    "exe": "hollow_knight.exe",
+    "engine": "unity-mono"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "mods": [
+    { "id": "god-mode", "name": "God mode", "description": "Enemies and hazards do not hurt you.", "category": "player", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.isInvincible", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F1" },
+    { "id": "infinite-soul", "name": "Infinite soul", "description": "The soul vessel stays full, so you can heal and cast spells all you want.", "category": "player", "type": "freeze", "target": { "class": "PlayerData", "path": "instance.MPCharge", "scope": "static" }, "valueType": "int", "value": 99, "hotkey": "F2" },
+    { "id": "infinite-air-jumps", "name": "Infinite air jumps", "description": "Jump again in the air as many times as you like.", "category": "player", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.infiniteAirJump", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F3" },
+    { "id": "no-dash-cooldown", "name": "No dash cooldown", "description": "Dash again right away.", "category": "player", "type": "freeze", "target": { "class": "HeroController", "path": "instance.DASH_COOLDOWN", "scope": "static" }, "valueType": "float", "value": 0.0, "hotkey": "F4" },
+    { "id": "set-health", "name": "Set health", "description": "Masks you have right now.", "category": "player", "type": "slider", "target": { "class": "PlayerData", "path": "instance.health", "scope": "static" }, "valueType": "int", "min": 1, "max": 9 },
+    { "id": "set-max-health", "name": "Set max health", "description": "How many masks you can have.", "category": "player", "type": "slider", "target": { "class": "PlayerData", "path": "instance.maxHealth", "scope": "static" }, "valueType": "int", "min": 1, "max": 9 },
+    { "id": "set-geo", "name": "Set geo", "category": "inventory", "type": "slider", "target": { "class": "PlayerData", "path": "instance.geo", "scope": "static" }, "valueType": "int", "min": 0, "max": 999999 },
+    { "id": "set-nail-damage", "name": "Set nail damage", "description": "The base nail does 5 and the fully upgraded one 21.", "category": "player", "type": "slider", "target": { "class": "PlayerData", "path": "instance.nailDamage", "scope": "static" }, "valueType": "int", "min": 1, "max": 200 },
+    { "id": "set-run-speed", "name": "Set run speed", "description": "The normal speed is about 8.", "category": "player", "type": "slider", "target": { "class": "HeroController", "path": "instance.RUN_SPEED", "scope": "static" }, "valueType": "float", "min": 1, "max": 30 },
+    { "id": "set-jump-speed", "name": "Set jump speed", "description": "The normal speed is about 16.", "category": "player", "type": "slider", "target": { "class": "HeroController", "path": "instance.JUMP_SPEED", "scope": "static" }, "valueType": "float", "min": 5, "max": 40 },
+    { "id": "set-charm-notches", "name": "Set charm notches", "category": "stats", "type": "slider", "target": { "class": "PlayerData", "path": "instance.charmSlots", "scope": "static" }, "valueType": "int", "min": 3, "max": 20 },
+    { "id": "set-essence", "name": "Set essence", "description": "Dream Nail essence.", "category": "inventory", "type": "slider", "target": { "class": "PlayerData", "path": "instance.dreamOrbs", "scope": "static" }, "valueType": "int", "min": 0, "max": 9999 },
+    { "id": "set-simple-keys", "name": "Set simple keys", "category": "inventory", "type": "slider", "target": { "class": "PlayerData", "path": "instance.simpleKeys", "scope": "static" }, "valueType": "int", "min": 0, "max": 4 },
+    { "id": "set-pale-ore", "name": "Set pale ore", "category": "inventory", "type": "slider", "target": { "class": "PlayerData", "path": "instance.ore", "scope": "static" }, "valueType": "int", "min": 0, "max": 6 },
+    { "id": "set-rancid-eggs", "name": "Set rancid eggs", "category": "inventory", "type": "slider", "target": { "class": "PlayerData", "path": "instance.rancidEggs", "scope": "static" }, "valueType": "int", "min": 0, "max": 99 },
+    { "id": "unlock-dash", "name": "Mothwing Cloak (dash)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasDash", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-wall-jump", "name": "Mantis Claw (wall jump)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasWalljump", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-double-jump", "name": "Monarch Wings (double jump)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasDoubleJump", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-super-dash", "name": "Crystal Heart (super dash)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasSuperDash", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-shadow-dash", "name": "Shade Cloak (shadow dash)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasShadowDash", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-acid-armour", "name": "Isma's Tear (swim in acid)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasAcidArmour", "scope": "static" }, "valueType": "bool", "value": true }
+  ]
+}

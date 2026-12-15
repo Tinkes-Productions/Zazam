@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "game": {"name": "Zomborg", "steamAppId": 729720, "exe": "Zomborg.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "You and your buddy keep your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerStat", "path": "Health", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "add-money", "name": "Add 1000 money", "category": "inventory", "type": "add", "target": {"class": "PlayerProfile", "path": "money", "scope": "all"}, "valueType": "int", "value": 1000, "hotkey": "F2"}
+  ]
+}

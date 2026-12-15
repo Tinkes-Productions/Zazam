@@ -1,0 +1,11 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Game-independent payload logic. No Unity references, so it can be
+       tested with `dotnet test`. MonoPayload compiles these sources in. -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <AssemblyName>Zazam.PayloadCore</AssemblyName>
+    <RootNamespace>Zazam.PayloadCore</RootNamespace>
+  </PropertyGroup>
+
+</Project>

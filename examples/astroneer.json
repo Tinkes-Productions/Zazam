@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "game": {"name": "ASTRONEER", "steamAppId": 361420, "exe": "Astro-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all"}, "valueType": "int", "equals": 3, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "invincible", "name": "Invincible", "description": "The game's own invincibility for your astroneer.", "category": "player", "type": "toggle", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.bInvincible", "scope": "all"}, "valueType": "bool", "hotkey": "F1"},
+    {"id": "full-health", "name": "Full health", "description": "Your health stays full.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.Health", "scope": "all"}, "valueType": "float", "value": 1.0, "hotkey": "F2"},
+    {"id": "free-oxygen", "name": "Free oxygen", "description": "The game's own free-oxygen switch: you never run out of air.", "category": "player", "type": "toggle", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.bFreeOxygen", "scope": "all"}, "valueType": "bool", "hotkey": "F3"},
+    {"id": "full-oxygen", "name": "Keep oxygen", "description": "Your oxygen stays where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.OxygenLevel", "scope": "all"}, "valueType": "float", "value": 1.0, "keepEach": true},
+    {"id": "add-bytes", "name": "Add 1,000 bytes", "description": "Research points for the catalog.", "category": "inventory", "type": "add", "target": {"class": "LocalPlayer", "path": "PlayerController.PlayerState.CurrentResearchPointBalance", "scope": "all"}, "valueType": "float", "value": 1000, "hotkey": "F4", "note": "Bytes belong to the host: as a guest they may change only on your screen."},
+    {"id": "sprint", "name": "Sprint multiplier", "description": "How much faster sprinting is. The game starts at 1.6.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.SprintMultiplier", "scope": "all"}, "valueType": "float", "value": 1.6, "min": 1, "max": 6},
+    {"id": "max-speed", "name": "Max speed", "description": "The game starts at 850.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.MaxSpeed", "scope": "all"}, "valueType": "float", "value": 850, "min": 100, "max": 5000},
+    {"id": "jump", "name": "Jump height", "description": "The game starts at 900.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.JumpVerticalImpulse", "scope": "all"}, "valueType": "float", "value": 900, "min": 100, "max": 5000},
+    {"id": "gravity", "name": "Gravity", "description": "The game starts at 10. Lower floats.", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.Gravity", "scope": "all"}, "valueType": "float", "value": 10, "min": 0.5, "max": 30}
+  ]
+}

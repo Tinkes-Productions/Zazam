@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Space Crew: Legendary Edition", "steamAppId": 1176710, "exe": "SpaceCrew.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false, "localCheck": {"path": "m_isPlayerControlled", "equals": true}},
+  "mods": [
+    {"id": "crew-health", "name": "Infinite crew health", "description": "Each of your crew keeps their health where it was when you switched this on; enemy boarders don't.", "category": "player", "type": "freeze", "target": {"class": "CharacterAvatar", "path": "m_healthState.m_currentHealth", "scope": "local-player"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "add-credits", "name": "Add 1000 credits", "category": "inventory", "type": "add", "target": {"class": "ObjectiveManager", "path": "s_instance.m_currentCredits", "scope": "static"}, "valueType": "int", "value": 1000, "hotkey": "F2", "note": "Untested: these may be the credits of the current mission; the saved balance is kept elsewhere."},
+    {"id": "hull-health", "name": "Ship hull holds", "description": "Each section of your ship's hull keeps its health where it was when you switched this on.", "category": "vehicles", "type": "freeze", "target": {"class": "DamageableShipHullSection", "path": "m_currentHealth", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3", "note": "Untested: meant for your own ship only."}
+  ]
+}

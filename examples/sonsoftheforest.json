@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "game": {"name": "Sons Of The Forest", "steamAppId": 1326470, "exe": "SonsOfTheForest.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "GameSetup", "path": "Mode", "scope": "static"}, "valueType": "int", "equals": 1}, "mode": "co-op"},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own god mode: nothing can hurt you.", "category": "player", "type": "toggle", "target": {"class": "Cheats", "path": "Overrides.GodMode", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "The game's own switch: stamina and energy never run out.", "category": "player", "type": "toggle", "target": {"class": "Cheats", "path": "Overrides.InfiniteEnergy", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F2"},
+    {"id": "no-survival", "name": "No survival needs", "description": "The game's own switch: no hunger, thirst or need to rest.", "category": "player", "type": "toggle", "target": {"class": "Cheats", "path": "Overrides.NoSurvival", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F3"},
+    {"id": "one-hit-trees", "name": "One-hit tree cutting", "description": "The game's own switch: every tree falls with one hit.", "category": "world", "type": "toggle", "target": {"class": "Cheats", "path": "Overrides.OneHitTreeCutting", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F4"}
+  ]
+}

@@ -1,0 +1,66 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The BepInEx 5 plugin that runs inside Unity Mono games (R.E.P.O., for
+       example). Builds one DLL that also contains the PayloadCore sources, so
+       only one file goes into the game's BepInEx\plugins folder.
+
+       Needs no game to build: BepInEx comes from BepInEx5.targets and Unity
+       from the reference stub in UnityStub, so CI can build it and the Zazam
+       app can ship it. To build against a real game instead (to check the
+       stub), set UNITY_MANAGED_DIR to the game's <Game>_Data\Managed folder;
+       BepInEx.dll is then taken from that game's BepInEx\core folder, or from
+       BEPINEX_CORE_DIR. Not part of Zazam.Payload.sln, so `dotnet test` stays
+       quick. -->
+  <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <AssemblyName>Zazam.MonoPayload</AssemblyName>
+    <RootNamespace>Zazam.MonoPayload</RootNamespace>
+    <ZazamRealUnity Condition="'$(UNITY_MANAGED_DIR)' != ''">true</ZazamRealUnity>
+    <BepInExCoreDir Condition="'$(ZazamRealUnity)' == 'true' And '$(BEPINEX_CORE_DIR)' != ''">$(BEPINEX_CORE_DIR)</BepInExCoreDir>
+    <BepInExCoreDir Condition="'$(ZazamRealUnity)' == 'true' And '$(BEPINEX_CORE_DIR)' == ''">$(UNITY_MANAGED_DIR)\..\..\BepInEx\core</BepInExCoreDir>
+  </PropertyGroup>
+
+  <Import Project="BepInEx5.targets" Condition="'$(ZazamRealUnity)' != 'true'" />
+
+  <ItemGroup>
+    <Compile Include="..\PayloadCore\**\*.cs" Exclude="..\PayloadCore\bin\**;..\PayloadCore\obj\**" LinkBase="PayloadCore" />
+    <Compile Remove="UnityStub\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- .NET Framework reference assemblies from NuGet, so no targeting pack is needed. -->
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Read from BepInEx. Never copied to the output or committed. -->
+    <Reference Include="BepInEx">
+      <HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(ZazamRealUnity)' != 'true'">
+    <ProjectReference Include="UnityStub\UnityEngine.csproj" Private="false" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(ZazamRealUnity)' == 'true'">
+    <!-- Read from the local install. Never copied to the output or committed. -->
+    <Reference Include="UnityEngine">
+      <HintPath>$(UNITY_MANAGED_DIR)\UnityEngine.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(UNITY_MANAGED_DIR)\UnityEngine.CoreModule.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ZazamCheckReferenceDirs" BeforeTargets="ResolveAssemblyReferences" Condition="'$(ZazamRealUnity)' == 'true'">
+    <Error Condition="!Exists('$(UNITY_MANAGED_DIR)\UnityEngine.CoreModule.dll')"
+           Text="UnityEngine.CoreModule.dll was not found in UNITY_MANAGED_DIR ($(UNITY_MANAGED_DIR)). Check that the path points at the game's &lt;Game&gt;_Data\Managed folder, or leave UNITY_MANAGED_DIR unset to build without a game." />
+    <Error Condition="!Exists('$(BepInExCoreDir)\BepInEx.dll')"
+           Text="BepInEx.dll was not found in $(BepInExCoreDir). Run zazam setup for the game first (it installs BepInEx 5), or set BEPINEX_CORE_DIR to a BepInEx\core folder." />
+  </Target>
+
+</Project>

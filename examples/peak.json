@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "game": {"name": "PEAK", "steamAppId": 3527290, "exe": "PEAK.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "Photon.Pun.PhotonNetwork", "path": "OfflineMode", "scope": "static"}, "valueType": "bool", "equals": false},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "no-injury", "name": "Full health", "description": "Your injury stays at zero, so the health bar stays full. Only your own climber.", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[0]", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F1"},
+    {"id": "god-mode", "name": "Invincible", "description": "The game's own invincibility for your climber.", "category": "player", "type": "toggle", "target": {"class": "Character", "path": "localCharacter.data.isInvincible", "scope": "static"}, "valueType": "bool", "hotkey": "F2"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Your stamina stays where it was when you switched this on.", "category": "movement", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.data.currentStamina", "scope": "static"}, "valueType": "float", "value": 1, "keepEach": true, "hotkey": "F3"},
+    {"id": "extra-stamina", "name": "Extra stamina", "description": "The bonus stamina bar on top of the normal one.", "category": "movement", "type": "slider", "target": {"class": "Character", "path": "localCharacter.data.extraStamina", "scope": "static"}, "valueType": "float", "value": 0, "min": 0, "max": 1},
+    {"id": "no-hunger", "name": "No hunger", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[1]", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F4"},
+    {"id": "no-cold", "name": "No cold", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[2]", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F5"},
+    {"id": "no-heat", "name": "No heat", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[8]", "scope": "static"}, "valueType": "float", "value": 0},
+    {"id": "no-poison", "name": "No poison", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[3]", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F6"},
+    {"id": "no-drowsy", "name": "No drowsiness", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[6]", "scope": "static"}, "valueType": "float", "value": 0},
+    {"id": "no-weight", "name": "No weight", "description": "Carried items don't fill your stamina bar with weight.", "category": "movement", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[7]", "scope": "static"}, "valueType": "float", "value": 0},
+    {"id": "no-spores", "name": "No spores", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[10]", "scope": "static"}, "valueType": "float", "value": 0},
+    {"id": "no-curse", "name": "No curse", "category": "player", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.refs.afflictions.currentStatuses[5]", "scope": "static"}, "valueType": "float", "value": 0},
+    {"id": "extra-jumps", "name": "Extra jumps", "category": "movement", "type": "freeze", "target": {"class": "Character", "path": "localCharacter.data.extraJumps", "scope": "static"}, "valueType": "int", "value": 3, "hotkey": "F7"},
+    {"id": "sprint-speed", "name": "Sprint speed", "category": "movement", "type": "slider", "target": {"class": "Character", "path": "localCharacter.refs.movement.sprintMultiplier", "scope": "static"}, "valueType": "float", "min": 1, "max": 5, "note": "If this one does nothing, the movement part of the climber is named differently; report it."}
+  ]
+}

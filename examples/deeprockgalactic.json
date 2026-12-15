@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "Deep Rock Galactic",
+    "steamAppId": 548430,
+    "exe": "FSD-Win64-Shipping.exe",
+    "engine": "unreal",
+    "saveDir": "%GAMEDIR%\\Saved\\SaveGames"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {
+      "target": { "class": "FSDGameInstance", "path": "SoloSession", "scope": "all" },
+      "valueType": "bool",
+      "equals": false
+    },
+    "mode": "co-op",
+    "hostCheck": {
+      "target": { "class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all" },
+      "valueType": "int",
+      "equals": 3
+    }
+  },
+  "mods": [
+    { "id": "infinite-health", "name": "Infinite health", "description": "Damage never adds up, so your health stays full.", "category": "player", "type": "freeze", "target": { "class": "LocalPlayer", "path": "PlayerController.Character.HealthComponent.Damage", "scope": "all" }, "teamTarget": { "class": "PlayerHealthComponent", "path": "Damage", "scope": "all" }, "valueType": "float", "value": 0.0, "hotkey": "F1" },
+    { "id": "infinite-shield", "name": "Infinite shield", "category": "player", "type": "freeze", "target": { "class": "LocalPlayer", "path": "PlayerController.Character.HealthComponent.ArmorDamage", "scope": "all" }, "teamTarget": { "class": "PlayerHealthComponent", "path": "ArmorDamage", "scope": "all" }, "valueType": "float", "value": 0.0, "hotkey": "F2" },
+    { "id": "no-heat-or-cold", "name": "No heat or cold", "description": "You never freeze or catch fire from the temperature.", "category": "player", "type": "freeze", "target": { "class": "LocalPlayer", "path": "PlayerController.Character.TemperatureComponent.CurrentTemperature", "scope": "all" }, "teamTarget": { "class": "PlayerTemperatureComponent", "path": "CurrentTemperature", "scope": "all" }, "valueType": "float", "value": 0.0, "hotkey": "F3" },
+    { "id": "set-credits", "localOnly": true, "name": "Set credits", "description": "Changes your saved credits. Back up your save first.", "category": "inventory", "type": "slider", "target": { "class": "FSDSaveGame", "path": "Credits", "scope": "all" }, "valueType": "int", "min": 0, "max": 10000000 },
+    { "id": "infinite-ammo", "name": "Infinite ammo", "description": "Your spare ammo stays at 999.", "category": "player", "type": "freeze", "target": { "class": "AmmoDrivenWeapon", "path": "AmmoCount", "scope": "all" }, "valueType": "int", "value": 999, "hotkey": "F4" },
+    { "id": "no-reload", "name": "No reload", "description": "The magazine never runs out, so you never reload.", "category": "player", "type": "freeze", "target": { "class": "AmmoDrivenWeapon", "path": "ClipCount", "scope": "all" }, "valueType": "int", "value": 99, "hotkey": "F5" },
+    { "id": "walk-speed", "name": "Walk speed", "description": "How fast you walk. The game starts at 300.", "category": "player", "type": "slider", "target": { "class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.MaxWalkSpeed", "scope": "all" }, "valueType": "float", "value": 300.0, "min": 0, "max": 3000 },
+    { "id": "run-speed", "name": "Run speed", "description": "How fast you sprint. The game starts at 435.", "category": "player", "type": "slider", "target": { "class": "LocalPlayer", "path": "PlayerController.Character.RunningSpeed", "scope": "all" }, "valueType": "float", "value": 435.0, "min": 0, "max": 4000 },
+    { "id": "jump-height", "name": "Jump height", "description": "How high you jump. The game starts at 500.", "category": "player", "type": "slider", "target": { "class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.JumpZVelocity", "scope": "all" }, "valueType": "float", "value": 500.0, "min": 0, "max": 5000 },
+    { "id": "gravity", "name": "Gravity", "description": "How strongly you fall. 1 is normal, less floats.", "category": "player", "type": "slider", "target": { "class": "LocalPlayer", "path": "PlayerController.Character.CharacterMovement.GravityScale", "scope": "all" }, "valueType": "float", "value": 1.0, "min": 0.1, "max": 3 },
+    { "id": "set-magnite", "localOnly": true, "name": "Set Magnite", "description": "Changes the Magnite in your save. Back up your save first.", "category": "inventory", "type": "slider", "target": { "class": "FSDSaveGame", "path": "Resources.OwnedResources[76D8DEAA-407D226C-D1AF3280-1E56638D]", "scope": "all" }, "valueType": "float", "min": 0, "max": 100000 },
+    { "id": "set-bismor", "localOnly": true, "name": "Set Bismor", "description": "Changes the Bismor in your save. Back up your save first.", "category": "inventory", "type": "slider", "target": { "class": "FSDSaveGame", "path": "Resources.OwnedResources[FEC40DAF-48BB6183-CC922CB3-E71DE297]", "scope": "all" }, "valueType": "float", "min": 0, "max": 100000 },
+    { "id": "set-umanite", "localOnly": true, "name": "Set Umanite", "description": "Changes the Umanite in your save. Back up your save first.", "category": "inventory", "type": "slider", "target": { "class": "FSDSaveGame", "path": "Resources.OwnedResources[83CF2B5F-420A7647-DC6E3BA2-1D94C007]", "scope": "all" }, "valueType": "float", "min": 0, "max": 100000 },
+    { "id": "set-croppa", "localOnly": true, "name": "Set Croppa", "description": "Changes the Croppa in your save. Back up your save first.", "category": "inventory", "type": "slider", "target": { "class": "FSDSaveGame", "path": "Resources.OwnedResources[43FBA78A-490B3A29-FF42BEB8-4CA468E0]", "scope": "all" }, "valueType": "float", "min": 0, "max": 100000 },
+    { "id": "set-enor-pearl", "localOnly": true, "name": "Set Enor Pearl", "description": "Changes the Enor Pearl in your save. Back up your save first.", "category": "inventory", "type": "slider", "target": { "class": "FSDSaveGame", "path": "Resources.OwnedResources[14058D48-4B755F6F-0D61D4A3-3E60C008]", "scope": "all" }, "valueType": "float", "min": 0, "max": 100000 },
+    { "id": "set-jadiz", "localOnly": true, "name": "Set Jadiz", "description": "Changes the Jadiz in your save. Back up your save first.", "category": "inventory", "type": "slider", "target": { "class": "FSDSaveGame", "path": "Resources.OwnedResources[7D4FBC22-433ED107-BD81CABF-AFB1149C]", "scope": "all" }, "valueType": "float", "min": 0, "max": 100000 }
+  ]
+}

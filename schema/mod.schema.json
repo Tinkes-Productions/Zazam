@@ -1,0 +1,252 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Tinkes-Productions/Zazam/schema/mod.schema.json",
+  "title": "Zazam mod file",
+  "description": "Mods for one game. Mods are data only: they name values in the game and say how to change them. They never contain code.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "game", "author", "license", "mods"],
+  "properties": {
+    "schema": { "const": 1 },
+    "game": { "$ref": "#/$defs/game" },
+    "author": { "$ref": "#/$defs/text" },
+    "license": {
+      "description": "Mods shared through Zazam are CC0, so anyone may use and change them.",
+      "const": "CC0-1.0"
+    },
+    "testedBuilds": {
+      "description": "Steam build IDs the mods were tested with. Other builds show a not tested note.",
+      "type": "array",
+      "maxItems": 64,
+      "uniqueItems": true,
+      "items": { "type": "string", "pattern": "^[0-9]{1,12}$" }
+    },
+    "multiplayer": { "$ref": "#/$defs/multiplayer" },
+    "mods": {
+      "description": "May be empty for a game that has no cheats yet: the app's Find values fills it in.",
+      "type": "array",
+      "minItems": 0,
+      "maxItems": 200,
+      "items": { "$ref": "#/$defs/mod" }
+    }
+  },
+  "$defs": {
+    "text": { "type": "string", "minLength": 1, "maxLength": 100 },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "maxLength": 64 },
+    "hex": {
+      "description": "A hex number, 0x optional, like 1A2B0 or -8.",
+      "type": "string",
+      "pattern": "^-?(0x)?[0-9A-Fa-f]{1,16}$"
+    },
+    "game": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["name", "exe", "engine"],
+      "properties": {
+        "name": { "$ref": "#/$defs/text" },
+        "steamAppId": { "type": "integer", "minimum": 1, "maximum": 4294967295 },
+        "madeFrom": { "enum": ["demo", "dedicated-server"], "description": "The cheats were read from the game's demo or its free dedicated server, not the full game: names can differ until someone tests them in the game." },
+        "exe": {
+          "description": "File name of the game's exe, without a folder.",
+          "type": "string",
+          "pattern": "^[^\\\\/:*?\"<>|]{1,96}\\.[Ee][Xx][Ee]$"
+        },
+        "engine": { "enum": ["unity-mono", "unity-il2cpp", "memory", "unreal", "dotnet", "source", "frostbite", "re-engine", "godot", "creation"] },
+        "saveDir": {
+          "description": "Where the game keeps its saves, so Zazam finds them first to show, change and back them up. Must start with %USERPROFILE%, %APPDATA%, %LOCALAPPDATA% or %GAMEDIR%.",
+          "type": "string",
+          "maxLength": 260,
+          "pattern": "^%(USERPROFILE|APPDATA|LOCALAPPDATA|GAMEDIR)%(\\\\[^\\\\/:*?\"<>|]+)*$"
+        },
+        "savePassword": {
+          "description": "The password the game's Easy Save 3 saves are encrypted with, when it is not the default. Zazam tries it before asking.",
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "unityTarget": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["class", "path", "scope"],
+      "properties": {
+        "class": { "description": "A class, or for Godot games a script by its file, like res://player.gd.", "type": "string", "minLength": 1, "maxLength": 200, "pattern": "^(?:[A-Za-z_][A-Za-z0-9_.+`]*|res://[^\"\\\\]+\\.gd)$" },
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "scope": { "enum": ["static", "all", "local-player"] }
+      }
+    },
+    "aob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["pattern"],
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "maxLength": 300,
+          "pattern": "^(\\?\\?|\\?|[0-9A-Fa-f]{2})( (\\?\\?|\\?|[0-9A-Fa-f]{2}))*$"
+        },
+        "addressAt": { "type": "integer", "minimum": 0, "maximum": 96 },
+        "instructionEnd": { "type": "integer", "minimum": 4, "maximum": 108 }
+      }
+    },
+    "memoryTarget": {
+      "description": "A pointer path: a static variable (module and offset, or an AOB pattern for code that uses it) and offsets to follow.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["module"],
+      "properties": {
+        "module": {
+          "type": "string",
+          "pattern": "^[^\\\\/:*?\"<>|+]{1,96}\\.[A-Za-z0-9]{1,8}$"
+        },
+        "offset": { "$ref": "#/$defs/hex" },
+        "aob": { "$ref": "#/$defs/aob" },
+        "offsets": {
+          "type": "array",
+          "maxItems": 16,
+          "items": { "$ref": "#/$defs/hex" }
+        }
+      },
+      "oneOf": [
+        { "required": ["offset"], "not": { "required": ["aob"] } },
+        { "required": ["aob"], "not": { "required": ["offset"] } }
+      ]
+    },
+    "target": {
+      "oneOf": [{ "$ref": "#/$defs/unityTarget" }, { "$ref": "#/$defs/memoryTarget" }]
+    },
+    "valueType": {
+      "description": "int, float and bool for Unity targets (the game's own type decides the size); bool, u8, i32, i64, f32 and f64 for memory targets.",
+      "enum": ["int", "float", "bool", "u8", "i32", "i64", "f32", "f64"]
+    },
+    "value": { "type": ["number", "boolean"] },
+    "check": {
+      "description": "A value that tells the game's state, and what it equals when the check passes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target", "valueType", "equals"],
+      "properties": {
+        "target": { "$ref": "#/$defs/target" },
+        "valueType": { "$ref": "#/$defs/valueType" },
+        "equals": { "$ref": "#/$defs/value" },
+        "not": { "type": "boolean", "description": "True: the check passes when the value is anything but equals." }
+      }
+    },
+    "localCheck": {
+      "description": "For local-player targets: a path from each instance that is true only for your own player.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "equals"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "equals": { "$ref": "#/$defs/value" }
+      }
+    },
+    "multiplayer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["hasMultiplayer"],
+      "properties": {
+        "hasMultiplayer": { "type": "boolean" },
+        "inMultiplayerCheck": { "$ref": "#/$defs/check" },
+        "mode": { "enum": ["singleplayer-only", "host-only", "co-op"], "description": "singleplayer-only: cheats go off in multiplayer. host-only: they stay on when you host. co-op: they stay on in multiplayer, also in a friend's game (co-op games only, never competitive ones)." },
+        "hostCheck": { "$ref": "#/$defs/check" },
+        "localCheck": { "$ref": "#/$defs/localCheck" }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "hasMultiplayer": { "const": true } } },
+          "then": { "required": ["inMultiplayerCheck"] }
+        },
+        {
+          "if": { "required": ["mode"], "properties": { "mode": { "const": "host-only" } } },
+          "then": { "required": ["hostCheck"] }
+        }
+      ]
+    },
+    "mod": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "category", "type", "target", "valueType"],
+      "properties": {
+        "id": { "$ref": "#/$defs/id" },
+        "name": { "$ref": "#/$defs/text" },
+        "description": { "type": "string", "maxLength": 300 },
+        "category": { "enum": ["player", "combat", "movement", "stealth", "inventory", "crafting", "vehicles", "world", "stats", "other"] },
+        "type": { "enum": ["set", "freeze", "add", "multiply", "toggle", "slider", "gain"] },
+        "target": { "$ref": "#/$defs/target" },
+        "teamTarget": {
+          "description": "The same value for every player. Used instead of target when you host and pick the whole team.",
+          "$ref": "#/$defs/target"
+        },
+        "keepEach": {
+          "description": "For a freeze: keep each object's own value from when the cheat is switched on, like each gun's magazine, instead of writing value to all of them. Where Zazam cannot tell the objects apart, value is used.",
+          "type": "boolean"
+        },
+        "refillBelow": {
+          "description": "For a freeze: let the value move as in the normal game, and fill it back up to the cheat's value (with keepEach, each object's own value) only when it drops below this percent of it. 25 refills health that falls under a quarter.",
+          "type": "number",
+          "minimum": 1,
+          "maximum": 99
+        },
+        "localOnly": {
+          "description": "The value is only on this computer, like money in your own save. The cheat then works online too, because other players never see it.",
+          "type": "boolean"
+        },
+        "valueType": { "$ref": "#/$defs/valueType" },
+        "value": { "$ref": "#/$defs/value" },
+        "min": { "type": "number" },
+        "max": { "type": "number" },
+        "hotkey": {
+          "description": "Like F1, Ctrl+F2 or Ctrl+Shift+Num1. For a slider it raises the value by step.",
+          "type": "string",
+          "pattern": "^((Ctrl|Alt|Shift)\\+){0,3}(F([1-9]|1[0-9]|2[0-4])|[A-Z]|[0-9]|Num[0-9]|Mouse[45])$"
+        },
+        "hotkeyDown": {
+          "description": "For a slider: lowers the value by step. Written like hotkey.",
+          "type": "string",
+          "pattern": "^((Ctrl|Alt|Shift)\\+){0,3}(F([1-9]|1[0-9]|2[0-4])|[A-Z]|[0-9]|Num[0-9]|Mouse[45])$"
+        },
+        "holdHotkey": {
+          "description": "A key to hold. An on/off cheat is on only while it is down; a slider is at holdValue while it is down and goes back after. Written like hotkey, or a modifier alone (Shift, Ctrl, Alt).",
+          "type": "string",
+          "pattern": "^((Ctrl|Alt|Shift)\\+){0,2}(F([1-9]|1[0-9]|2[0-4])|[A-Z]|[0-9]|Num[0-9]|Mouse[45]|Shift|Ctrl|Alt)$"
+        },
+        "holdValue": {
+          "description": "For a slider: its value while holdHotkey is down, like 0.3 for slow motion.",
+          "type": "number"
+        },
+        "verified": {
+          "description": "The day (YYYY-MM-DD) someone tried this cheat in the real game and it worked. Without it the cheat shows as untested.",
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "step": {
+          "description": "For a slider: how much one hotkey press changes the value. A tenth of min to max when left out.",
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "note": {
+          "description": "Something to know before using the cheat, like where in the game it works. Shown behind an info mark.",
+          "type": "string",
+          "maxLength": 300
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "enum": ["set", "freeze", "add", "multiply", "gain"] } } },
+          "then": { "required": ["value"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "slider" } } },
+          "then": { "required": ["min", "max"] }
+        },
+        {
+          "if": { "properties": { "type": { "const": "toggle" } } },
+          "then": { "properties": { "valueType": { "const": "bool" } } }
+        }
+      ]
+    }
+  }
+}

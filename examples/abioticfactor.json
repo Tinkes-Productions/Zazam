@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "game": {"name": "Abiotic Factor", "steamAppId": 427410, "exe": "AbioticFactor-Win64-Shipping.exe", "engine": "unreal", "madeFrom": "dedicated-server"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all"}, "valueType": "int", "equals": 3, "not": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "free-crafting", "name": "Free crafting", "description": "The game's own debug switch: craft and build without materials.", "category": "crafting", "type": "toggle", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.Debug_FreeCrafting", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-ammo", "name": "Infinite ammo", "description": "The game's own switch: guns never run dry.", "category": "combat", "type": "toggle", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.InfiniteAmmo", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F2"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Sprinting and jumping use no stamina.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.Stamina_DrainRate", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F3"},
+    {"id": "no-jump-stamina", "name": "Jumping is free", "description": "Jumping uses no stamina.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.StaminaLoss_Jumping", "scope": "all"}, "valueType": "float", "value": 0},
+    {"id": "no-hunger", "name": "No hunger", "description": "Keeps your food where it was when you switched this on. Eat first.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentHunger", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F4"},
+    {"id": "no-thirst", "name": "No thirst", "description": "Keeps your water where it was when you switched this on. Drink first.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentThirst", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F5"},
+    {"id": "no-fatigue", "name": "No tiredness", "description": "Keeps your rest where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentFatigue", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true},
+    {"id": "no-bathroom", "name": "No bathroom breaks", "description": "Keeps your bladder where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentContinence", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true},
+    {"id": "keep-sanity", "name": "Keep your sanity", "description": "Keeps your sanity where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentSanity", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true},
+    {"id": "body-temperature", "name": "Comfortable temperature", "description": "Keeps your body temperature where it was when you switched this on. Switch it on while you feel fine.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentBodyTemperature", "scope": "all"}, "valueType": "float", "value": 37, "keepEach": true},
+    {"id": "set-money", "name": "Set money", "description": "Your money for vending machines and traders.", "category": "inventory", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentMoney", "scope": "all"}, "valueType": "int", "min": 0, "max": 99999, "step": 100},
+    {"id": "add-money", "name": "Add 500 money", "category": "inventory", "type": "add", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentMoney", "scope": "all"}, "valueType": "int", "value": 500, "hotkey": "F6"},
+    {"id": "carry-weight", "name": "Carry weight", "description": "How much you can carry before you slow down.", "category": "inventory", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.MaxInventoryWeight", "scope": "all"}, "valueType": "float", "min": 50, "max": 1000, "step": 10},
+    {"id": "jump-height", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.CurrentJumpHeight", "scope": "all"}, "valueType": "float", "min": 300, "max": 2000, "step": 50}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "game": {"name": "Asleep: Ato 1", "steamAppId": 1583850, "exe": "Asleep.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-life", "name": "Infinite life", "description": "Keeps your life where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "CharacterStats", "path": "_currentLife.value", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Keeps your stamina where it was when you switched this on: run as long as you like.", "category": "movement", "type": "freeze", "target": {"class": "CharacterStats", "path": "_currentStamina", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-sanity", "name": "Steady sanity", "description": "Keeps your sanity where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "CharacterStats", "path": "_currentSanity.value", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "never-paranoid", "name": "Never paranoid", "description": "Analu never turns paranoid.", "category": "player", "type": "freeze", "target": {"class": "CharacterStats", "path": "_isParanoic.value", "scope": "all"}, "valueType": "bool", "value": false, "hotkey": "F4"}
+  ]
+}

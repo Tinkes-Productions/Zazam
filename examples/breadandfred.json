@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "game": {"name": "Bread & Fred", "steamAppId": 1607680, "exe": "Bread&Fred.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "GameManager", "path": "Instance.IsInTimeTrial", "scope": "static"}, "valueType": "bool", "equals": true},
+    "mode": "singleplayer-only"
+  },
+  "mods": [
+    {"id": "infinite-jumps", "name": "Infinite jumps", "description": "The game's own assist option. Cheats switch off in time trials.", "category": "movement", "type": "toggle", "target": {"class": "AssistModeManager", "path": "Instance._infiniteJumps", "scope": "static"}, "valueType": "bool", "hotkey": "F1"},
+    {"id": "pulling-rope", "name": "Pulling rope", "description": "The game's own assist option: pull your partner up the rope.", "category": "movement", "type": "toggle", "target": {"class": "AssistModeManager", "path": "Instance._pullingRope", "scope": "static"}, "valueType": "bool", "hotkey": "F2"},
+    {"id": "checkpoints", "name": "Extra checkpoints", "description": "The game's own assist option.", "category": "world", "type": "toggle", "target": {"class": "AssistModeManager", "path": "Instance._checkPoints", "scope": "static"}, "valueType": "bool", "hotkey": "F3"},
+    {"id": "better-grab", "name": "Better grab", "description": "The game's own assist option.", "category": "movement", "type": "toggle", "target": {"class": "AssistModeManager", "path": "Instance._betterGrab", "scope": "static"}, "valueType": "bool", "hotkey": "F4"},
+    {"id": "speed", "name": "Move speed", "category": "movement", "type": "slider", "target": {"class": "PenguinActionsController", "path": "_speed", "scope": "all"}, "valueType": "float", "min": 1, "max": 20},
+    {"id": "rope-length", "name": "Rope length", "category": "movement", "type": "slider", "target": {"class": "PenguinActionsController", "path": "_maxPenguinDistance", "scope": "all"}, "valueType": "float", "min": 1, "max": 50},
+    {"id": "no-wind", "name": "No wind", "category": "world", "type": "toggle", "target": {"class": "PenguinActionsController", "path": "_windless", "scope": "all"}, "valueType": "bool", "hotkey": "F5"}
+  ]
+}

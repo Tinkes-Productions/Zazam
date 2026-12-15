@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "game": {"name": "Muck", "steamAppId": 1625450, "exe": "Muck.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "GameManager", "path": "gameSettings.gameMode", "scope": "static"}, "valueType": "int", "equals": 1},
+    "mode": "singleplayer-only"
+  },
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Your health stays full. Only your own player.", "category": "player", "type": "freeze", "target": {"class": "PlayerStatus", "path": "Instance.hp", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "invincible", "name": "Invincible", "description": "The game's own invincibility.", "category": "player", "type": "toggle", "target": {"class": "PlayerStatus", "path": "Instance.invincible", "scope": "static"}, "valueType": "bool", "hotkey": "F2"},
+    {"id": "max-health", "name": "Max health", "category": "player", "type": "slider", "target": {"class": "PlayerStatus", "path": "Instance.maxHp", "scope": "static"}, "valueType": "int", "value": 100, "min": 1, "max": 1000},
+    {"id": "infinite-shield", "name": "Infinite shield", "category": "player", "type": "freeze", "target": {"class": "PlayerStatus", "path": "Instance.shield", "scope": "static"}, "valueType": "float", "value": 0, "keepEach": true, "hotkey": "F3"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "category": "movement", "type": "freeze", "target": {"class": "PlayerStatus", "path": "Instance.stamina", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F4"},
+    {"id": "no-hunger", "name": "No hunger", "description": "Your food bar stays where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerStatus", "path": "Instance.hunger", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F5"},
+    {"id": "run-speed", "name": "Run speed", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "Instance.maxRunSpeed", "scope": "static"}, "valueType": "float", "min": 1, "max": 60},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "Instance.maxWalkSpeed", "scope": "static"}, "valueType": "float", "min": 1, "max": 60},
+    {"id": "jump-force", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "PlayerMovement", "path": "Instance.jumpForce", "scope": "static"}, "valueType": "float", "min": 1, "max": 100},
+    {"id": "extra-jumps", "name": "Extra jumps", "category": "movement", "type": "freeze", "target": {"class": "PlayerMovement", "path": "Instance.extraJumps", "scope": "static"}, "valueType": "int", "value": 3, "hotkey": "F6"}
+  ]
+}

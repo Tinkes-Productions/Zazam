@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "game": {"name": "Stationeers", "steamAppId": 544550, "exe": "rocketstation.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "GameManager", "path": "TotalClients", "scope": "static"}, "valueType": "int", "equals": 1, "not": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "no-hunger", "name": "No hunger", "description": "Keeps your food where it was when you switched this on. Eat first.", "category": "player", "type": "freeze", "target": {"class": "InventoryManager", "path": "ParentHuman._nutrition", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "no-thirst", "name": "No thirst", "description": "Keeps your water where it was when you switched this on. Drink first.", "category": "player", "type": "freeze", "target": {"class": "InventoryManager", "path": "ParentHuman._hydration", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-oxygen", "name": "Never run out of breath", "description": "Keeps your body's oxygen level where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "InventoryManager", "path": "ParentHuman._oxygenation", "scope": "static"}, "valueType": "float", "value": 1, "keepEach": true, "hotkey": "F3"},
+    {"id": "lock-time", "name": "Lock the time of day", "description": "Stops the sun where it is now.", "category": "world", "type": "freeze", "target": {"class": "OrbitalSimulation", "path": "_timeOfDay", "scope": "static"}, "valueType": "float", "value": 0.5, "keepEach": true}
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "The Lancaster Leak - Crisis At Call Center", "steamAppId": 2519560, "exe": "Crisis At Call Center.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "UHFPS.Runtime.PlayerHealth", "path": "Health", "scope": "all"}, "valueType": "int", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "invisible", "name": "Invisible to enemies", "description": "The game's own switch: enemies don't see you.", "category": "stealth", "type": "freeze", "target": {"class": "UHFPS.Runtime.PlayerHealth", "path": "IsInvisibleToEnemies", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F2"},
+    {"id": "infinite-battery", "name": "Infinite flashlight battery", "description": "The flashlight's battery stays where it was when you switched this on.", "category": "inventory", "type": "freeze", "target": {"class": "FlashlightItem", "path": "currentBattery", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"}
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Zazam",
+  "identifier": "com.tinkesproductions.zazam",
+  "build": {
+    "frontendDist": "ui"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [
+      {
+        "label": "main",
+        "title": "Zazam",
+        "width": 1180,
+        "height": 760,
+        "minWidth": 900,
+        "minHeight": 580,
+        "decorations": false,
+        "shadow": false,
+        "backgroundColor": "#0d0f14"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; style-src 'self'; img-src 'self' data:; script-src 'self'; connect-src ipc: http://ipc.localhost"
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "icon": ["icons/32x32.png", "icons/128x128.png", "icons/icon.png", "icons/icon.ico"],
+    "shortDescription": "Single-player game cheats with one click",
+    "category": "Utility"
+  }
+}

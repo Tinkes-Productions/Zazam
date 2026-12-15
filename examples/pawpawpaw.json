@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Paw Paw Paw", "steamAppId": 1037910, "exe": "Paw Paw Paw.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "invulnerable", "name": "Invulnerable", "description": "The game's own invulnerability, held on: nothing hurts you.", "category": "player", "type": "freeze", "target": {"class": "PlayerController", "path": "Invulnerable", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerController", "path": "Health", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-energy", "name": "Infinite energy", "description": "Keeps your energy where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerController", "path": "Energy", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"}
+  ]
+}

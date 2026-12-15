@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "game": {"name": "Construction Simulator", "steamAppId": 1273400, "exe": "ConSim.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "WbNetworkMultiplayerSystemController", "path": "isInitialized", "scope": "all"}, "valueType": "bool", "equals": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "set-company-money", "name": "Set company money", "description": "Your company's bank balance.", "category": "inventory", "type": "slider", "target": {"class": "WbEconomyManager", "path": "companyBalance", "scope": "all"}, "valueType": "int", "min": 0, "max": 99999999, "step": 100000},
+    {"id": "add-company-money", "name": "Add 100000 to the company", "category": "inventory", "type": "add", "target": {"class": "WbEconomyManager", "path": "companyBalance", "scope": "all"}, "valueType": "int", "value": 100000, "hotkey": "F1"},
+    {"id": "company-money-x2", "name": "Company money x2", "description": "Money from contracts and sales counts double while this is on. Spending costs the normal amount.", "category": "inventory", "type": "gain", "target": {"class": "WbEconomyManager", "path": "companyBalance", "scope": "all"}, "valueType": "int", "value": 2},
+    {"id": "set-player-money", "name": "Set personal money", "category": "inventory", "type": "slider", "target": {"class": "WbEconomyManager", "path": "playerBalance", "scope": "all"}, "valueType": "int", "min": 0, "max": 9999999, "step": 10000},
+    {"id": "set-xp", "name": "Set XP", "category": "stats", "type": "slider", "target": {"class": "WbPlayerDataManager", "path": "currentXp", "scope": "all"}, "valueType": "int", "min": 0, "max": 1000000, "step": 1000},
+    {"id": "set-skill-points", "name": "Set skill points", "description": "Skill points earned; the free points are these minus the ones you used.", "category": "stats", "type": "slider", "target": {"class": "WbPlayerDataManager", "path": "skillSystem.earnedSkillPoints", "scope": "all"}, "valueType": "int", "min": 0, "max": 100, "step": 1},
+    {"id": "infinite-fuel", "name": "Infinite fuel", "description": "Keeps every machine's fuel where it was when you switched this on.", "category": "vehicles", "type": "freeze", "target": {"class": "WbVehicle", "path": "instanceData.fuel", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"}
+  ]
+}

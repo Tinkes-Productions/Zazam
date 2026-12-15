@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- A reference-only stand-in for the game's own UnityEngine.CoreModule.dll.
+
+       In an IL2CPP game BepInEx 6 generates UnityEngine.CoreModule.dll on the
+       first start (BepInEx\interop), so there is nothing to compile against
+       before that. Il2CppPayload only needs MonoBehaviour and its
+       constructor; everything else it uses from Unity is looked up with
+       reflection while the game runs. The stub is never copied next to the
+       plugin: inside the game the real generated assembly is used, found by
+       name, like BepInEx's own IL2CPP loader does. -->
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>UnityEngine.CoreModule</AssemblyName>
+    <RootNamespace>UnityEngine</RootNamespace>
+    <!-- The generated assemblies are version 0.0.0.0, the same as BepInEx refers to. -->
+    <AssemblyVersion>0.0.0.0</AssemblyVersion>
+    <FileVersion>0.0.0.0</FileVersion>
+    <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <Import Project="..\BepInExCore.targets" />
+
+</Project>

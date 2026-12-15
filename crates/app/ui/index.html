@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zazam</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Start-up banner: shown until the game list is ready (app.js splashGo/splashReady). -->
+  <div id="splash" aria-label="Zazam is starting" role="status">
+    <div class="splash-pattern"></div>
+    <div class="splash-bolt"></div>
+    <div class="splash-row">
+      <div class="splash-word" aria-hidden="true"><span>Z</span><span>A</span><span>Z</span><span>A</span><span>M</span></div>
+      <svg class="splash-tile" viewBox="0 0 1024 1024" aria-hidden="true">
+        <rect x="40" y="40" width="944" height="944" rx="220"/>
+        <polygon points="250,240 780,240 780,350 530,560 650,560 520,690 780,690 780,800 250,800 250,690 470,500 370,500 560,350 250,350"/>
+      </svg>
+    </div>
+    <div class="splash-foot"><span class="splash-tag">Game cheats in one click.</span><span class="splash-status">Reading your games</span></div>
+  </div>
+  <header class="titlebar" data-tauri-drag-region>
+    <div class="tb-brand" data-tauri-drag-region>
+      <svg class="brand-mark" viewBox="0 0 1024 1024" aria-hidden="true">
+        <rect x="40" y="40" width="944" height="944" rx="220" class="brand-tile"/>
+        <polygon class="brand-bolt" points="250,240 780,240 780,350 530,560 650,560 520,690 780,690 780,800 250,800 250,690 470,500 370,500 560,350 250,350"/>
+      </svg>
+      <span class="brand-name">Zazam</span>
+    </div>
+    <span class="history">
+      <button id="nav-back" class="icon-button" type="button" title="Back (Alt+Left)" aria-label="Back"></button>
+      <button id="nav-forward" class="icon-button" type="button" title="Forward (Alt+Right)" aria-label="Forward"></button>
+    </span>
+    <label class="search">
+      <span class="visually-hidden">Search games</span>
+      <input id="search" type="search" placeholder="Search games" autocomplete="off">
+    </label>
+    <div class="tb-fill" data-tauri-drag-region></div>
+    <div class="win-buttons">
+      <button id="win-min" type="button" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 5.5h10"/></svg></button>
+      <button id="win-max" type="button" title="Maximize" aria-label="Maximize"><svg viewBox="0 0 10 10" aria-hidden="true"><path class="max" d="M.5.5h9v9h-9z"/><path class="restore" d="M2.5 2.5h7v7h-7zM2.5 2.5V.5h7v7h-2"/></svg></button>
+      <button id="win-close" class="close" type="button" title="Close" aria-label="Close"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M0 0l10 10M10 0L0 10"/></svg></button>
+    </div>
+  </header>
+  <div class="app">
+    <aside class="rail">
+      <nav class="rail-nav" aria-label="Zazam">
+        <button id="nav-home" class="nav-item" type="button">Home</button>
+        <button id="scan-games" class="nav-item" type="button">My games</button>
+        <button id="nav-moddable" class="nav-item" type="button">Cheat library</button>
+        <button id="add-game" class="nav-item" type="button">Add a game…</button>
+        <button id="add-mod-file" class="nav-item" type="button">Add a mod file…</button>
+      </nav>
+
+      <div class="rail-heading">
+        <span>Library <span id="game-count" class="count"></span></span>
+        <button id="sort-games" class="icon-button" type="button" title="Sort"></button>
+      </div>
+      <ul id="game-list" class="game-list" aria-label="Games"></ul>
+
+      <button id="update-now" class="update-now" type="button" hidden></button>
+      <div class="rail-footer">
+        <button id="open-settings" class="foot" type="button">Settings</button>
+        <button id="open-help" class="foot" type="button" aria-haspopup="menu">Help</button>
+      </div>
+    </aside>
+
+    <dialog id="settings" class="about" aria-labelledby="settings-title">
+      <h2 id="settings-title">Settings</h2>
+      <div class="settings-rows">
+          <label class="theme-pick">
+            <span>Hotkey sounds</span>
+            <input id="hotkey-sound" type="checkbox" title="A short beep when a hotkey switches a cheat on or off, heard even in fullscreen games">
+        </label>
+          <label class="theme-pick">
+            <span>Theme</span>
+            <select id="theme">
+              <option value="dark">Dark</option>
+              <option value="midnight">Midnight</option>
+              <option value="ember">Ember</option>
+              <option value="abyss">Abyss</option>
+              <option value="sakura">Sakura</option>
+              <option value="forest">Forest</option>
+              <option value="oled">OLED black</option>
+              <option value="custom">One colour</option>
+            </select>
+            <input id="theme-color" type="color" value="#8e1b3a" title="The colour the whole window is made from" hidden>
+        </label>
+      </div>
+      <p class="settings-links"><button id="open-mods-folder" class="link" type="button" title="Your own mod files. Zazam reads every .json file in it.">Open mods folder</button>
+        <button id="open-logs-folder" class="link" type="button" title="The log helps when a game or Zazam crashes. Send it with a bug report.">Open logs folder</button></p>
+      <form method="dialog"><button class="primary" type="submit">Close</button></form>
+    </dialog>
+
+    <dialog id="about" class="about" aria-labelledby="about-title">
+      <h2 id="about-title">Zazam <span id="about-version"></span></h2>
+      <p>Game cheats with one click, alone or in co-op. Made by Tinkes Productions.</p>
+      <p>Zazam is free software under the MIT license. It also uses:</p>
+      <ul>
+        <li>BepInEx (LGPL 2.1), downloaded into a Unity game when you press Set up</li>
+        <li>Tauri (MIT or Apache 2.0) for the window</li>
+        <li>ClrMD (MIT) to read .NET games</li>
+        <li>The Archivo font (SIL Open Font License 1.1)</li>
+      </ul>
+      <p><button id="open-news" class="link" type="button">What's new</button></p>
+      <h3 class="about-sub">Updates</h3>
+      <p id="update-status" class="hint"></p>
+      <p id="rollback-row" hidden><button id="rollback" class="link" type="button"></button></p>
+      <div class="update-key">
+        <input id="update-key-input" type="password" placeholder="GitHub key (read-only, Zazam-dev)" autocomplete="off" aria-label="Update key">
+        <button id="update-key-save" class="ghost small" type="button">Save key</button>
+      </div>
+      <p>Mod files hold names and numbers only, never programs. Use Zazam alone or in co-op with friends, never in competitive online games: they can ban accounts for cheating.</p>
+      <form method="dialog"><button class="primary" type="submit">Close</button></form>
+    </dialog>
+
+    <dialog id="left-on" class="about news" aria-labelledby="left-on-title">
+      <h2 id="left-on-title">Cheats were left on</h2>
+      <p id="left-on-text"></p>
+      <ul id="left-on-list"></ul>
+      <p>If that game is still open, it may keep the changed values. Close and start the game again to get its own values back. Unity games get them back by themselves.</p>
+      <form method="dialog"><button class="primary" type="submit">OK</button></form>
+    </dialog>
+
+    <dialog id="test-report" class="about" aria-labelledby="test-report-title">
+      <h2 id="test-report-title">Test report</h2>
+      <p class="hint">Copy this and send it to the mod file's maker. It holds the game, its version and what worked, nothing about you.</p>
+      <textarea id="test-report-text" class="report-text" rows="12" readonly></textarea>
+      <form method="dialog" class="report-buttons">
+        <button id="test-report-copy" class="ghost" type="button">Copy</button>
+        <button class="primary" type="submit">Close</button>
+      </form>
+    </dialog>
+
+    <dialog id="news" class="about news" aria-labelledby="news-title">
+      <h2 id="news-title">What's new in Zazam</h2>
+      <ul id="news-list"></ul>
+      <form method="dialog"><button class="primary" type="submit">Got it</button></form>
+    </dialog>
+
+    <dialog id="new-cheat-dialog" class="about edit-cheat" aria-labelledby="new-title">
+      <form id="new-form" method="dialog">
+        <h2 id="new-title">New cheat</h2>
+        <p class="hint">Pick a value Find values found, or type its class and name as the game's code has them. The cheat goes into your own copy of the mod file.</p>
+        <label class="field">From Find values<select id="new-from"><option value="">Type it yourself</option></select></label>
+        <label class="field">Name<input id="new-name" type="text" maxlength="60" required autocomplete="off" placeholder="Infinite health"></label>
+        <label class="field">Class<input id="new-class" type="text" required autocomplete="off" spellcheck="false" placeholder="PlayerHealth"></label>
+        <label class="field">Value's name (path)<input id="new-path" type="text" required autocomplete="off" spellcheck="false" placeholder="health or stats.health"></label>
+        <label class="field">Which objects
+          <select id="new-scope">
+            <option value="all">Every object of the class</option>
+            <option value="local-player">Only my player</option>
+            <option value="static">A static value of the class</option>
+          </select>
+        </label>
+        <label class="field">Kind
+          <select id="new-kind">
+            <option value="freeze">Keep it at a value</option>
+            <option value="slider">Slider</option>
+            <option value="set">Set it once</option>
+            <option value="toggle">On / off (a true or false value)</option>
+          </select>
+        </label>
+        <label id="new-type-row" class="field">Number
+          <select id="new-type">
+            <option value="int">Whole number</option>
+            <option value="float">Decimal number</option>
+          </select>
+        </label>
+        <label id="new-value-row" class="field">Value<input id="new-value" type="number" step="any"></label>
+        <span id="new-range-row" class="field range-row">
+          <label>Lowest<input id="new-min" type="number" step="any" value="0"></label>
+          <label>Highest<input id="new-max" type="number" step="any" value="100"></label>
+        </span>
+        <label class="field">Group
+          <select id="new-category">
+            <option value="player">Player</option>
+            <option value="combat">Combat</option>
+            <option value="movement">Movement</option>
+            <option value="inventory">Inventory</option>
+            <option value="crafting">Crafting</option>
+            <option value="stats">Stats</option>
+            <option value="world">World</option>
+            <option value="vehicles">Vehicles</option>
+            <option value="stealth">Stealth</option>
+            <option value="other">Other</option>
+          </select>
+        </label>
+        <label class="field">Hotkey<input id="new-hotkey" type="text" autocomplete="off" placeholder="F5, Ctrl+Num1 or empty"></label>
+        <p id="new-error" class="hint error-text" role="alert"></p>
+        <div class="edit-actions">
+          <button class="ghost" type="button" id="new-cancel">Cancel</button>
+          <button class="primary" type="submit" id="new-save">Add cheat</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="edit-cheat" class="about edit-cheat" aria-labelledby="edit-title">
+      <form id="edit-form" method="dialog">
+        <h2 id="edit-title">Edit cheat</h2>
+        <label class="field">Name<input id="edit-name" type="text" maxlength="60" required autocomplete="off"></label>
+        <label id="edit-value-row" class="field"><span id="edit-value-label">Value</span><input id="edit-value" type="number" step="any"></label>
+        <p id="edit-now" class="hint"></p>
+        <label id="edit-refill-row" class="field">Keep it
+          <select id="edit-refill">
+            <option value="">All the time</option>
+            <option value="10">Refill below 10%</option>
+            <option value="25">Refill below 25%</option>
+            <option value="50">Refill below 50%</option>
+          </select>
+        </label>
+        <p id="edit-refill-hint" class="hint">Refill lets the value go down as in the normal game and fills it back up before it runs out.</p>
+        <label class="field">Hotkey
+          <span class="hotkey-row"><input id="edit-hotkey" type="text" readonly placeholder="Press a key, like F5 or Ctrl+Num1"><button class="ghost small" type="button" id="edit-free-key" title="Use the first key no other cheat of this game has">Free key</button></span>
+        </label>
+        <p id="edit-hotkey-note" class="hint" aria-live="polite">Press the keys you want. Backspace clears it.</p>
+        <label id="edit-hold-row" class="field">Key to hold<input id="edit-hold" type="text" readonly placeholder="Press a key, Shift or a mouse side button"></label>
+        <p id="edit-hold-hint" class="hint"></p>
+        <label id="edit-hold-value-row" class="field">Value while held<input id="edit-hold-value" type="number" step="any"></label>
+        <div class="edit-actions">
+          <button class="ghost" type="button" id="edit-cancel">Cancel</button>
+          <button class="primary" type="submit" id="edit-save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <main id="main" class="main">
+      <section id="empty" class="empty">
+        <svg class="empty-mark" viewBox="0 0 1024 1024" aria-hidden="true">
+          <rect x="40" y="40" width="944" height="944" rx="220" class="brand-tile"/>
+          <polygon class="brand-bolt" points="250,240 780,240 780,350 530,560 650,560 520,690 780,690 780,800 250,800 250,690 470,500 370,500 560,350 250,350"/>
+        </svg>
+        <h1>Pick a game</h1>
+        <p>Choose a game on the left to see its cheats, or look through every game on this computer.</p>
+        <div class="empty-actions">
+          <button id="empty-all" class="primary" type="button">See my games</button>
+          <button id="empty-add" class="ghost" type="button">Add a game…</button>
+        </div>
+        <ol class="how" aria-label="How Zazam works">
+          <li><b>Pick a game.</b> Games with ready cheats are at the top of the list. For any other game, open it and press Find values.</li>
+          <li><b>Set up and play.</b> Unity games need Set up once. Then start the game from here or from Steam; Zazam connects by itself.</li>
+          <li><b>Switch cheats on.</b> Click a cheat, or press its hotkey while you play.</li>
+        </ol>
+        <p class="how-note">Zazam is for single-player and co-op games. In other online games cheats switch off by themselves.</p>
+      </section>
+
+      <section id="preview" class="game" hidden>
+        <header id="p-hero" class="hero">
+          <div class="hero-art" aria-hidden="true">
+            <img id="p-hero-img" alt="" draggable="false" hidden>
+          </div>
+          <div class="hero-body">
+            <div id="p-hero-tile" class="tile tile-lg" aria-hidden="true"></div>
+            <div class="hero-text">
+              <img id="p-hero-logo" class="hero-logo" alt="" draggable="false" hidden>
+              <h1 id="p-game-name"></h1>
+              <div id="p-game-chips" class="chips"></div>
+            </div>
+          </div>
+        </header>
+        <div class="preview-card">
+          <div>
+            <h2 id="p-title"></h2>
+            <p id="p-text" class="hint"></p>
+          </div>
+          <button id="p-add" class="primary" type="button">Add game</button>
+        </div>
+      </section>
+
+      <section id="scan" class="scan" hidden aria-labelledby="scan-title">
+        <div class="scan-head">
+          <h1 id="scan-title">My games</h1>
+          <input id="scan-filter" type="search" placeholder="Search my games" autocomplete="off">
+          <button id="scan-again" class="ghost small" type="button">Scan again</button>
+          <button id="scan-close" class="link" type="button">Close</button>
+        </div>
+        <div id="scan-tabs" class="tabs" role="tablist" aria-label="Show"></div>
+        <div id="scan-groups"></div>
+        <p class="hint">Zazam read this list from the game stores' own files on this computer (Steam, Epic Games, EA app and Ubisoft Connect). Nothing was sent anywhere.</p>
+      </section>
+      <section id="moddable" class="scan" hidden aria-labelledby="moddable-title">
+        <div class="scan-head">
+          <h1 id="moddable-title">Cheat library</h1>
+          <input id="moddable-filter" type="search" placeholder="Search the cheat library" autocomplete="off">
+          <button id="moddable-close" class="link" type="button">Close</button>
+        </div>
+        <div id="moddable-tabs" class="tabs" role="tablist" aria-label="Show"></div>
+        <div id="moddable-groups"></div>
+        <p class="hint">Every game Zazam has ready-made cheats for. Your games also show in the sidebar. Zazam tells which games are yours from the game stores' files on this computer. Nothing is sent anywhere.</p>
+      </section>
+      <section id="game" class="game" hidden>
+        <header id="hero" class="hero">
+          <div class="hero-art" aria-hidden="true">
+            <img id="hero-img" alt="" draggable="false" hidden>
+          </div>
+          <button id="game-feedback" class="icon-button hero-help" type="button" title="Report an issue, suggest a mod or send feedback" aria-label="Help and feedback" aria-haspopup="menu"></button>
+          <div id="live" class="live off" role="status">
+            <span class="live-bolt" aria-hidden="true"></span>
+            <span id="live-text">Not connected</span>
+          </div>
+          <div class="hero-body">
+            <div id="hero-tile" class="tile tile-lg" aria-hidden="true"></div>
+            <div class="hero-text">
+              <img id="hero-logo" class="hero-logo" alt="" draggable="false" hidden>
+              <h1 id="game-name"></h1>
+              <div id="game-chips" class="chips"></div>
+            </div>
+          </div>
+        </header>
+
+        <ol id="steps" class="steps" aria-label="Getting ready"></ol>
+
+        <div id="notice" class="notice" role="status" hidden></div>
+        <div id="exe-note" class="notice warn" hidden></div>
+        <div id="version-note" class="notice warn" hidden></div>
+
+        <div class="cheats-head">
+          <h2>Cheats</h2>
+          <span id="cheats-hint" class="hint"></span>
+          <div id="team" class="team" hidden>
+            <label class="switch"><input id="team-input" type="checkbox" role="switch" aria-describedby="team-text"><span class="track"></span></label>
+            <span id="team-text">Whole team</span>
+          </div>
+          <button id="undo" class="ghost small undo" type="button" hidden><span class="undo-label">Undo</span> <span id="undo-name" class="undo-name"></span></button>
+          <button id="all-off" class="ghost small danger" type="button" title="Switch every cheat off and put the game's values back (Ctrl+Shift+End)" hidden>All off</button>
+          <button id="new-cheat" class="ghost small" type="button" title="Make a cheat from a value's class and name in the game's code" hidden>New cheat</button>
+          <button id="test-cheats" class="ghost small" type="button" title="Try each cheat in the game and mark whether it works" hidden>Test cheats</button>
+          <button id="find-values" class="ghost small" type="button" hidden>Find values</button>
+          <button id="play-find" class="ghost small" type="button" hidden>Find by playing</button>
+        </div>
+
+        <div id="test-bar" class="notice test-bar" hidden></div>
+        <div id="presets" class="presets" hidden></div>
+
+        <section id="finder" class="finder" hidden aria-label="Found values">
+          <div class="finder-head">
+            <h3>Found in the game</h3>
+            <p class="hint">Zazam looked through the game's code for values with names like health, money or speed, and picked the best one for each thing. Add them as cheats. They go into this game's mod file, where you can rename them, change values and share the file.</p>
+          </div>
+          <ul id="finder-list" class="finder-list"></ul>
+          <details id="finder-more" class="finder-more" hidden>
+            <summary id="finder-more-title">More candidates</summary>
+            <p class="hint">Other values with the same kind of name. Use one of these only if the cheat above does nothing in the game.</p>
+            <ul id="finder-more-list" class="finder-list"></ul>
+          </details>
+          <div id="finder-groups" class="coverage"></div>
+          <div class="finder-actions">
+            <button id="finder-add" class="primary" type="button">Add as cheats</button>
+            <button id="finder-close" class="link" type="button">Close</button>
+          </div>
+        </section>
+        <section id="playfind" class="finder playfind" hidden aria-label="Find by playing">
+          <div class="finder-head">
+            <h3 id="playfind-title">Find by playing</h3>
+            <p id="playfind-intro" class="hint"></p>
+          </div>
+          <div id="playfind-body"></div>
+        </section>
+        <section id="kept" class="kept" hidden aria-label="Found by playing">
+          <h3 class="group-title">Found by playing</h3>
+          <div id="kept-list" class="group"></div>
+        </section>
+        <div id="cheats" class="cheats"></div>
+
+        <section id="saves" class="saves" aria-label="Save files">
+          <div class="cheats-head">
+            <h2><button id="saves-toggle" class="disclosure" type="button" aria-expanded="false" aria-controls="saves-body">Save editor</button></h2>
+            <span class="hint">Only needed while the game is closed. The cheats above change the running game.</span>
+            <button id="saves-find" class="ghost small" type="button" hidden>Find saves</button>
+          </div>
+          <div id="saves-body" hidden>
+          <div id="saves-files"></div>
+          <div id="saves-editor" class="saves-editor" hidden>
+            <div id="saves-editor-head"></div>
+            <div id="saves-password" class="saves-password" hidden>
+              <input id="saves-password-input" type="password" placeholder="Save password" autocomplete="off">
+              <button id="saves-password-try" class="small" type="button">Open</button>
+            </div>
+            <div id="saves-suggested"></div>
+            <div id="saves-all-head" class="saves-all-head">
+              <button id="saves-toggle-all" class="link" type="button"></button>
+              <input id="saves-filter" type="search" placeholder="Filter values" autocomplete="off" hidden>
+            </div>
+            <div id="saves-all"></div>
+            <div id="saves-actions" class="saves-actions">
+              <button id="saves-apply" class="primary" type="button">Save changes</button>
+              <button id="saves-discard" class="link" type="button">Discard edits</button>
+              <span id="saves-apply-hint" class="hint"></span>
+            </div>
+          </div>
+          <div id="saves-backups"></div>
+          </div>
+        </section>
+
+        <footer class="game-foot">
+          <p id="multiplayer-note" class="fine">Zazam is for single-player games. It switches every cheat off when the game goes online.</p>
+          <p class="fine">Values go back to normal when you switch a cheat off, disconnect or close Zazam.</p>
+          <p class="fine">Save changes are for single-player saves. Zazam backs up every save before it changes it. Progress that an online game keeps on its servers is never touched.</p>
+          <p id="game-meta" class="fine"></p>
+          <button id="show-mod-file" class="link" type="button">Show the mod file (edit or share it)</button>
+          <button id="remove-setup" class="link danger" type="button" hidden>Remove Zazam from this game</button>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <div id="feedback-menu" class="menu" popover role="menu" aria-label="Feedback"></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>

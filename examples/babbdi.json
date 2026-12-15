@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "BABBDI", "steamAppId": 2240530, "exe": "Babbdi.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerStats", "path": "health", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-ammo", "name": "Infinite ammo", "description": "Each of your guns keeps its magazine as it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "Gun", "path": "currentAmmo", "scope": "all"}, "valueType": "int", "value": 30, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-reserve", "name": "Infinite spare ammo", "description": "Each gun's spare ammo stays as it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "Gun", "path": "ammoStock", "scope": "all"}, "valueType": "int", "value": 99, "keepEach": true, "hotkey": "F3"}
+  ]
+}

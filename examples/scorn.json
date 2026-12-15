@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "game": {"name": "Scorn", "steamAppId": 698670, "exe": "Scorn-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Your health stays where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HealthController.Health", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "max-health", "name": "Max health", "category": "player", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HealthController.MaxHealth", "scope": "all"}, "valueType": "float", "value": 100, "min": 10, "max": 1000},
+    {"id": "infinite-heal-items", "name": "Infinite healing items", "description": "Your healing items never run out.", "category": "inventory", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.Inventory.NoOfHealthItems", "scope": "all"}, "valueType": "int", "value": 3, "keepEach": true, "hotkey": "F2"},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.WalkSpeed", "scope": "all"}, "valueType": "float", "min": 50, "max": 1500},
+    {"id": "run-speed", "name": "Run speed", "category": "movement", "type": "slider", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.RunSpeed", "scope": "all"}, "valueType": "float", "min": 50, "max": 2500}
+  ]
+}

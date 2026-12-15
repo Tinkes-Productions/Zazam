@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "game": {"name": "Stranded Deep", "steamAppId": 313120, "exe": "Stranded_Deep.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "Game", "path": "Mode", "scope": "static"}, "valueType": "int", "equals": 0, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Your health stays where it was when you switched this on. Only your own castaway.", "category": "player", "type": "freeze", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._health", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "invincible", "name": "Invincible", "description": "The game's own invincibility.", "category": "player", "type": "toggle", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._invincible", "scope": "static"}, "valueType": "bool", "hotkey": "F2"},
+    {"id": "no-hunger", "name": "No hunger", "description": "Calories stay where they were when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._calories", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "no-thirst", "name": "No thirst", "description": "Fluids stay where they were when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._fluids", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F4"},
+    {"id": "no-sleep", "name": "Never tired", "category": "player", "type": "freeze", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._sleep", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F5"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "category": "movement", "type": "freeze", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._stamina", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F6"},
+    {"id": "max-stamina", "name": "Max stamina", "category": "movement", "type": "slider", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._maxStamina", "scope": "static"}, "valueType": "float", "value": 100, "min": 10, "max": 1000},
+    {"id": "infinite-oxygen", "name": "Infinite oxygen", "description": "Stay under water as long as you like.", "category": "player", "type": "freeze", "target": {"class": "PlayerRegistry", "path": "_LocalPlayer._statistics._oxygen", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F7"}
+  ]
+}

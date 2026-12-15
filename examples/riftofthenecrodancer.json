@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Rift of the NecroDancer", "steamAppId": 2073250, "exe": "RiftOfTheNecroDancer.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "set-diamonds", "name": "Set diamonds", "category": "inventory", "type": "slider", "target": {"class": "PlayerSaveController", "path": "_instanceBacking._saveData.TotalDiamonds", "scope": "static"}, "valueType": "int", "min": 0, "max": 99999, "step": 100},
+    {"id": "add-diamonds", "name": "Add 100 diamonds", "category": "inventory", "type": "add", "target": {"class": "PlayerSaveController", "path": "_instanceBacking._saveData.TotalDiamonds", "scope": "static"}, "valueType": "int", "value": 100, "hotkey": "F1"},
+    {"id": "unlock-levels", "name": "Unlock all levels", "description": "The game's own switch that opens every level.", "category": "stats", "type": "toggle", "target": {"class": "PlayerSaveController", "path": "_instanceBacking._saveData.ShouldUnlockAllLevels", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F2", "note": "Health cheats are left out on purpose: scores go to online leaderboards."}
+  ]
+}

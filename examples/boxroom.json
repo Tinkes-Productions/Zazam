@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "game": {"name": "BOXROOM", "steamAppId": 4335460, "exe": "BOXROOM.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "unlock-all-items", "name": "Unlock all items", "description": "The game's own switch that opens every item in the catalogue.", "category": "crafting", "type": "toggle", "target": {"class": "ItemUnlockSystem", "path": "ForceAllUnlocked", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1", "note": "The catalogue may only show the new items after you open it again."},
+    {"id": "no-place-cooldown", "name": "No placing cooldown", "description": "Place objects one after another without waiting.", "category": "crafting", "type": "freeze", "target": {"class": "PlayerToolController", "path": "objectPlacer.cooldownTimer", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F2"},
+    {"id": "stop-time", "name": "Stop time of day", "description": "Keeps the time of day where it was when you switched this on.", "category": "world", "type": "freeze", "target": {"class": "DayNightCycle", "path": "timeOfDay", "scope": "all"}, "valueType": "float", "value": 12, "keepEach": true, "hotkey": "F3"},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "FirstPersonController", "path": "walkSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 20, "step": 0.5},
+    {"id": "sprint-speed", "name": "Sprint speed", "category": "movement", "type": "slider", "target": {"class": "FirstPersonController", "path": "sprintSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 40, "step": 1},
+    {"id": "no-sprint-cooldown", "name": "No sprint cooldown", "description": "Sprint again right away after you stop.", "category": "movement", "type": "freeze", "target": {"class": "FirstPersonController", "path": "sprintCooldown", "scope": "all"}, "valueType": "float", "value": 0, "hotkey": "F4"}
+  ]
+}

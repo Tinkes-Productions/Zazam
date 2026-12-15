@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "game": {"name": "Raft", "steamAppId": 648800, "exe": "Raft.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "Raft_Network", "path": "InMenuScene", "scope": "static"}, "valueType": "bool", "equals": false}, "mode": "co-op", "hostCheck": {"target": {"class": "Raft_Network", "path": "isHost", "scope": "static"}, "valueType": "bool", "equals": true}},
+  "mods": [
+    {"id": "always-healthy", "name": "Always healthy", "description": "The game's own creative-mode setting: hunger, thirst and damage do not hurt you.", "category": "player", "type": "toggle", "target": {"class": "GameModeValueManager", "path": "currentDifficulty.playerSpecificVariables.alwaysHealthy", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1", "note": "Only in your own world: in someone else's world every cheat switches off."}
+  ]
+}

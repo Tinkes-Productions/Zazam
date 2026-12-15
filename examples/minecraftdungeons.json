@@ -1,0 +1,73 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "Minecraft Dungeons",
+    "steamAppId": 1672970,
+    "exe": "Dungeons-Win64-Shipping.exe",
+    "engine": "unreal"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {
+      "target": {
+        "class": "LocalPlayer",
+        "path": "PlayerController.Role",
+        "scope": "all"
+      },
+      "valueType": "int",
+      "equals": 3,
+      "not": true
+    },
+    "mode": "co-op"
+  },
+  "mods": [
+    {
+      "id": "infinite-oxygen",
+      "name": "Infinite oxygen",
+      "description": "Stay under water as long as you like.",
+      "category": "player",
+      "type": "freeze",
+      "target": {
+        "class": "LocalPlayer",
+        "path": "PlayerController.Character.OxygenComponent.Oxygen",
+        "scope": "all"
+      },
+      "valueType": "float",
+      "value": 100,
+      "keepEach": true,
+      "hotkey": "F2"
+    },
+    {
+      "id": "add-xp",
+      "name": "Add 1,000 XP",
+      "description": "Experience for levels and enchantment points.",
+      "category": "stats",
+      "type": "add",
+      "target": {
+        "class": "LocalPlayer",
+        "path": "PlayerController.Character.PlayerExperienceComponent.mXp",
+        "scope": "all"
+      },
+      "valueType": "int",
+      "value": 1000,
+      "hotkey": "F1"
+    },
+    {
+      "id": "move-speed",
+      "name": "Move speed",
+      "category": "movement",
+      "type": "slider",
+      "target": {
+        "class": "LocalPlayer",
+        "path": "PlayerController.Character.MaxSpeed",
+        "scope": "all"
+      },
+      "valueType": "float",
+      "min": 100,
+      "max": 3000
+    }
+  ]
+}

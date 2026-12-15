@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "The Escapists 2",
+    "steamAppId": 641990,
+    "exe": "TheEscapists2.exe",
+    "engine": "unity-mono"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {
+      "target": { "class": "T17NetManager", "path": "NetOfflineMode", "scope": "static" },
+      "valueType": "bool",
+      "equals": false
+    },
+    "mode": "co-op",
+    "localCheck": { "path": "m_bIsPlayer", "equals": true }
+  },
+  "mods": [
+    { "id": "infinite-health", "name": "Infinite health", "description": "The game's own switch for player health.", "category": "player", "type": "toggle", "target": { "class": "CharacterStats", "path": "m_bInfinitePlayerHealthOn", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F1" },
+    { "id": "infinite-energy", "name": "Infinite energy", "description": "The game's own switch for player energy.", "category": "player", "type": "toggle", "target": { "class": "CharacterStats", "path": "m_bInfinitePlayerEnergyOn", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F2" },
+    { "id": "no-heat", "name": "No heat", "description": "The guards' suspicion of you stays at zero.", "category": "player", "type": "freeze", "target": { "class": "CharacterStats", "path": "Heat", "scope": "local-player" }, "valueType": "float", "value": 0.0, "hotkey": "F3" },
+    { "id": "set-money", "name": "Set money", "category": "inventory", "type": "slider", "target": { "class": "CharacterStats", "path": "Money", "scope": "local-player" }, "valueType": "float", "min": 0, "max": 999 },
+    { "id": "set-strength", "name": "Set strength", "category": "stats", "type": "slider", "target": { "class": "CharacterStats", "path": "Strength", "scope": "local-player" }, "valueType": "float", "min": 0, "max": 100 },
+    { "id": "set-speed", "name": "Set speed", "description": "Cardio, the stat that makes you faster.", "category": "stats", "type": "slider", "target": { "class": "CharacterStats", "path": "Cardio", "scope": "local-player" }, "valueType": "float", "min": 0, "max": 100 },
+    { "id": "set-intellect", "name": "Set intellect", "category": "stats", "type": "slider", "target": { "class": "CharacterStats", "path": "Intellect", "scope": "local-player" }, "valueType": "float", "min": 0, "max": 100 }
+  ]
+}

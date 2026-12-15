@@ -1,0 +1,43 @@
+<Project>
+
+  <!-- BepInEx 6 for IL2CPP games: the libraries the plugin is compiled
+       against. Taken from BEPINEX_CORE_DIR (a game's BepInEx\core folder) if
+       it is set. Otherwise the pinned BepInEx release is downloaded once into
+       obj, checked against its SHA-256 hash and unpacked, so the plugin builds
+       on any machine, without a game. Keep the version and hash the same as in
+       crates/setup. -->
+  <PropertyGroup>
+    <ZazamBepInEx6Version>6.0.0-pre.2</ZazamBepInEx6Version>
+    <ZazamBepInEx6Url>https://github.com/BepInEx/BepInEx/releases/download/v6.0.0-pre.2/BepInEx-Unity.IL2CPP-win-x64-6.0.0-pre.2.zip</ZazamBepInEx6Url>
+    <ZazamBepInEx6Sha256>616ec7eb06cf11b2a0000e8fcef04d1b12bb58e84a2e0bdac9523234fc193ceb</ZazamBepInEx6Sha256>
+    <ZazamBepInEx6Cache>$(MSBuildThisFileDirectory)obj\bepinex-$(ZazamBepInEx6Version)\</ZazamBepInEx6Cache>
+    <BepInExCoreDir Condition="'$(BEPINEX_CORE_DIR)' != ''">$(BEPINEX_CORE_DIR)</BepInExCoreDir>
+    <BepInExCoreDir Condition="'$(BEPINEX_CORE_DIR)' == ''">$(ZazamBepInEx6Cache)BepInEx\core</BepInExCoreDir>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Read from BepInEx. Never copied to the output or committed. -->
+    <Reference Include="Il2CppInterop.Runtime">
+      <HintPath>$(BepInExCoreDir)\Il2CppInterop.Runtime.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Il2CppInterop.Common">
+      <HintPath>$(BepInExCoreDir)\Il2CppInterop.Common.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <Target Name="ZazamFetchBepInEx6" BeforeTargets="ResolveAssemblyReferences"
+          Condition="'$(BEPINEX_CORE_DIR)' == '' And !Exists('$(ZazamBepInEx6Cache)BepInEx\core\BepInEx.Unity.IL2CPP.dll')">
+    <DownloadFile SourceUrl="$(ZazamBepInEx6Url)" DestinationFolder="$(ZazamBepInEx6Cache)" DestinationFileName="bepinex.zip" Retries="3" />
+    <VerifyFileHash File="$(ZazamBepInEx6Cache)bepinex.zip" Hash="$(ZazamBepInEx6Sha256)" Algorithm="SHA256" />
+    <Unzip SourceFiles="$(ZazamBepInEx6Cache)bepinex.zip" DestinationFolder="$(ZazamBepInEx6Cache)" />
+    <Delete Files="$(ZazamBepInEx6Cache)bepinex.zip" />
+  </Target>
+
+  <Target Name="ZazamCheckBepInEx6" AfterTargets="ZazamFetchBepInEx6" BeforeTargets="ResolveAssemblyReferences">
+    <Error Condition="!Exists('$(BepInExCoreDir)\BepInEx.Unity.IL2CPP.dll')"
+           Text="BepInEx.Unity.IL2CPP.dll was not found in $(BepInExCoreDir). Point BEPINEX_CORE_DIR at the BepInEx\core folder of a game that has BepInEx 6 for IL2CPP, or leave it unset to download BepInEx $(ZazamBepInEx6Version)." />
+  </Target>
+
+</Project>

@@ -1,0 +1,15 @@
+{
+  "schema": 1,
+  "game": {"name": "Thief VR: Legacy of Shadow", "steamAppId": 2800080, "exe": "Shadow.exe", "engine": "unity-il2cpp"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "god-mode", "name": "God mode", "description": "The game's own switch that makes the player immortal.", "category": "player", "type": "toggle", "target": {"class": "ShadowPlayer", "path": "ImmortalPlayer", "scope": "static"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "walk-speed", "name": "Walk speed", "category": "movement", "type": "slider", "target": {"class": "PhysicalPlayerController", "path": "MoveSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 15, "step": 0.5},
+    {"id": "run-speed", "name": "Run speed", "category": "movement", "type": "slider", "target": {"class": "PhysicalPlayerController", "path": "RunSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 25, "step": 0.5},
+    {"id": "crouch-speed", "name": "Sneaking speed", "description": "How fast you move while crouched.", "category": "stealth", "type": "slider", "target": {"class": "PhysicalPlayerController", "path": "crouchMovementSpeed", "scope": "all"}, "valueType": "float", "min": 0, "max": 10, "step": 0.5},
+    {"id": "jump-height", "name": "Jump height", "category": "movement", "type": "slider", "target": {"class": "PhysicalPlayerController", "path": "JumpVelocity", "scope": "all"}, "valueType": "float", "min": 0, "max": 20, "step": 0.5}
+  ]
+}

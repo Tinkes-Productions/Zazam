@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "Hollow Knight: Silksong",
+    "steamAppId": 1030300,
+    "exe": "Hollow Knight Silksong.exe",
+    "engine": "unity-mono"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "mods": [
+    { "id": "god-mode", "name": "God mode", "description": "Enemies and hazards do not hurt you.", "category": "player", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.isInvincible", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F1" },
+    { "id": "infinite-silk", "name": "Infinite silk", "description": "The silk spool stays full, so you can bind and use silk skills all you want. Nine is the starting spool.", "category": "player", "type": "freeze", "target": { "class": "PlayerData", "path": "instance.silk", "scope": "static" }, "valueType": "int", "value": 9, "hotkey": "F2" },
+    { "id": "infinite-air-jumps", "name": "Infinite air jumps", "description": "Jump again in the air as many times as you like.", "category": "player", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.infiniteAirJump", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F3" },
+    { "id": "no-dash-cooldown", "name": "No dash cooldown", "description": "Dash again right away.", "category": "player", "type": "freeze", "target": { "class": "HeroController", "path": "instance.DASH_COOLDOWN", "scope": "static" }, "valueType": "float", "value": 0.0, "hotkey": "F4" },
+    { "id": "set-health", "name": "Set health", "description": "Masks you have right now.", "category": "player", "type": "slider", "target": { "class": "PlayerData", "path": "instance.health", "scope": "static" }, "valueType": "int", "min": 1, "max": 10 },
+    { "id": "set-max-health", "name": "Set max health", "description": "How many masks you can have.", "category": "player", "type": "slider", "target": { "class": "PlayerData", "path": "instance.maxHealth", "scope": "static" }, "valueType": "int", "min": 1, "max": 10 },
+    { "id": "set-max-silk", "name": "Set silk spool size", "category": "player", "type": "slider", "target": { "class": "PlayerData", "path": "instance.silkMax", "scope": "static" }, "valueType": "int", "min": 9, "max": 18 },
+    { "id": "set-rosaries", "name": "Set rosaries", "category": "inventory", "type": "slider", "target": { "class": "PlayerData", "path": "instance.geo", "scope": "static" }, "valueType": "int", "min": 0, "max": 999999 },
+    { "id": "set-shell-shards", "name": "Set shell shards", "category": "inventory", "type": "slider", "target": { "class": "PlayerData", "path": "instance.ShellShards", "scope": "static" }, "valueType": "int", "min": 0, "max": 9999 },
+    { "id": "set-needle-upgrades", "name": "Set needle upgrades", "description": "Each upgrade makes the needle hit harder.", "category": "stats", "type": "slider", "target": { "class": "PlayerData", "path": "instance.nailUpgrades", "scope": "static" }, "valueType": "int", "min": 0, "max": 4 },
+    { "id": "set-run-speed", "name": "Set run speed", "category": "player", "type": "slider", "target": { "class": "HeroController", "path": "instance.RUN_SPEED", "scope": "static" }, "valueType": "float", "min": 1, "max": 40 },
+    { "id": "set-jump-speed", "name": "Set jump speed", "category": "player", "type": "slider", "target": { "class": "HeroController", "path": "instance.JUMP_SPEED", "scope": "static" }, "valueType": "float", "min": 5, "max": 50 },
+    { "id": "unlock-dash", "name": "Swift Step (dash)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasDash", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-wall-jump", "name": "Cling Grip (wall jump)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasWalljump", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-double-jump", "name": "Faydown Cloak (double jump)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasDoubleJump", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-glide", "name": "Drifter's Cloak (glide)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasBrolly", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-harpoon-dash", "name": "Clawline (harpoon dash)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasHarpoonDash", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-super-jump", "name": "Silk Soar (super jump)", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasSuperJump", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "unlock-needolin", "name": "Needolin", "category": "stats", "type": "toggle", "target": { "class": "PlayerData", "path": "instance.hasNeedolin", "scope": "static" }, "valueType": "bool", "value": true }
+  ]
+}

@@ -1,0 +1,116 @@
+name: CI
+
+# Every push to main and every pull request is checked and built. A version
+# tag (v0.3.0) also gets its own release with the installer and the CLI.
+on:
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    name: Rust (fmt, clippy, test)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --locked
+
+  payload:
+    name: Payload (dotnet test)
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          # 8.0 runs the small test game that zazam-clr's tests read.
+          dotnet-version: |
+            8.0.x
+            9.0.x
+      - run: dotnet test payload/Zazam.Payload.sln
+      # MonoPayload needs no game either: it downloads the pinned BepInEx 5
+      # and compiles against a UnityEngine stub. It runs in the game's Mono.
+      - run: dotnet build payload/MonoPayload -c Release
+      # Il2CppPayload needs no game: it downloads the pinned BepInEx 6 and
+      # compiles against a Unity stub. It runs in .NET 6 inside the game.
+      - run: dotnet build payload/Il2CppPayload -c Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zazam.Il2CppPayload
+          path: payload/Il2CppPayload/bin/Release/net6.0/Zazam.Il2CppPayload.dll
+
+  app:
+    name: App (Windows build)
+    runs-on: windows-latest
+    permissions:
+      # To publish the installer as a release.
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - run: cargo build --release --locked -p zazam-app -p zazam-cli
+      # Both plugins go next to the app, so Set up works in Mono and IL2CPP
+      # games without building anything. Neither needs a game to build.
+      - run: dotnet build payload/MonoPayload -c Release
+      - run: dotnet build payload/Il2CppPayload -c Release
+      # zazam-clr reads .NET games (not Unity) from outside.
+      - run: dotnet build payload/ClrReader -c Release
+      - name: Collect the app
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item target/release/zazam-app.exe dist/Zazam.exe
+          # Not zazam.exe: Windows names are case-blind, so it would replace Zazam.exe.
+          Copy-Item target/release/zazam.exe dist/zazam-cli.exe
+          Copy-Item payload/MonoPayload/bin/Release/net472/Zazam.MonoPayload.dll dist/
+          Copy-Item payload/Il2CppPayload/bin/Release/net6.0/Zazam.Il2CppPayload.dll dist/
+          New-Item -ItemType Directory -Force dist/clr | Out-Null
+          Copy-Item payload/ClrReader/bin/Release/net48/*.dll, payload/ClrReader/bin/Release/net48/zazam-clr.exe, payload/ClrReader/bin/Release/net48/zazam-clr.exe.config dist/clr/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zazam-windows
+          path: dist/
+      # The installer: the app with the plugins, zazam-clr and the CLI next to
+      # it. tauri.bundle.json lists those files; it is only read here, so a
+      # plain cargo build does not need the plugins built first.
+      - name: Build the installer
+        working-directory: crates/app
+        run: npx --yes @tauri-apps/cli@2 build --config tauri.bundle.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Zazam-installer
+          path: target/release/bundle/nsis/*.exe
+      # A version tag: the installer goes onto that version's release, made
+      # here if it is not there yet. Notes come from the commits.
+      - name: Attach the installer to the version's release
+        # Needs Actions to have write access (Settings > Actions > General >
+        # Workflow permissions); without it the build itself still counts.
+        continue-on-error: true
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $installer = (Get-ChildItem target/release/bundle/nsis/*.exe | Select-Object -First 1).FullName
+          $cli = (Resolve-Path dist/zazam-cli.exe).Path
+          gh release view $tag 2>$null | Out-Null
+          if ($LASTEXITCODE -ne 0) {
+            gh release create $tag $installer $cli --title "Zazam $tag" --generate-notes
+          } else {
+            gh release upload $tag $installer $cli --clobber
+          }

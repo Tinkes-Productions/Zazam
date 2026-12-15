@@ -1,0 +1,23 @@
+[package]
+name = "zazam-cli"
+description = "Prototype command line tool for Zazam."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "zazam"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+clap = { version = "4.6.10", features = ["derive"] }
+zazam-core = { path = "../core" }
+zazam-ipc = { path = "../ipc" }
+zazam-saves = { path = "../saves" }
+zazam-setup = { path = "../setup" }

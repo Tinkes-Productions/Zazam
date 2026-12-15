@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "The Long Drive", "steamAppId": 1017180, "exe": "TheLongDrive.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "playermodeloutfitscript", "path": "isMultiplayer", "scope": "all"}, "valueType": "bool", "equals": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "survivalscript", "path": "hp", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "never-hungry", "name": "Never hungry", "description": "Keeps your food where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "survivalscript", "path": "food", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "never-thirsty", "name": "Never thirsty", "description": "Keeps your water where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "survivalscript", "path": "water", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"}
+  ]
+}

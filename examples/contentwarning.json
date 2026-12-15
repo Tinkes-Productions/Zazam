@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "game": {"name": "Content Warning", "steamAppId": 2881650, "exe": "Content Warning.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "mode": "co-op", "inMultiplayerCheck": {"target": {"class": "PhotonNetwork", "path": "offlineMode", "scope": "static"}, "valueType": "bool", "equals": false}},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your own health where it was when you switched this on; monsters and friends don't change.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "localPlayer.data.health", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Keeps your stamina where it was when you switched this on.", "category": "movement", "type": "freeze", "target": {"class": "Player", "path": "localPlayer.data.currentStamina", "scope": "static"}, "valueType": "float", "value": 10, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-oxygen", "name": "Infinite oxygen", "description": "Your diving suit's oxygen stays where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Player", "path": "localPlayer.data.remainingOxygen", "scope": "static"}, "valueType": "float", "value": 500, "keepEach": true, "hotkey": "F3"},
+    {"id": "add-money", "name": "Add $100", "description": "The team's money for the shop.", "category": "inventory", "type": "add", "target": {"class": "SurfaceNetworkHandler", "path": "RoomStats.Money", "scope": "static"}, "valueType": "int", "value": 100, "hotkey": "F4", "note": "The money belongs to the host: as a guest it may change only on your screen."}
+  ]
+}

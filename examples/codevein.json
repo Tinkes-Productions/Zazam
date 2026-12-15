@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "CODE VEIN", "steamAppId": 678960, "exe": "CodeVein-Win64-Shipping.exe", "engine": "unreal"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {"target": {"class": "LocalPlayer", "path": "PlayerController.Role", "scope": "all"}, "valueType": "int", "equals": 3, "not": true},
+    "mode": "co-op"
+  },
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Your health stays where it was when you switched this on. Enemies are not touched.", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HumanContext.Health", "scope": "all"}, "valueType": "float", "value": 1000, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "category": "player", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HumanContext.Stamina", "scope": "all"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "infinite-ichor", "name": "Infinite ichor", "description": "Ichor for gifts stays where it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HumanContext.Ichor", "scope": "all"}, "valueType": "float", "value": 10, "keepEach": true, "hotkey": "F3"},
+    {"id": "add-haze", "name": "Add 10,000 Haze", "description": "Haze levels you up and buys things.", "category": "inventory", "type": "add", "target": {"class": "LocalPlayer", "path": "PlayerController.Character.HumanContext.Exp", "scope": "all"}, "valueType": "int", "value": 10000, "hotkey": "F4"}
+  ]
+}

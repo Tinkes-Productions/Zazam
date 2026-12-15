@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "Dummy Game",
+    "exe": "dummy-game.exe",
+    "engine": "memory",
+    "saveDir": "%LOCALAPPDATA%\\DummyGame\\Saves"
+  },
+  "author": "Zazam tests",
+  "license": "CC0-1.0",
+  "testedBuilds": ["123456"],
+  "multiplayer": {
+    "hasMultiplayer": true,
+    "inMultiplayerCheck": {
+      "target": { "module": "dummy-game.exe", "offset": "2F1D0" },
+      "valueType": "u8",
+      "equals": 1
+    },
+    "mode": "host-only",
+    "hostCheck": {
+      "target": { "module": "dummy-game.exe", "offset": "2F1D4" },
+      "valueType": "bool",
+      "equals": true
+    }
+  },
+  "mods": [
+    {
+      "id": "infinite-health",
+      "name": "Infinite Health",
+      "category": "player",
+      "type": "freeze",
+      "target": { "module": "dummy-game.exe", "offset": "2F1C0", "offsets": ["8"] },
+      "valueType": "i32",
+      "value": 100,
+      "hotkey": "F1"
+    },
+    {
+      "id": "set-health",
+      "name": "Set Health",
+      "category": "player",
+      "type": "slider",
+      "target": {
+        "module": "dummy-game.exe",
+        "aob": { "pattern": "48 8B 05 ?? ?? ?? ?? 48 85 C0" },
+        "offsets": ["8"]
+      },
+      "valueType": "i32",
+      "value": 100,
+      "min": 1,
+      "max": 9999,
+      "hotkey": "Ctrl+F2"
+    }
+  ]
+}

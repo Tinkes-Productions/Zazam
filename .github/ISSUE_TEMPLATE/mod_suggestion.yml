@@ -1,0 +1,38 @@
+name: Suggest a mod
+description: Ask for cheats for a game, or more cheats for one Zazam already has.
+title: "[Mod] "
+labels: ["mod request"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Zazam is for single-player and co-op games. Online PvP, competitive and anti-cheat games are not taken.
+  - type: input
+    id: game
+    attributes:
+      label: Game
+    validations:
+      required: true
+  - type: input
+    id: store
+    attributes:
+      label: Store page
+      description: A link to the game's Steam, Epic or other store page.
+  - type: textarea
+    id: cheats
+    attributes:
+      label: Which cheats?
+      placeholder: |
+        Infinite health
+        Infinite ammo
+        Money
+    validations:
+      required: true
+  - type: dropdown
+    id: multiplayer
+    attributes:
+      label: Multiplayer
+      options:
+        - Single-player only
+        - Single-player and co-op
+        - It also has PvP

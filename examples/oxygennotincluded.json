@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "game": {
+    "name": "Oxygen Not Included",
+    "steamAppId": 457140,
+    "exe": "OxygenNotIncluded.exe",
+    "engine": "unity-mono"
+  },
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "mods": [
+    { "id": "allow-sandbox", "name": "Allow sandbox mode", "description": "Turns on the sandbox button for this save. The save remembers it.", "category": "world", "type": "toggle", "target": { "class": "SaveGame", "path": "Instance.sandboxEnabled", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F1" },
+    { "id": "sandbox-mode", "name": "Sandbox mode", "description": "Sandbox tools on. Needs Allow sandbox mode.", "category": "world", "type": "toggle", "target": { "class": "Game", "path": "Instance.SandboxModeActive", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F2" },
+    { "id": "instant-build", "name": "Instant build", "description": "Buildings, digging and deconstruction finish at once.", "category": "world", "type": "toggle", "target": { "class": "DebugHandler", "path": "InstantBuildMode", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F3" },
+    { "id": "invincible-duplicants", "name": "Invincible duplicants", "description": "The game's own invincibility switch. Not tested yet.", "category": "player", "type": "toggle", "target": { "class": "DebugHandler", "path": "InvincibleMode", "scope": "static" }, "valueType": "bool", "value": true, "hotkey": "F4" },
+    { "id": "printing-pod-ready", "name": "Printing Pod always ready", "description": "New duplicants and care packages are always on offer.", "category": "world", "type": "freeze", "target": { "class": "Immigration", "path": "Instance.timeBeforeSpawn", "scope": "static" }, "valueType": "float", "value": 0.0, "hotkey": "F5" },
+    { "id": "debug-mode", "name": "Debug mode", "description": "The game's developer hotkeys. Not tested yet.", "category": "other", "type": "toggle", "target": { "class": "DebugHandler", "path": "enabled", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "reveal-map", "name": "Reveal map", "description": "Removes the fog of war. Not tested yet.", "category": "world", "type": "toggle", "target": { "class": "DebugHandler", "path": "RevealFogOfWar", "scope": "static" }, "valueType": "bool", "value": true },
+    { "id": "set-normal-speed", "name": "Set normal speed", "description": "Speed of the first speed button. The normal value is 1.", "category": "world", "type": "slider", "target": { "class": "SpeedControlScreen", "path": "Instance.normalSpeed", "scope": "static" }, "valueType": "float", "min": 0.1, "max": 10 },
+    { "id": "set-fast-speed", "name": "Set fast speed", "description": "Speed of the second speed button. The normal value is 2.", "category": "world", "type": "slider", "target": { "class": "SpeedControlScreen", "path": "Instance.fastSpeed", "scope": "static" }, "valueType": "float", "min": 0.1, "max": 20 },
+    { "id": "set-ultra-speed", "name": "Set ultra speed", "description": "Speed of the third speed button. The normal value is 3.", "category": "world", "type": "slider", "target": { "class": "SpeedControlScreen", "path": "Instance.ultraSpeed", "scope": "static" }, "valueType": "float", "min": 0.1, "max": 30 }
+  ]
+}

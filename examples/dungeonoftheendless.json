@@ -1,0 +1,14 @@
+{
+  "schema": 1,
+  "game": {"name": "Dungeon of the ENDLESS", "steamAppId": 249050, "exe": "DungeonoftheEndless.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "Player", "path": "playersByPlayerID.Count", "scope": "static"}, "valueType": "int", "equals": 1, "not": true}, "mode": "co-op"},
+  "mods": [
+    {"id": "add-food", "name": "Add 100 Food", "category": "inventory", "type": "add", "target": {"class": "Player", "path": "LocalPlayer.FoodStock", "scope": "static"}, "valueType": "float", "value": 100, "hotkey": "F1"},
+    {"id": "add-industry", "name": "Add 100 Industry", "category": "inventory", "type": "add", "target": {"class": "Player", "path": "LocalPlayer.IndustryStock", "scope": "static"}, "valueType": "float", "value": 100, "hotkey": "F2"},
+    {"id": "add-science", "name": "Add 100 Science", "category": "inventory", "type": "add", "target": {"class": "Player", "path": "LocalPlayer.ScienceStock", "scope": "static"}, "valueType": "float", "value": 100, "hotkey": "F3"},
+    {"id": "add-dust", "name": "Add 50 Dust", "description": "Dust powers the rooms of the dungeon.", "category": "inventory", "type": "add", "target": {"class": "Player", "path": "LocalPlayer.dungeon.DustStock", "scope": "static"}, "valueType": "float", "value": 50, "hotkey": "F4"}
+  ]
+}

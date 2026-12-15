@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "game": {"name": "7 Days to Die", "steamAppId": 251570, "exe": "7DaysToDie.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": true, "inMultiplayerCheck": {"target": {"class": "ConnectionManager", "path": "Instance.IsSinglePlayer", "scope": "static"}, "valueType": "bool", "equals": false}, "mode": "co-op"},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps your health where it was when you switched this on. Start the game without EAC (7DaysToDie.exe).", "category": "player", "type": "freeze", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.entityStats.Health.m_value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-stamina", "name": "Infinite stamina", "description": "Keeps your stamina where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.entityStats.Stamina.m_value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F2"},
+    {"id": "no-hunger", "name": "No hunger", "description": "Keeps your food where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.entityStats.Food.m_value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F3"},
+    {"id": "no-thirst", "name": "No thirst", "description": "Keeps your water where it was when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.entityStats.Water.m_value", "scope": "static"}, "valueType": "float", "value": 100, "keepEach": true, "hotkey": "F4"},
+    {"id": "infinite-ammo", "name": "Infinite ammo", "description": "The magazine of the weapon in your hands stays as full as it was when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.handItem.Meta", "scope": "static"}, "valueType": "int", "value": 30, "keepEach": true, "hotkey": "F5"},
+    {"id": "no-wear", "name": "Tools and weapons never wear out", "description": "The item in your hands stays as good as new.", "category": "combat", "type": "freeze", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.handItem.UseTimes", "scope": "static"}, "valueType": "float", "value": 0, "hotkey": "F6"},
+    {"id": "skill-points", "name": "Skill points", "description": "Unspent skill points.", "category": "stats", "type": "slider", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.Progression.SkillPoints", "scope": "static"}, "valueType": "int", "min": 0, "max": 999, "step": 1},
+    {"id": "add-skill-points", "name": "Add 5 skill points", "description": "Adds 5 unspent skill points.", "category": "stats", "type": "add", "target": {"class": "GameManager", "path": "Instance.myEntityPlayerLocal.Progression.SkillPoints", "scope": "static"}, "valueType": "int", "value": 5, "hotkey": "F7"}
+  ]
+}

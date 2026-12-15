@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Cursedland", "steamAppId": 3447170, "exe": "Cursedland.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "invulnerable-jhonny", "name": "Invulnerable (Jhonny)", "category": "player", "type": "freeze", "target": {"class": "PlayerJhonny", "path": "invulnerable", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F1"},
+    {"id": "invulnerable-josep", "name": "Invulnerable (Josep)", "category": "player", "type": "freeze", "target": {"class": "PlayerJosep", "path": "invulnerable", "scope": "all"}, "valueType": "bool", "value": true, "hotkey": "F2"},
+    {"id": "infinite-lives", "name": "Infinite lives", "description": "In the modes with lives, they stay as they were when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "SCR_Player", "path": "Lives", "scope": "all"}, "valueType": "int", "value": 3, "keepEach": true, "hotkey": "F3"}
+  ]
+}

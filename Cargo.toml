@@ -1,0 +1,28 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/app",
+    "crates/core",
+    "crates/injector",
+    "crates/saves",
+    "crates/setup",
+    "crates/ipc",
+    "crates/cli",
+    "tools/dummy-game",
+]
+
+[workspace.package]
+version = "0.2.1"
+edition = "2024"
+rust-version = "1.85"
+license = "MIT"
+repository = "https://github.com/Tinkes-Productions/Zazam"
+publish = false
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[workspace.lints.clippy]
+# Production code must not panic on errors. Tests are allowed via clippy.toml.
+unwrap_used = "deny"
+expect_used = "deny"

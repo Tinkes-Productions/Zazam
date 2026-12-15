@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "game": {"name": "Pankapu", "steamAppId": 418670, "exe": "pankapu.exe", "engine": "unity-mono"},
+  "author": "Tinkes",
+  "license": "CC0-1.0",
+  "testedBuilds": [],
+  "multiplayer": {"hasMultiplayer": false},
+  "mods": [
+    {"id": "infinite-health", "name": "Infinite health", "description": "Keeps Pankapu's life points where they were when you switched this on.", "category": "player", "type": "freeze", "target": {"class": "Pankapu.Player", "path": "Singleton.LifePointsFeature.m_value", "scope": "static"}, "valueType": "int", "value": 5, "keepEach": true, "hotkey": "F1"},
+    {"id": "infinite-action-points", "name": "Infinite action points", "description": "Keeps your action points (for dodges and skills) where they were when you switched this on.", "category": "combat", "type": "freeze", "target": {"class": "Pankapu.Player", "path": "Singleton.ActionPointsFeature.m_value", "scope": "static"}, "valueType": "int", "value": 5, "keepEach": true, "hotkey": "F2"},
+    {"id": "long-invulnerability", "name": "Long invulnerability after a hit", "description": "After a hit you stay invulnerable for this many seconds.", "category": "player", "type": "slider", "target": {"class": "Pankapu.Player", "path": "Singleton.InvulnerabilityAfterHitDuration", "scope": "static"}, "valueType": "float", "min": 0, "max": 60, "step": 5}
+  ]
+}
