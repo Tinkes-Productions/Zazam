@@ -1852,7 +1852,7 @@ async fn open_feedback(
         .map_err(|_| "Zazam could not open the browser.".into())
 }
 
-/// Whether a newer dev build is out (needs the update key from About).
+/// Whether a newer version is out on GitHub.
 #[tauri::command]
 async fn update_check() -> Result<update::UpdateState, String> {
     tauri::async_runtime::spawn_blocking(update::check)
@@ -1860,13 +1860,18 @@ async fn update_check() -> Result<update::UpdateState, String> {
         .map_err(|e| e.to_string())
 }
 
-/// Saves the read-only GitHub key updates use (empty removes it).
+/// Opens a version's release page (what changed) in the browser.
 #[tauri::command]
-fn update_key(key: String) -> Result<(), String> {
-    update::save_key(&key)
+fn open_release_notes(version: String) -> Result<(), String> {
+    let url = update::release_page(&version).ok_or("That is not a version.")?;
+    Process::new("explorer.exe")
+        .arg(&url)
+        .spawn()
+        .map(|_| ())
+        .map_err(|_| "Zazam could not open the browser.".into())
 }
 
-/// Downloads the newer build, puts every game value back, and closes so the
+/// Downloads the newer version, puts every game value back, and closes so the
 /// installer can run; Zazam starts again after it.
 #[tauri::command]
 async fn update_install(app: AppHandle, state: State<'_, AppState>) -> Result<(), String> {
@@ -1938,11 +1943,7 @@ async fn report_problem(
             zip.start_file(name, options).map_err(|e| e.to_string())?;
             zip.write_all(bytes).map_err(|e| e.to_string())
         };
-        let mut info = format!(
-            "Zazam {}\nBuild: {}\n",
-            env!("CARGO_PKG_VERSION"),
-            update::BUILD.unwrap_or("made on a computer")
-        );
+        let mut info = format!("Zazam {}\n", update::VERSION);
         if let Some(entry) = &game {
             info.push_str(&format!(
                 "Game: {} ({}, engine {})\n",
@@ -2088,8 +2089,8 @@ fn main() {
             edit_mod,
             app_version,
             update_check,
-            update_key,
             update_install,
+            open_release_notes,
             update_rollback,
             open_logs_folder,
             report_problem,

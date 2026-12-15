@@ -1,16 +1,12 @@
-//! Updates for dev builds: GitHub Actions publishes every push as the
-//! release `<branch>-latest` in the private Zazam-dev repo. Zazam reads that
-//! release with a read-only key the user pastes into About (kept in
-//! `%APPDATA%\Zazam\update-key.txt`, never in the exe), and when it was
-//! built from another commit, downloads its installer, runs it quietly and
-//! starts again.
-//!
-//! Only builds made by Actions know their commit (`ZAZAM_BUILD`); a build
-//! made on a computer never offers updates.
+//! Updates: each version is a release in the public Zazam repo (tag
+//! `vX.Y.Z`, with the installer attached). Zazam asks GitHub for the latest
+//! release, and when its version is newer than this one, downloads the
+//! installer, checks it against the SHA-256 GitHub lists for it, runs it
+//! quietly and starts again. No key or account is needed.
 //!
 //! Before an update, the program files are copied aside
 //! (`%LOCALAPPDATA%\Zazam\previous-version`), so About can go back to the
-//! version from before it when a new build is broken.
+//! version from before it when a new one is broken.
 
 use std::fs;
 use std::io;
@@ -20,31 +16,21 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 use serde_json::Value as Json;
+use sha2::{Digest, Sha256};
 
-const REPO: &str = "Tinkes-Productions/Zazam-dev";
-/// The commit Actions built this exe from.
-pub const BUILD: Option<&str> = non_empty(option_env!("ZAZAM_BUILD"));
-/// The branch it came from: its release is `<branch>-latest`.
-const CHANNEL: Option<&str> = non_empty(option_env!("ZAZAM_CHANNEL"));
+const REPO: &str = "Tinkes-Productions/Zazam";
+/// This exe's version (Cargo.toml's).
+pub const VERSION: &str = env!("CARGO_PKG_VERSION");
 
-const fn non_empty(text: Option<&'static str>) -> Option<&'static str> {
-    match text {
-        Some(t) if !t.is_empty() => Some(t),
-        _ => None,
-    }
-}
 /// An installer is far smaller; this only stops a runaway download.
 const MAX_BYTES: u64 = 400 * 1024 * 1024;
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct UpdateState {
-    /// The commit this exe was built from (short), when Actions built it.
-    pub build: Option<String>,
-    pub channel: Option<String>,
-    /// Whether a key is saved.
-    pub has_key: bool,
-    /// A newer build to install.
+    /// This exe's version.
+    pub version: String,
+    /// A newer version to install.
     pub available: Option<Available>,
     /// Why the check did not work.
     pub error: Option<String>,
@@ -56,8 +42,9 @@ pub struct UpdateState {
 #[derive(Clone, Debug, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Previous {
-    /// The build it was (short).
-    pub build: String,
+    /// The version it was.
+    #[serde(alias = "build")]
+    pub version: String,
     /// When it was put aside, in seconds since 1970.
     pub saved: u64,
     /// The program's file name, like `Zazam.exe`.
@@ -67,44 +54,43 @@ pub struct Previous {
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Available {
-    /// The commit it was built from (short).
-    pub build: String,
+    /// Its version, without the `v`.
+    pub version: String,
     /// When it was published (ISO time).
     pub published: String,
     pub size: u64,
     #[serde(skip)]
-    asset_id: u64,
+    download: String,
+    /// The installer's SHA-256 (hex), when GitHub lists one.
+    #[serde(skip)]
+    sha256: Option<String>,
 }
 
-fn key_file() -> Option<PathBuf> {
-    std::env::var_os("APPDATA").map(|dir| PathBuf::from(dir).join("Zazam").join("update-key.txt"))
+/// `v0.2.1` or `0.2.1` as numbers; anything after a `-` or `+` is left out.
+fn parse_version(text: &str) -> Option<(u64, u64, u64)> {
+    let text = text.trim().trim_start_matches(['v', 'V']);
+    let core = text.split(['-', '+']).next()?;
+    let mut parts = core.split('.').map(|p| p.parse::<u64>().ok());
+    let major = parts.next()??;
+    let minor = parts.next().unwrap_or(Some(0))?;
+    let patch = parts.next().unwrap_or(Some(0))?;
+    Some((major, minor, patch))
 }
 
-fn key() -> Option<String> {
-    let text = fs::read_to_string(key_file()?).ok()?;
-    let key = text.trim().to_string();
-    (!key.is_empty()).then_some(key)
+/// The release page of a version, to read what changed.
+pub fn release_page(version: &str) -> Option<String> {
+    let (major, minor, patch) = parse_version(version)?;
+    Some(format!(
+        "https://github.com/{REPO}/releases/tag/v{major}.{minor}.{patch}"
+    ))
 }
 
-/// Saves the key (empty removes it).
-pub fn save_key(key: &str) -> Result<(), String> {
-    let path = key_file().ok_or("The APPDATA folder is not set.")?;
-    let key = key.trim();
-    if key.is_empty() {
-        let _ = fs::remove_file(&path);
-        return Ok(());
+/// Whether `found` is a newer version than `current`.
+fn is_newer(found: &str, current: &str) -> bool {
+    match (parse_version(found), parse_version(current)) {
+        (Some(found), Some(current)) => found > current,
+        _ => false,
     }
-    if !key.chars().all(|c| c.is_ascii_alphanumeric() || c == '_') {
-        return Err("That does not look like a GitHub key.".into());
-    }
-    if let Some(dir) = path.parent() {
-        fs::create_dir_all(dir).map_err(|e| e.to_string())?;
-    }
-    fs::write(&path, key).map_err(|e| e.to_string())
-}
-
-fn short(sha: &str) -> String {
-    sha.chars().take(7).collect()
 }
 
 fn agent() -> ureq::Agent {
@@ -120,93 +106,77 @@ fn agent() -> ureq::Agent {
         .new_agent()
 }
 
-/// Looks for a newer build of this exe's branch.
+/// Looks for a newer version.
 pub fn check() -> UpdateState {
     let mut state = UpdateState {
-        build: BUILD.map(short),
-        channel: CHANNEL.map(str::to_string),
-        has_key: key().is_some(),
+        version: VERSION.to_string(),
         available: None,
         error: None,
         previous: previous(),
     };
-    let (Some(build), Some(channel), Some(key)) = (BUILD, CHANNEL, key()) else {
-        return state;
-    };
-    match latest(&key, channel) {
-        Ok(Some(found)) if !build.starts_with(&found.build) && !found.build.starts_with(build) => {
-            state.available = Some(Available {
-                build: short(&found.build),
-                ..found
-            });
-        }
+    match latest() {
+        Ok(Some(found)) if is_newer(&found.version, VERSION) => state.available = Some(found),
         Ok(_) => {}
         Err(e) => state.error = Some(e),
     }
     state
 }
 
-fn latest(key: &str, channel: &str) -> Result<Option<Available>, String> {
-    let url = format!("https://api.github.com/repos/{REPO}/releases/tags/{channel}-latest");
+/// The latest release (GitHub leaves drafts and pre-releases out of it).
+fn latest() -> Result<Option<Available>, String> {
+    let url = format!("https://api.github.com/repos/{REPO}/releases/latest");
     let mut response = agent()
         .get(&url)
-        .header("Authorization", &format!("Bearer {key}"))
         .header("Accept", "application/vnd.github+json")
         .header("User-Agent", "Zazam")
         .call()
         .map_err(|e| format!("Could not reach GitHub ({e})."))?;
     match response.status().as_u16() {
         200 => {}
-        401 => {
-            return Err("GitHub did not accept the update key. Paste a new one in About.".into());
-        }
-        403 | 404 => {
-            return Err("The update key cannot read Zazam-dev, or there is no build yet.".into());
-        }
+        // No release yet.
+        404 => return Ok(None),
+        // GitHub allows 60 checks an hour from one address without an account.
+        403 | 429 => return Err("GitHub asked to wait a while before checking again.".into()),
         code => return Err(format!("GitHub answered {code}.")),
     }
     let release: Json = response
         .body_mut()
         .read_json()
         .map_err(|e| format!("GitHub's answer was not readable ({e})."))?;
-    let Some(build) = release["target_commitish"].as_str() else {
-        return Ok(None);
-    };
-    let asset = release["assets"].as_array().and_then(|assets| {
-        assets.iter().find(|a| {
-            a["name"]
-                .as_str()
-                .is_some_and(|n| n.to_ascii_lowercase().ends_with("-setup.exe"))
-        })
-    });
-    let Some(asset) = asset else {
-        return Ok(None);
-    };
-    Ok(Some(Available {
-        build: build.to_string(),
-        published: release["published_at"].as_str().unwrap_or("").to_string(),
-        size: asset["size"].as_u64().unwrap_or(0),
-        asset_id: asset["id"]
-            .as_u64()
-            .ok_or("The release has no installer id.")?,
-    }))
+    Ok(release_info(&release))
 }
 
-/// Downloads the newer build's installer and starts it quietly, followed by
-/// Zazam again. The caller exits right after, so the installer can replace
-/// the exe.
+fn release_info(release: &Json) -> Option<Available> {
+    let tag = release["tag_name"].as_str()?;
+    parse_version(tag)?;
+    let asset = release["assets"].as_array()?.iter().find(|a| {
+        a["name"]
+            .as_str()
+            .is_some_and(|n| n.to_ascii_lowercase().ends_with("-setup.exe"))
+    })?;
+    let sha256 = asset["digest"]
+        .as_str()
+        .and_then(|d| d.strip_prefix("sha256:"))
+        .map(str::to_ascii_lowercase);
+    Some(Available {
+        version: tag.trim_start_matches(['v', 'V']).to_string(),
+        published: release["published_at"].as_str().unwrap_or("").to_string(),
+        size: asset["size"].as_u64().unwrap_or(0),
+        download: asset["browser_download_url"].as_str()?.to_string(),
+        sha256,
+    })
+}
+
+/// Downloads the newer version's installer and starts it quietly, followed
+/// by Zazam again. The caller exits right after, so the installer can
+/// replace the exe.
 pub fn install() -> Result<(), String> {
-    let channel = CHANNEL.ok_or("This build was made on a computer, not by GitHub.")?;
-    let key = key().ok_or("Paste an update key in About first.")?;
-    let found = latest(&key, channel)?.ok_or("There is no newer build.")?;
-    let url = format!(
-        "https://api.github.com/repos/{REPO}/releases/assets/{}",
-        found.asset_id
-    );
-    // GitHub sends the file from another host; ureq does not pass the key on.
+    let found = latest()?
+        .filter(|f| is_newer(&f.version, VERSION))
+        .ok_or("There is no newer version.")?;
+    // GitHub sends the file from another host; ureq follows it there.
     let mut response = agent()
-        .get(&url)
-        .header("Authorization", &format!("Bearer {key}"))
+        .get(&found.download)
         .header("Accept", "application/octet-stream")
         .header("User-Agent", "Zazam")
         .call()
@@ -227,16 +197,21 @@ pub fn install() -> Result<(), String> {
     if bytes.len() < 1024 * 1024 || !bytes.starts_with(b"MZ") {
         return Err("The download was not an installer.".into());
     }
+    if let Some(want) = &found.sha256 {
+        let got: String = Sha256::digest(&bytes)
+            .iter()
+            .map(|b| format!("{b:02x}"))
+            .collect();
+        if &got != want {
+            return Err("The download was damaged (its SHA-256 did not match). Try again.".into());
+        }
+    }
     let dir = std::env::temp_dir().join("Zazam-update");
     fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let setup = dir.join("Zazam-setup.exe");
     fs::write(&setup, &bytes).map_err(|e| e.to_string())?;
     let exe = std::env::current_exe().map_err(|e| e.to_string())?;
-    crate::applog::line(&format!(
-        "updating from {} to {}",
-        BUILD.map(short).unwrap_or_default(),
-        short(&found.build)
-    ));
+    crate::applog::line(&format!("updating from {VERSION} to {}", found.version));
     // Without a copy there is no way back, but the update still goes on.
     if let Err(e) = keep_previous(&exe) {
         crate::applog::line(&format!("could not keep this version to go back to: {e}"));
@@ -252,25 +227,22 @@ fn previous_dir() -> Option<PathBuf> {
 /// The version kept from before the last update, unless that is the one
 /// running now (after going back to it).
 pub fn previous() -> Option<Previous> {
-    let build = BUILD?;
     let dir = previous_dir()?;
     let note: Previous =
         serde_json::from_str(&fs::read_to_string(dir.join("version.json")).ok()?).ok()?;
-    let here = short(build);
-    (note.build != here && dir.join("files").join(&note.exe).is_file()).then_some(note)
+    (note.version != VERSION && dir.join("files").join(&note.exe).is_file()).then_some(note)
 }
 
 /// Copies this version's program files aside, before an update replaces
 /// them.
 fn keep_previous(exe: &Path) -> Result<(), String> {
-    let build = BUILD.ok_or("This build was made on a computer.")?;
     let dir = previous_dir().ok_or("The LOCALAPPDATA folder is not set.")?;
     let from = exe.parent().ok_or("Zazam's folder is unknown.")?;
     let files = dir.join("files");
     let _ = fs::remove_dir_all(&files);
     copy_program(from, &files).map_err(|e| e.to_string())?;
     let note = Previous {
-        build: short(build),
+        version: VERSION.to_string(),
         saved: SystemTime::now()
             .duration_since(UNIX_EPOCH)
             .map_or(0, |d| d.as_secs()),
@@ -333,9 +305,8 @@ pub fn roll_back() -> Result<(), String> {
         .ok_or("The LOCALAPPDATA folder is not set.")?
         .join("files");
     crate::applog::line(&format!(
-        "going back from {} to {}",
-        BUILD.map(short).unwrap_or_default(),
-        previous.build
+        "going back from {VERSION} to {}",
+        previous.version
     ));
     copy_back_after_exit(&files, dir, &dir.join(&previous.exe))
 }
@@ -392,6 +363,34 @@ fn run_after_exit(_: &std::path::Path, _: &std::path::Path) -> Result<(), String
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn versions_compare_as_numbers() {
+        assert!(is_newer("v0.2.10", "0.2.9"));
+        assert!(is_newer("v1.0.0", "0.9.9"));
+        assert!(!is_newer("v0.2.1", "0.2.1"));
+        assert!(!is_newer("v0.2.0", "0.2.1"));
+        assert!(!is_newer("dev-latest", "0.2.1"));
+        assert_eq!(parse_version("v0.3.0-beta.1"), Some((0, 3, 0)));
+    }
+
+    #[test]
+    fn a_release_gives_its_installer_and_hash() {
+        let release = serde_json::json!({
+            "tag_name": "v0.2.2",
+            "published_at": "2026-12-20T10:00:00Z",
+            "assets": [
+                {"name": "zazam-cli.exe", "size": 1, "browser_download_url": "https://example.invalid/cli"},
+                {"name": "Zazam_0.2.2_x64-setup.exe", "size": 9000000, "digest": "sha256:ABC123",
+                 "browser_download_url": "https://example.invalid/setup"}
+            ]
+        });
+        let found = release_info(&release).unwrap();
+        assert_eq!(found.version, "0.2.2");
+        assert_eq!(found.download, "https://example.invalid/setup");
+        assert_eq!(found.sha256.as_deref(), Some("abc123"));
+        assert!(release_info(&serde_json::json!({"tag_name": "v0.2.3", "assets": []})).is_none());
+    }
 
     #[test]
     fn only_program_files_are_kept() {

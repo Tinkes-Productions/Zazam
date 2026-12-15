@@ -62,6 +62,17 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 9.0.x
+      # A version tag (v0.3.0) sets the version, so the exe and the installer
+      # carry the tag's version and the in-app updater compares the right one.
+      - name: Use the tag's version
+        if: github.ref_type == 'tag'
+        shell: pwsh
+        run: |
+          $version = "${{ github.ref_name }}".TrimStart("v")
+          $text = Get-Content Cargo.toml -Raw
+          $text = [regex]::new('(?m)^version = "[^"]*"').Replace($text, "version = ""$version""", 1)
+          Set-Content Cargo.toml $text -NoNewline
+          cargo update --workspace
       - run: cargo build --release --locked -p zazam-app -p zazam-cli
       # Both plugins go next to the app, so Set up works in Mono and IL2CPP
       # games without building anything. Neither needs a game to build.

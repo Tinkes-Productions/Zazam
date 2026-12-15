@@ -952,31 +952,32 @@ function showUpdate() {
   button.hidden = !u.available;
   if (u.available) {
     const mb = Math.round((u.available.size || 0) / 1048576);
-    button.replaceChildren(icon("down", 15), `Update Zazam (${u.available.build}${mb ? `, ${mb} MB` : ""})`);
-    button.title = `A newer ${u.channel} build is out${u.available.published ? `, published ${u.available.published.replace("T", " ").replace("Z", " UTC")}` : ""}. Zazam closes, installs it and starts again.`;
+    button.replaceChildren(icon("down", 15), `Update to Zazam ${u.available.version}${mb ? ` (${mb} MB)` : ""}`);
+    button.title = `Zazam ${u.available.version} is out${u.available.published ? `, published ${new Date(u.available.published).toLocaleDateString()}` : ""}. Zazam closes, installs it and starts again.`;
   }
   let text;
-  // Only dev builds made by Actions know their build and can update in place.
-  document.querySelector(".update-key").hidden = !u.build;
-  if (!u.build) text = "New versions come out on GitHub: github.com/Tinkes-Productions/Zazam/releases";
-  else if (!u.hasKey) text = `Build ${u.build} (${u.channel || "release"}). Paste a read-only GitHub key below to get new ${u.channel || ""} builds in one click.`;
-  else if (u.error) text = `Build ${u.build}. ${u.error}`;
-  else if (u.available) text = `Build ${u.build}. A newer build (${u.available.build}) is ready: press Update Zazam on the left.`;
-  else text = `Build ${u.build} (${u.channel}). This is the newest build.`;
-  $("update-status").textContent = text;
-  // The build from before the last update, if Zazam kept it.
+  const here = u.version ? `Zazam ${u.version}.` : "";
+  if (u.available) text = `${here} Version ${u.available.version} is ready: press Update on the left.`;
+  else if (u.error) text = `${here} ${u.error}`;
+  else if (u.version) text = `${here} This is the newest version. Zazam checks for new ones by itself.`;
+  else text = "Zazam checks GitHub for new versions by itself.";
+  $("update-status").textContent = text.trim();
+  const notes = $("update-notes");
+  notes.hidden = !u.available;
+  if (u.available) notes.textContent = `What's new in ${u.available.version}`;
+  // The version from before the last update, if Zazam kept it.
   const back = u.previous;
   $("rollback-row").hidden = !back;
   if (back) {
     const when = back.saved ? ` (kept ${new Date(back.saved * 1000).toLocaleDateString()})` : "";
-    $("rollback").textContent = `Go back to the previous version, build ${back.build}${when}`;
+    $("rollback").textContent = `Go back to the previous version, ${back.version}${when}`;
   }
 }
 
 function rollBack(button) {
   const back = update?.previous;
   if (!back) return;
-  if (!confirm(`Zazam closes, puts back build ${back.build} from before the last update, and starts again. Every cheat switches off. Go back?`)) return;
+  if (!confirm(`Zazam closes, puts back version ${back.version} from before the last update, and starts again. Every cheat switches off. Go back?`)) return;
   return busy("rollback", button, async () => {
     await invoke("update_rollback");
   });
@@ -3000,13 +3001,9 @@ function start() {
   });
   $("update-now").addEventListener("click", (e) => installUpdate(e.currentTarget));
   $("rollback").addEventListener("click", (e) => rollBack(e.currentTarget));
-  $("update-key-save").addEventListener("click", (e) => busy("update-key", e.currentTarget, async () => {
-    await invoke("update_key", { key: $("update-key-input").value });
-    $("update-key-input").value = "";
-    $("update-status").textContent = "Checking…";
-    await checkUpdate();
-    toast(update?.error ? update.error : "Key saved.", update?.error ? "error" : "ok");
-  }));
+  $("update-notes").addEventListener("click", () => {
+    if (update?.available) invoke("open_release_notes", { version: update.available.version }).catch((e) => toast(errorText(e), "error"));
+  });
   checkUpdate();
   setInterval(checkUpdate, 60 * 60 * 1000);
   $("news").addEventListener("close", markNewsSeen);

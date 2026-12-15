@@ -738,9 +738,6 @@ button:focus-visible, select:focus-visible, input:focus-visible, .switch input:f
 .update-now:hover { background: rgba(var(--zap-rgb), 0.2); }
 .update-now.busy { opacity: 0.6; cursor: progress; }
 .about-sub { color: var(--text); font-size: 14px; margin: 14px 0 4px; }
-.update-key { display: flex; gap: 8px; margin: 6px 0 10px; }
-.update-key[hidden] { display: none; }
-.update-key input { flex: 1; min-width: 0; font: inherit; font-size: 13px; padding: 6px 9px; border-radius: 8px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.04); color: var(--text); }
 
 /* Presets. */
 .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 2px; }

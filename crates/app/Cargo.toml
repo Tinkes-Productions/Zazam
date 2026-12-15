@@ -33,6 +33,7 @@ tauri = { version = "2.13.0", features = [] }
 tauri-plugin-dialog = "2.9.0"
 zip = { version = "9.9.0", default-features = false, features = ["deflate"] }
 ureq = { version = "3.6.0", default-features = false, features = ["native-tls", "json"] }
+sha2 = "0.11.3"
 windows = { version = "0.101.0", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_System_Diagnostics_Debug", "Win32_System_Registry", "Win32_UI_Input_KeyboardAndMouse", "Win32_UI_WindowsAndMessaging"] }
 zazam-core = { path = "../core" }
 zazam-ipc = { path = "../ipc" }

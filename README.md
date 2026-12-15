@@ -112,7 +112,7 @@ Switching a cheat off (or pressing **All off**) gives the game its own value bac
 
 ## Privacy
 
-Zazam only reads files on your own computer: the game stores' lists of your games, and the games themselves. It has no account and sends nothing about you anywhere. It contacts Steam's public store and image servers to get game covers (it sends only a game's name or Steam ID).
+Zazam only reads files on your own computer: the game stores' lists of your games, and the games themselves. It has no account and sends nothing about you anywhere. It contacts Steam's public store and image servers to get game covers (it sends only a game's name or Steam ID). Once an hour it asks GitHub whether a newer Zazam version is out, and it downloads one only when you press Update.
 
 ## Build from source
 
