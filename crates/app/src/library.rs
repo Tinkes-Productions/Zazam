@@ -104,10 +104,6 @@ const BUILT_IN: &[(&str, &str)] = &[
         include_str!("../../../examples/7daystodie.json"),
     ),
     (
-        "stationeers.json",
-        include_str!("../../../examples/stationeers.json"),
-    ),
-    (
         "spaceengineers.json",
         include_str!("../../../examples/spaceengineers.json"),
     ),
